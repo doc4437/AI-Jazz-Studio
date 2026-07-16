@@ -1,0 +1,86 @@
+# AI Jazz Studio
+
+AI Jazz Studio explores a human-reviewable workflow for converting photographed
+or scanned Real Book lead sheets into Logic Pro practice sessions.
+
+## Current phase
+
+The lead-sheet discovery and IR-design phase is complete enough to begin
+performance-plan and arrangement-model design. Parser implementation, MIDI
+generation, and Logic Pro export have not started.
+
+Completed foundations:
+
+- lead-sheet reading conventions;
+- two human-confirmed golden chart fixtures;
+- lead-sheet IR v0.1;
+- JSON Schema validation for IR v0.1;
+- parser architecture and acceptance criteria;
+- source-image normalization and provenance rules.
+
+## Conceptual layers
+
+Each layer answers a different question and must remain independently reviewable.
+
+1. **Lead-sheet IR:** What does the chart say?
+2. **Performance plan:** What should this practice session play, in what order,
+   and under which repeat or turnaround choices?
+3. **Arrangement model:** How should the selected instruments realize that plan?
+4. **MIDI and Logic export:** How is the realization encoded and loaded?
+
+The lead-sheet IR must not contain voicing, instrumentation, swing, velocity,
+count-in, or Logic-specific decisions.
+
+## Directory map
+
+- `charts/` — untouched source charts and recorded analysis derivatives.
+- `analysis/` — human-readable chart analysis and confirmed IR fixtures.
+- `docs/` — project conventions, specifications, and architecture.
+- `templates/` — machine-validatable schemas and future reusable templates.
+- `midi/` — future generated MIDI deliverables.
+- `generated/` — future generated intermediate artifacts.
+- `logic/` — future Logic Pro session artifacts.
+- `archive/` — retired or superseded project artifacts.
+
+## Normative documents
+
+These define the current data contract and parser behavior:
+
+- `docs/lead-sheet-conventions.md`
+- `docs/intermediate-representation-v0.1.md`
+- `docs/parser-architecture-v0.1.md`
+- `templates/lead-sheet-ir.schema.json`
+
+## Golden fixtures
+
+### Tain't Nobody's Biz-ness If I Do
+
+- Human analysis: `analysis/taint-nobodys-biz-ness-if-i-do.md`
+- Confirmed IR: `analysis/taint-nobodys-biz-ness-if-i-do.ir.yaml`
+
+### Georgia on My Mind
+
+- Human analysis: `analysis/georgia-on-my-mind.md`
+- Confirmed IR: `analysis/georgia-on-my-mind.ir.yaml`
+
+## Validation boundary
+
+JSON Schema validation covers field presence, data types, enumerations, allowed
+object shapes, and other structural constraints. A later semantic validator will
+cover relationships that JSON Schema does not express cleanly, including:
+
+- unique IDs across the entire document;
+- section counts matching stored measures;
+- traversal ranges resolving to real measures;
+- calculated performed length matching the declared count;
+- beat values fitting the active meter;
+- chord events ordered within each measure;
+- optional groups and navigation behavior remaining internally consistent.
+
+Both current IR fixtures pass the v0.1 JSON Schema.
+
+## Next design work
+
+Define the performance-plan and arrangement-model boundaries before any MIDI or
+Logic Pro implementation begins.
+

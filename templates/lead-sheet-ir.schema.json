@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-jazz-studio.local/schemas/lead-sheet-ir-v0.1.schema.json",
+  "title": "AI Jazz Studio Lead-Sheet IR",
+  "description": "Machine-validatable structural schema for lead-sheet IR v0.1. It contains no MIDI or arrangement data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ir_version",
+    "document_id",
+    "source",
+    "chart",
+    "defaults",
+    "sections",
+    "performance",
+    "review"
+  ],
+  "properties": {
+    "ir_version": {"const": "0.1"},
+    "document_id": {"$ref": "#/$defs/id"},
+    "source": {"$ref": "#/$defs/source"},
+    "chart": {"$ref": "#/$defs/chart"},
+    "defaults": {"$ref": "#/$defs/defaults"},
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/section"}
+    },
+    "performance": {"$ref": "#/$defs/performance"},
+    "annotations": {"$ref": "#/$defs/annotations"},
+    "review": {"$ref": "#/$defs/review"}
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "nullableString": {
+      "type": ["string", "null"]
+    },
+    "positiveInteger": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "beat": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "boundary": {
+      "type": "string",
+      "enum": [
+        "single_bar",
+        "double_bar",
+        "final_bar",
+        "repeat_start",
+        "repeat_end"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "printed_title",
+        "printed_attribution",
+        "printed_tempo_text",
+        "printed_tempo_bpm",
+        "printed_key_signature",
+        "printed_time_signature",
+        "printed_section_labels"
+      ],
+      "properties": {
+        "image": {"type": "string", "minLength": 1},
+        "original_image": {"type": "string", "minLength": 1},
+        "analysis_image": {"type": "string", "minLength": 1},
+        "preprocessing": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "printed_title": {"type": "string", "minLength": 1},
+        "printed_attribution": {"$ref": "#/$defs/nullableString"},
+        "printed_tempo_text": {"$ref": "#/$defs/nullableString"},
+        "printed_tempo_bpm": {
+          "anyOf": [
+            {"type": "number", "exclusiveMinimum": 0},
+            {"type": "null"}
+          ]
+        },
+        "printed_key_signature": {"$ref": "#/$defs/nullableString"},
+        "printed_time_signature": {"$ref": "#/$defs/nullableString"},
+        "printed_section_labels": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "printed_navigation_marks": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "contains_later_annotations": {"type": "boolean"}
+      },
+      "oneOf": [
+        {
+          "required": ["image"],
+          "not": {"anyOf": [{"required": ["original_image"]}, {"required": ["analysis_image"]}]}
+        },
+        {
+          "required": ["original_image", "analysis_image"],
+          "not": {"required": ["image"]}
+        }
+      ]
+    },
+    "chart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "attributed_to",
+        "interpreted_key",
+        "key_confidence",
+        "written_measure_count",
+        "performed_measure_count"
+      ],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "attributed_to": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "interpreted_key": {"$ref": "#/$defs/nullableString"},
+        "key_confidence": {"$ref": "#/$defs/confidence"},
+        "written_measure_count": {"$ref": "#/$defs/positiveInteger"},
+        "performed_measure_count": {"$ref": "#/$defs/positiveInteger"}
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time_signature"],
+      "properties": {
+        "time_signature": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "written_measure_count", "measures"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "label": {"$ref": "#/$defs/nullableString"},
+        "role": {
+          "type": "string",
+          "enum": [
+            "repeated_shared_material",
+            "first_ending",
+            "second_ending",
+            "post_endings_continuation",
+            "section"
+          ]
+        },
+        "written_measure_count": {"$ref": "#/$defs/positiveInteger"},
+        "measures": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/measure"}
+        }
+      }
+    },
+    "measure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "number", "chord_events"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "number": {"$ref": "#/$defs/positiveInteger"},
+        "boundary_before": {"$ref": "#/$defs/boundary"},
+        "boundary_after": {"$ref": "#/$defs/boundary"},
+        "source_rhythmic_separator_after_beat": {"$ref": "#/$defs/beat"},
+        "navigation_mark_at_beat": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mark", "beat"],
+          "properties": {
+            "mark": {"type": "string", "minLength": 1},
+            "beat": {"$ref": "#/$defs/beat"}
+          }
+        },
+        "chord_events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/chordEvent"}
+        }
+      }
+    },
+    "chordEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "beat",
+        "source_symbol",
+        "normalized_symbol",
+        "confidence",
+        "onset_confidence"
+      ],
+      "properties": {
+        "beat": {"$ref": "#/$defs/beat"},
+        "source_symbol": {"$ref": "#/$defs/nullableString"},
+        "source_layer": {
+          "type": "string",
+          "enum": ["chart_print", "handwritten_annotation", "uncertain"],
+          "default": "chart_print"
+        },
+        "source_layer_confidence": {"$ref": "#/$defs/confidence"},
+        "normalized_symbol": {"type": "string", "minLength": 1},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "onset_confidence": {"$ref": "#/$defs/confidence"},
+        "optional": {"type": "boolean", "default": false},
+        "option_group": {"$ref": "#/$defs/id"},
+        "inferred": {"type": "boolean", "default": false},
+        "continues_previous": {"type": "boolean", "default": false}
+      }
+    },
+    "measureRangeReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["section", "measures"],
+      "properties": {
+        "section": {"$ref": "#/$defs/id"},
+        "measures": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*-[1-9][0-9]*$"
+        },
+        "repetitions": {"$ref": "#/$defs/positiveInteger"},
+        "pass": {"$ref": "#/$defs/positiveInteger"}
+      }
+    },
+    "optionalChordPolicy": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "string", "minLength": 1}
+        }
+      ]
+    },
+    "performance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["written_order", "optional_chord_policy"],
+      "properties": {
+        "written_order": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/measureRangeReference"}
+        },
+        "performed_order": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/measureRangeReference"}
+        },
+        "optional_chord_policy": {"$ref": "#/$defs/optionalChordPolicy"}
+      }
+    },
+    "annotations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_layer", "retained_in_authoritative_chord_grid", "summary"],
+      "properties": {
+        "source_layer": {
+          "type": "string",
+          "enum": ["handwritten_annotation", "uncertain"]
+        },
+        "retained_in_authoritative_chord_grid": {"type": "boolean"},
+        "summary": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "confirmed", "unresolved"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["provisional", "partially_confirmed", "human_confirmed"]
+        },
+        "confirmed": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

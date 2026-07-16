@@ -1,0 +1,218 @@
+ir_version: "0.1"
+document_id: taint-nobodys-biz-ness-if-i-do
+
+source:
+  image: charts/taint-nobodys-biz-ness-if-i-do.png
+  printed_title: "TAIN'T NOBODY'S BIZ-NESS IF I DO"
+  printed_attribution: "PORTER GRAINGER/EVERETT ROBBINS"
+  printed_tempo_text: "MED. SLOW"
+  printed_tempo_bpm: null
+  printed_key_signature: "1 sharp"
+  printed_time_signature: "4/4"
+  printed_section_labels: [INTRO, HEAD]
+
+chart:
+  title: "Tain't Nobody's Biz-ness If I Do"
+  attributed_to: [Porter Grainger, Everett Robbins]
+  interpreted_key: G major
+  key_confidence: high
+  written_measure_count: 32
+  performed_measure_count: 32
+
+defaults:
+  time_signature: "4/4"
+
+sections:
+  - id: intro
+    label: INTRO
+    written_measure_count: 16
+    measures:
+      - id: intro-01
+        number: 1
+        chord_events:
+          - {beat: 1, source_symbol: G, normalized_symbol: G, confidence: high, onset_confidence: high}
+      - id: intro-02
+        number: 2
+        chord_events:
+          - {beat: 1, source_symbol: B7, normalized_symbol: B7, confidence: high, onset_confidence: high}
+      - id: intro-03
+        number: 3
+        chord_events:
+          - {beat: 1, source_symbol: "E-", normalized_symbol: Em, confidence: high, onset_confidence: high}
+      - id: intro-04
+        number: 4
+        chord_events:
+          - {beat: 1, source_symbol: B7, normalized_symbol: B7, confidence: high, onset_confidence: high}
+        boundary_after: single_bar
+      - id: intro-05
+        number: 5
+        chord_events:
+          - {beat: 1, source_symbol: E7, normalized_symbol: E7, confidence: high, onset_confidence: high}
+      - id: intro-06
+        number: 6
+        chord_events:
+          - {beat: 1, source_symbol: "B-7", normalized_symbol: Bm7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: E7, normalized_symbol: E7, confidence: high, onset_confidence: high}
+      - id: intro-07
+        number: 7
+        chord_events:
+          - {beat: 1, source_symbol: "A-", normalized_symbol: Am, confidence: high, onset_confidence: high}
+      - id: intro-08
+        number: 8
+        chord_events:
+          - {beat: 1, source_symbol: E7, normalized_symbol: E7, confidence: high, onset_confidence: high}
+        boundary_after: single_bar
+      - id: intro-09
+        number: 9
+        chord_events:
+          - {beat: 1, source_symbol: "A-", normalized_symbol: Am, confidence: high, onset_confidence: high}
+      - id: intro-10
+        number: 10
+        chord_events:
+          - {beat: 1, source_symbol: E7, normalized_symbol: E7, confidence: high, onset_confidence: high}
+      - id: intro-11
+        number: 11
+        chord_events:
+          - {beat: 1, source_symbol: "A-", normalized_symbol: Am, confidence: high, onset_confidence: high}
+      - id: intro-12
+        number: 12
+        chord_events:
+          - {beat: 1, source_symbol: A, normalized_symbol: A, confidence: high, onset_confidence: high}
+        boundary_after: single_bar
+      - id: intro-13
+        number: 13
+        chord_events:
+          - {beat: 1, source_symbol: A7, normalized_symbol: A7, confidence: high, onset_confidence: high}
+      - id: intro-14
+        number: 14
+        chord_events:
+          - beat: 1
+            source_symbol: null
+            normalized_symbol: A7
+            confidence: medium
+            onset_confidence: high
+            inferred: true
+            continues_previous: true
+      - id: intro-15
+        number: 15
+        chord_events:
+          - {beat: 1, source_symbol: Eb7, normalized_symbol: Eb7, confidence: high, onset_confidence: high}
+      - id: intro-16
+        number: 16
+        chord_events:
+          - {beat: 1, source_symbol: D7, normalized_symbol: D7, confidence: high, onset_confidence: high}
+        boundary_after: double_bar
+
+  - id: head
+    label: HEAD
+    written_measure_count: 16
+    measures:
+      - id: head-01
+        number: 1
+        chord_events:
+          - {beat: 1, source_symbol: G, normalized_symbol: G, confidence: high, onset_confidence: high}
+      - id: head-02
+        number: 2
+        chord_events:
+          - {beat: 1, source_symbol: "F#-7b5", normalized_symbol: F#m7b5, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: B7, normalized_symbol: B7, confidence: high, onset_confidence: high}
+      - id: head-03
+        number: 3
+        chord_events:
+          - {beat: 1, source_symbol: "E-7", normalized_symbol: Em7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: G7/D, normalized_symbol: G7/D, confidence: high, onset_confidence: high}
+      - id: head-04
+        number: 4
+        chord_events:
+          - {beat: 1, source_symbol: C7, normalized_symbol: C7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "C#o7", normalized_symbol: C#dim7, confidence: high, onset_confidence: high}
+        boundary_after: single_bar
+      - id: head-05
+        number: 5
+        chord_events:
+          - {beat: 1, source_symbol: G/D, normalized_symbol: G/D, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "E-7", normalized_symbol: Em7, confidence: high, onset_confidence: high}
+      - id: head-06
+        number: 6
+        chord_events:
+          - {beat: 1, source_symbol: "A-7", normalized_symbol: Am7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: D7, normalized_symbol: D7, confidence: high, onset_confidence: high}
+      - id: head-07
+        number: 7
+        chord_events:
+          - {beat: 1, source_symbol: G, normalized_symbol: G, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: E7, normalized_symbol: E7, confidence: high, onset_confidence: high}
+      - id: head-08
+        number: 8
+        chord_events:
+          - {beat: 1, source_symbol: A7, normalized_symbol: A7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: D7, normalized_symbol: D7, confidence: high, onset_confidence: high}
+        boundary_after: double_bar
+      - id: head-09
+        number: 9
+        chord_events:
+          - {beat: 1, source_symbol: G, normalized_symbol: G, confidence: high, onset_confidence: high}
+      - id: head-10
+        number: 10
+        chord_events:
+          - {beat: 1, source_symbol: "F#-7b5", normalized_symbol: F#m7b5, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: B7, normalized_symbol: B7, confidence: high, onset_confidence: high}
+      - id: head-11
+        number: 11
+        chord_events:
+          - {beat: 1, source_symbol: "E-7", normalized_symbol: Em7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: G7/D, normalized_symbol: G7/D, confidence: high, onset_confidence: high}
+      - id: head-12
+        number: 12
+        chord_events:
+          - {beat: 1, source_symbol: C7, normalized_symbol: C7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "C#o7", normalized_symbol: C#dim7, confidence: high, onset_confidence: high}
+        boundary_after: single_bar
+      - id: head-13
+        number: 13
+        chord_events:
+          - {beat: 1, source_symbol: G/D, normalized_symbol: G/D, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "E-7", normalized_symbol: Em7, confidence: high, onset_confidence: high}
+      - id: head-14
+        number: 14
+        chord_events:
+          - {beat: 1, source_symbol: "A-7", normalized_symbol: Am7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: D7, normalized_symbol: D7, confidence: high, onset_confidence: high}
+      - id: head-15
+        number: 15
+        chord_events:
+          - {beat: 1, source_symbol: G, normalized_symbol: G, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "C-6", normalized_symbol: Cm6, confidence: high, onset_confidence: high}
+      - id: head-16
+        number: 16
+        chord_events:
+          - {beat: 1, source_symbol: G, normalized_symbol: G, confidence: high, onset_confidence: high}
+          - beat: 3
+            source_symbol: "(D7)"
+            normalized_symbol: D7
+            confidence: high
+            onset_confidence: high
+            optional: true
+        boundary_after: final_bar
+
+performance:
+  written_order:
+    - {section: intro, measures: "1-16", repetitions: 1}
+    - {section: head, measures: "1-16", repetitions: 1}
+  optional_chord_policy:
+    default: preserve_source_optionality
+    practice_loop: use_head_16_D7_as_turnaround
+
+review:
+  status: human_confirmed
+  confirmed:
+    - chart metadata
+    - section boundaries
+    - written measure counts
+    - intro chord identities
+    - head chord identities
+    - beat-3 placement of second chords
+    - Head measure 15 C-6 normalized as Cm6
+    - absence of notated repeats
+    - practice-loop use of the optional final D7 as a turnaround
+  unresolved: []
