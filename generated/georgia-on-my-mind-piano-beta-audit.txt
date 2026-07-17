@@ -1,0 +1,33 @@
+AI Jazz Studio MIDI Audit
+=========================
+File: midi/georgia-on-my-mind-piano-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Piano Comping)
+PPQ: 480
+Tempo: 68 BPM
+Meter: 4/4
+Key signature: F major (1 flat)
+Total bars: 98
+Count-in bars: 2
+Musical bars: 96
+Chord onsets: 190
+Note-on events: 733
+Release gap: 30 ticks (1/64 note)
+First piano onset: bar 3, beat 1
+Last piano onset: bar 98, beat 1
+Final chord: F6
+Optional final turnaround omitted: true
+
+Markers
+-------
+bar 1: COUNT IN
+bar 3: HEAD IN
+bar 35: PRACTICE CHORUS
+bar 67: HEAD OUT
+bar 98: FINE
+
+Segment onset counts
+--------------------
+head-in: 64
+practice-chorus-1: 64
+head-out: 62
