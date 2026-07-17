@@ -5,9 +5,10 @@ or scanned Real Book lead sheets into Logic Pro practice sessions.
 
 ## Current phase
 
-The lead-sheet discovery and IR-design phase is complete enough to begin
-performance-plan and arrangement-model design. Parser implementation, MIDI
-generation, and Logic Pro export have not started.
+The lead-sheet discovery and IR-design phase has produced its first verified
+end-to-end vertical slice: chart IR to performance plan to piano arrangement to
+Standard MIDI playback in Logic Pro. General parser implementation and
+multi-instrument arranging have not started.
 
 Completed foundations:
 
@@ -17,6 +18,14 @@ Completed foundations:
 - JSON Schema validation for IR v0.1;
 - parser architecture and acceptance criteria;
 - source-image normalization and provenance rules.
+
+Current downstream milestone:
+
+- performance-plan v0.1 and schema;
+- human-confirmed Georgia piano beta performance plan;
+- human-confirmed deterministic piano-comping arrangement model;
+- generated 68 BPM, 98-bar piano MIDI;
+- successful full-length playback in Logic Pro.
 
 ## Conceptual layers
 
@@ -40,6 +49,7 @@ count-in, or Logic-specific decisions.
 - `midi/` — future generated MIDI deliverables.
 - `generated/` — future generated intermediate artifacts.
 - `logic/` — future Logic Pro session artifacts.
+- `scripts/` — reproducible renderers and validation utilities.
 - `archive/` — retired or superseded project artifacts.
 
 ## Normative documents
@@ -50,6 +60,10 @@ These define the current data contract and parser behavior:
 - `docs/intermediate-representation-v0.1.md`
 - `docs/parser-architecture-v0.1.md`
 - `templates/lead-sheet-ir.schema.json`
+- `docs/performance-plan-v0.1.md`
+- `templates/performance-plan.schema.json`
+- `docs/piano-comping-v0.1.md`
+- `docs/logic-beta-workflow.md`
 
 ## Golden fixtures
 
@@ -79,8 +93,17 @@ cover relationships that JSON Schema does not express cleanly, including:
 
 Both current IR fixtures pass the v0.1 JSON Schema.
 
+## Verified beta result
+
+On July 16, 2026, the Georgia piano beta MIDI opened in Logic Pro with its tempo,
+meter, markers, count-in space, chord events, three-form session structure,
+continuing turnarounds, and final ending intact. Logic initially assigned the
+MIDI region to an external `GM Device 1` track. Moving the region to a software-
+instrument track with an acoustic piano patch produced successful audible
+playback through the complete session.
+
 ## Next design work
 
-Define the performance-plan and arrangement-model boundaries before any MIDI or
-Logic Pro implementation begins.
-
+Use live-practice feedback to decide whether to refine piano voicing and rhythm
+or add the first independent bass renderer. Changes remain experimental until
+reviewed and intentionally merged.

@@ -1,0 +1,154 @@
+# Piano Comping Arrangement v0.1
+
+Status: human-confirmed minimal beta arrangement baseline.
+
+## Purpose
+
+This model answers: **How should one piano track realize the selected performance
+plan?**
+
+Despite the name, v0.1 is intentionally closer to a dependable chord-guide track
+than an idiomatic jazz pianist. Reliability, audible harmony, form verification,
+and easy Logic inspection take priority over stylistic sophistication.
+
+## Inputs
+
+- one schema-valid, human-confirmed lead-sheet IR;
+- one reviewed performance plan;
+- a deterministic variation seed;
+- no melody data.
+
+## Output contract
+
+The first renderer produces one Standard MIDI track:
+
+- track name: `Piano Comping`;
+- MIDI channel: 1;
+- no embedded program change;
+- no automatic Logic patch selection;
+- no melody notes;
+- no bass or drum tracks;
+- no notes during reserved count-in bars;
+- chord notes aligned to the performance-plan timeline.
+
+Logic assigns or suggests an initial instrument when opening the MIDI file. The
+user may then select an acoustic piano patch.
+
+## Voicing policy
+
+For every authoritative chord event:
+
+1. Include the root because no bass track exists yet.
+2. Include the third when the chord defines one.
+3. Include the seventh when the chord defines one.
+4. Include the sixth for sixth chords.
+5. Include altered chord tones explicitly printed in the symbol.
+6. Add the fifth only when needed for clarity or voicing completeness.
+7. Do not invent ninths, elevenths, or thirteenths not present in the chart.
+
+The beta targets three or four notes per chord.
+
+## Register and voice leading
+
+- Lowest allowed note: C3 (MIDI 48).
+- Highest allowed note: C6 (MIDI 84).
+- Preferred center: C4 through C5.
+- Avoid crossing voices.
+- Prefer common tones.
+- Choose the nearest valid inversion from the previous voicing.
+- Avoid moving any upper voice more than seven semitones when a closer valid
+  solution exists.
+- Avoid duplicate roots unless required for a clear final sonority.
+
+## Rhythm policy
+
+- Trigger one voicing at every chord-event onset.
+- Hold it until immediately before the next chord event.
+- In one-chord measures, hold through the measure.
+- In two-chord measures, change on beats 1 and 3.
+- In three-chord measures, change on beats 1, 3, and 4.
+- Use no anticipations, syncopation, swing displacement, or fills in v0.1.
+- Leave a 1/64-note release gap before the next chord to prevent overlapping
+  notes. At 480 pulses per quarter note this equals 30 ticks.
+
+## Segment behavior
+
+### Head in
+
+- Velocity target: 64.
+- Plain sustained chord guide.
+- Continuing turnaround selected by the performance plan.
+
+### Practice chorus
+
+- Velocity target: 72.
+- Same rhythmic policy, slightly stronger dynamic level.
+- Continuing turnaround selected by the performance plan.
+
+### Head out
+
+- Velocity target: 64.
+- Same rhythmic policy.
+- Omit the optional final Gm7-C7 turnaround.
+- Hold the final F6 through the last measure.
+
+## Determinism
+
+The renderer must produce identical notes, timing, and velocities from identical
+IR, performance plan, arrangement model, and seed. Variation is reserved for a
+later version.
+
+Working seed: `4437`.
+
+## Logic beta workflow
+
+1. Open the generated single-track MIDI file as a new Logic project.
+2. Confirm the project tempo is 68 BPM, meter is 4/4, and key is F major.
+3. Keep the project tempo fixed.
+4. If Logic creates an external `GM Device 1` track, create a software-instrument
+   track with Option-Command-S and move the `Piano Comping` MIDI region onto it.
+5. Choose an acoustic piano patch and mute or delete the external MIDI track.
+6. Turn on Logic's metronome for the two reserved count-in bars if desired.
+7. Verify markers, chord timing, form transitions, turnaround use, and final stop.
+8. Save the Logic project separately; the generated MIDI remains reproducible.
+
+The first live test followed this external-track recovery path and then played
+audibly through the complete 98-bar session.
+
+## Acceptance criteria
+
+- Exactly one musical MIDI track.
+- No notes during count-in bars.
+- Every performed chord event has one corresponding voicing onset.
+- No annotation-layer symbols are rendered.
+- No optional final turnaround appears in the head-out segment.
+- All notes stay inside the declared register.
+- No stuck or overlapping notes at chord boundaries.
+- Markers and tempo match the reviewed performance plan.
+- Reopening the same MIDI produces the same structure.
+
+## First live-test result
+
+Verified in Logic Pro on July 16, 2026:
+
+- Format 1 MIDI opened successfully.
+- Tempo imported at 68 BPM and meter at 4/4.
+- COUNT IN and HEAD IN markers were visible at their expected bars.
+- Chord notes were visible in the imported region.
+- Initial silence was caused by external MIDI routing, not missing note events.
+- Moving the region from `GM Device 1` to a software piano instrument restored
+  audible playback.
+- The entire session played successfully.
+
+
+## Explicitly deferred
+
+- idiomatic syncopated comping;
+- swing and humanization;
+- rootless voicings;
+- interaction with bass or drums;
+- substitutions and added extensions;
+- fills and anticipations;
+- pedal-controller data;
+- tempo automation;
+- Logic patch and effects automation.

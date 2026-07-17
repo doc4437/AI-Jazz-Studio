@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-jazz-studio.local/schemas/performance-plan-v0.1.schema.json",
+  "title": "AI Jazz Studio Performance Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["plan_version", "plan_id", "source_ir", "title", "tempo", "meter", "count_in", "sequence", "markers", "session_summary", "review"],
+  "properties": {
+    "plan_version": {"const": "0.1"},
+    "plan_id": {"$ref": "#/$defs/id"},
+    "source_ir": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "document_id"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "document_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "title": {"type": "string", "minLength": 1},
+    "tempo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "bpm", "source"],
+      "properties": {
+        "mode": {"const": "fixed"},
+        "bpm": {"type": "number", "exclusiveMinimum": 0},
+        "source": {"enum": ["printed", "user_selected", "working_default"]},
+        "note": {"type": "string", "minLength": 1}
+      }
+    },
+    "meter": {"type": "string", "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"},
+    "count_in": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bars", "realization"],
+      "properties": {
+        "bars": {"type": "integer", "minimum": 0},
+        "realization": {"enum": ["logic_metronome", "future_click_track", "silent_reserved_bars"]}
+      }
+    },
+    "sequence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/segment"}
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bar", "name"],
+        "properties": {
+          "bar": {"type": "integer", "minimum": 1},
+          "name": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "session_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count_in_bars", "musical_bars", "total_bars", "form_length_bars", "performed_forms"],
+      "properties": {
+        "count_in_bars": {"type": "integer", "minimum": 0},
+        "musical_bars": {"type": "integer", "minimum": 1},
+        "total_bars": {"type": "integer", "minimum": 1},
+        "form_length_bars": {"type": "integer", "minimum": 1},
+        "performed_forms": {"type": "integer", "minimum": 1}
+      }
+    },
+    "review": {"$ref": "#/$defs/review"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "source_traversal", "repetitions", "start_bar", "optional_chord_policy", "ending_policy"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "role": {"enum": ["head_in", "practice_chorus", "head_out", "intro", "interlude", "outro"]},
+        "source_traversal": {"type": "string", "minLength": 1},
+        "repetitions": {"type": "integer", "minimum": 1},
+        "start_bar": {"type": "integer", "minimum": 1},
+        "optional_chord_policy": {"type": "string", "minLength": 1},
+        "ending_policy": {"enum": ["continue", "final"]}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "confirmed", "unresolved"],
+      "properties": {
+        "status": {"enum": ["provisional", "partially_confirmed", "human_confirmed"]},
+        "confirmed": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "unresolved": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+      }
+    }
+  }
+}
