@@ -67,3 +67,25 @@ confirmed chart IR
 -> Logic software instrument
 -> live practice playback
 ```
+
+## Tain't verified result
+
+Open `midi/taint-nobodys-biz-ness-if-i-do-piano-beta.mid` and use the same
+software-instrument recovery steps if Logic creates a `GM Device 1` track. This
+file was initially treated as an experiment. The listening pass evaluated:
+
+- whether 80 BPM feels appropriate for “Med. Slow”;
+- whether the 16-bar intro should occur only once;
+- whether the optional D7 creates a natural loop after head-in and the practice
+  chorus;
+- whether the final head-out resolves cleanly to G without that D7;
+- any generic piano voicing that is technically correct but awkward by ear.
+
+Report awkward chords by section, measure, and beat when possible. The audit file
+records selected MIDI notes, helping us decide whether each fix is chart-specific
+or belongs in the generic scoring rules.
+
+On July 17, 2026, both Georgia and Tain't were played through successfully in
+Logic. Tain't's 80 BPM tempo, session form, segment balance, final resolution,
+and generic voicings were accepted for the current beta. No chart-specific
+voicing overrides were required.
