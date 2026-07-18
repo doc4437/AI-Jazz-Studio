@@ -100,6 +100,26 @@ later version.
 
 Working seed: `4437`.
 
+## Generic engine and chart overrides
+
+The renderer now has two deliberately separate voicing paths:
+
+1. A generic chord-symbol interpreter builds root-inclusive candidate voicings
+   from normalized harmony, then scores register, common tones, and movement
+   from the preceding voicing.
+2. An arrangement may provide sparse, exact MIDI-note overrides for chords whose
+   voicing has been deliberately chosen or accepted by ear.
+
+The generic path supports the normalized qualities in the two golden fixtures:
+major and minor triads, dominant and major sevenths, minor sevenths,
+half-diminished and diminished sevenths, major and minor sixths, altered
+dominants (`7b9`, `7#5`), ninth chords, and slash basses.
+
+Georgia retains exact overrides for every chord symbol in its accepted beta.
+This makes it a regression fixture: the generic renderer must reproduce its MIDI
+byte-for-byte. Tain't initially uses no chart-specific overrides so listening can
+reveal where an override or a better general rule is warranted.
+
 ## Logic beta workflow
 
 1. Open the generated single-track MIDI file as a new Logic project.
@@ -139,6 +159,19 @@ Verified in Logic Pro on July 16, 2026:
 - Moving the region from `GM Device 1` to a software piano instrument restored
   audible playback.
 - The entire session played successfully.
+
+## Second-chart validation
+
+Tain't Nobody's Biz-ness If I Do is the first generic-voicing test. Its current
+performance plan and arrangement are now `human_confirmed`:
+
+- the source harmony and form remain human-confirmed in the IR;
+- 80 BPM was accepted as the practice tempo after listening;
+- the intro/head-in/practice-chorus/head-out session shape played successfully;
+- the generic chord voicings sounded appropriate for the current beta.
+
+This validates the generic engine on a chart with no voicing overrides while
+retaining Georgia as the byte-identical chart-specific regression fixture.
 
 
 ## Explicitly deferred

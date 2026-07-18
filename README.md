@@ -26,6 +26,11 @@ Current downstream milestone:
 - human-confirmed deterministic piano-comping arrangement model;
 - generated 68 BPM, 98-bar piano MIDI;
 - successful full-length playback in Logic Pro.
+- song-agnostic piano renderer with a generic voicing engine;
+- byte-identical preservation of the accepted Georgia beta through explicit
+  arrangement overrides;
+- human-confirmed Tain't piano beta successfully played in Logic without
+  chart-specific voicing overrides.
 
 ## Conceptual layers
 
@@ -104,6 +109,7 @@ playback through the complete session.
 
 ## Next design work
 
-Use live-practice feedback to decide whether to refine piano voicing and rhythm
-or add the first independent bass renderer. Changes remain experimental until
-reviewed and intentionally merged.
+Use future chart tests to continue separating chart-specific voicing choices
+from improvements that belong in the generic engine. The sustained-chord path is
+now validated on two charts; rhythm refinement or a first independent bass
+renderer can be considered as the next experimental layer.

@@ -1,0 +1,79 @@
+plan_version: "0.1"
+plan_id: taint-piano-beta-practice
+
+source_ir:
+  path: analysis/taint-nobodys-biz-ness-if-i-do.ir.yaml
+  document_id: taint-nobodys-biz-ness-if-i-do
+
+title: "Tain't Nobody's Biz-ness If I Do — Piano Beta Practice"
+
+tempo:
+  mode: fixed
+  bpm: 80
+  source: user_selected
+  note: "The chart says Med. Slow but prints no BPM; 80 BPM was accepted after playing the rendered session in Logic."
+
+meter: "4/4"
+
+count_in:
+  bars: 2
+  realization: logic_metronome
+
+sequence:
+  - id: intro
+    role: intro
+    source_traversal: sections.intro
+    repetitions: 1
+    start_bar: 3
+    optional_chord_policy: omit_final_turnaround
+    ending_policy: continue
+
+  - id: head-in
+    role: head_in
+    source_traversal: sections.head
+    repetitions: 1
+    start_bar: 19
+    optional_chord_policy: use_final_turnaround
+    ending_policy: continue
+
+  - id: practice-chorus-1
+    role: practice_chorus
+    source_traversal: sections.head
+    repetitions: 1
+    start_bar: 35
+    optional_chord_policy: use_final_turnaround
+    ending_policy: continue
+
+  - id: head-out
+    role: head_out
+    source_traversal: sections.head
+    repetitions: 1
+    start_bar: 51
+    optional_chord_policy: omit_final_turnaround
+    ending_policy: final
+
+markers:
+  - {bar: 1, name: "COUNT IN"}
+  - {bar: 3, name: "INTRO"}
+  - {bar: 19, name: "HEAD IN"}
+  - {bar: 35, name: "PRACTICE CHORUS"}
+  - {bar: 51, name: "HEAD OUT"}
+  - {bar: 66, name: "END"}
+
+session_summary:
+  count_in_bars: 2
+  musical_bars: 64
+  total_bars: 66
+  form_length_bars: 16
+  performed_forms: 4
+
+review:
+  status: human_confirmed
+  confirmed:
+    - one written 16-bar intro before the head
+    - 16-bar head used for head-in, practice chorus, and head-out
+    - optional final D7 used as a continuing turnaround
+    - optional final D7 omitted on the final head-out
+    - 80 BPM practice tempo
+    - complete four-segment session played successfully in Logic
+  unresolved: []
