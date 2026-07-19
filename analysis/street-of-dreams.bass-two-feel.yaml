@@ -1,0 +1,56 @@
+arrangement_version: "0.2"
+arrangement_id: street-of-dreams-bass-two-feel-beta
+performance_plan: analysis/street-of-dreams.performance.yaml
+renderer: bass_guide_v0.2
+
+output:
+  midi: midi/street-of-dreams-bass-two-feel-beta.mid
+  audit: generated/street-of-dreams-bass-two-feel-beta-audit.txt
+
+tracks:
+  - track_id: bass-two-feel
+    track_name: "Bass Two-Feel"
+    role: bass_foundation
+    midi_channel: 2
+    instrument_hint: upright_bass
+    embedded_program_change: false
+    include_during_count_in: false
+
+pitch:
+  mode: authoritative_bass_or_root_with_generated_fifth
+  slash_bass_precedence: true
+  lowest_midi_note: 28
+  highest_midi_note: 48
+  preferred_lowest_midi_note: 33
+  preferred_highest_midi_note: 48
+  octave_policy: voice_led_preferred_register
+
+rhythm:
+  mode: two_feel_root_fifth
+  trigger_on_every_chord_event: true
+  add_beat_3_fifth_in_one_chord_measures: true
+  preserve_final_root: true
+  release_gap_note_value: "1/64"
+  repeated_pulse: false
+  approach_notes: false
+  walking: false
+  humanization: false
+
+segments:
+  head-in: {velocity: 68, final_turnaround: include}
+  practice-chorus-1: {velocity: 76, final_turnaround: include}
+  head-out: {velocity: 68, final_turnaround: omit, hold_final_note: true}
+
+review:
+  status: human_confirmed
+  confirmed:
+    - bass-only two-feel experiment
+    - authoritative root or slash bass on every printed chord onset
+    - generated chord fifth on beat 3 only in one-chord measures
+    - no generated beat-3 fifth in the final measure
+    - voice-led octave placement biased above the bottom of the instrument
+    - no walking, approach notes, fills, or substitutions
+    - raised register played successfully in Logic
+    - root-fifth two-feel accepted as a clear improvement over the sustained guide
+    - combined piano-and-bass playback succeeded in Logic
+  unresolved: []

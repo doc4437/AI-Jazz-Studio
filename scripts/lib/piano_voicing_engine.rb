@@ -12,6 +12,7 @@ module PianoVoicingEngine
     "m" => [0, 3, 7],
     "7" => [0, 4, 7, 10],
     "m7" => [0, 3, 7, 10],
+    "m9" => [0, 3, 10, 14],
     "maj7" => [0, 4, 7, 11],
     "m7b5" => [0, 3, 6, 10],
     "dim7" => [0, 3, 6, 9],
@@ -39,7 +40,7 @@ module PianoVoicingEngine
 
   def parse(symbol)
     chord, slash_bass = symbol.split("/", 2)
-    match = chord.match(/\A([A-G](?:#|b)?)(maj7|m7b5|dim7|m7|m6|m|7b9|7#5|7|9|6)?\z/)
+    match = chord.match(/\A([A-G](?:#|b)?)(maj7|m7b5|dim7|m9|m7|m6|m|7b9|7#5|7|9|6)?\z/)
     raise "unsupported normalized chord symbol: #{symbol}" unless match
 
     quality = match[2] || ""
@@ -60,6 +61,13 @@ module PianoVoicingEngine
     maximum = rules.dig("notes_per_chord", "maximum").to_i
     chord_pcs = QUALITY_INTERVALS.fetch(parsed.quality).map { |interval| (parsed.root_pc + interval) % 12 }.uniq
     bass_pc = parsed.bass_pc || parsed.root_pc
+
+    # A slash bass is authoritative. If it creates a five-note sonority under
+    # the beta's four-note ceiling, omit the chord root before any defining
+    # quality tone. Example: Fm9/Bb -> Bb bass with Ab, Eb, and G above.
+    if parsed.bass_pc && !chord_pcs.include?(parsed.bass_pc) && chord_pcs.length + 1 > maximum
+      chord_pcs = chord_pcs.reject { |pc| pc == parsed.root_pc }
+    end
 
     bass_notes = (low..[high, low + 23].min).select { |note| note % 12 == bass_pc }
     bass_notes.flat_map do |bass|

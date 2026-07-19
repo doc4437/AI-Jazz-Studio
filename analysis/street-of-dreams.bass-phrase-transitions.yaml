@@ -1,0 +1,73 @@
+arrangement_version: "0.3"
+arrangement_id: street-of-dreams-bass-phrase-transitions-beta
+performance_plan: analysis/street-of-dreams.performance.yaml
+renderer: bass_guide_v0.3
+
+output:
+  midi: midi/street-of-dreams-bass-phrase-transitions-beta.mid
+  audit: generated/street-of-dreams-bass-phrase-transitions-beta-audit.txt
+
+tracks:
+  - track_id: bass-phrase-transitions
+    track_name: "Bass Phrase Transitions"
+    role: bass_foundation
+    midi_channel: 2
+    instrument_hint: upright_bass
+    embedded_program_change: false
+    include_during_count_in: false
+
+pitch:
+  mode: authoritative_bass_or_root_with_generated_fifth
+  slash_bass_precedence: true
+  lowest_midi_note: 28
+  highest_midi_note: 48
+  preferred_lowest_midi_note: 33
+  preferred_highest_midi_note: 48
+  octave_policy: voice_led_preferred_register
+
+rhythm:
+  mode: two_feel_root_fifth
+  trigger_on_every_chord_event: true
+  add_beat_3_fifth_in_one_chord_measures: true
+  preserve_final_root: true
+  release_gap_note_value: "1/64"
+  repeated_pulse: false
+  approach_notes: phrase_boundaries_only
+  walking: false
+  humanization: false
+
+transition_windows:
+  - after_source_measure: common-04
+    pattern: chromatic_below_quarter
+    musical_motion: C7_to_F9
+  - after_source_measure: common-08
+    pattern: chromatic_below_quarter
+    musical_motion: Eb7_to_Ab6
+  - after_source_measure: common-12
+    pattern: chromatic_below_quarter
+    musical_motion: C7_to_F9
+  - after_source_measure: ending-1-01
+    pattern: chromatic_below_quarter
+    musical_motion: C7_to_repeated_F9
+  - after_source_measure: ending-2-01
+    pattern: chromatic_below_quarter
+    musical_motion: optional_C7_to_next_chorus_F9
+
+segments:
+  head-in: {velocity: 68, final_turnaround: include}
+  practice-chorus-1: {velocity: 76, final_turnaround: include}
+  head-out: {velocity: 68, final_turnaround: omit, hold_final_note: true}
+
+review:
+  status: human_confirmed
+  confirmed:
+    - human-confirmed v0.2 two-feel retained as the baseline
+    - transition windows declared in the arrangement rather than the lead-sheet IR
+    - one deterministic chromatic approach on beat 4 at selected phrase boundaries
+    - every generated approach targets the next authoritative bass onset
+    - final E-flat remains unembellished when no next chorus follows
+    - no continuous walking or swung-eighth generation
+    - phrase-boundary choices played successfully in Logic
+    - chromatic-below approach vocabulary accepted
+    - v0.3 preferred over the sustained guide and plain two-feel
+  unresolved: []

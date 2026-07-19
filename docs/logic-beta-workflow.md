@@ -89,3 +89,88 @@ On July 17, 2026, both Georgia and Tain't were played through successfully in
 Logic. Tain't's 80 BPM tempo, session form, segment balance, final resolution,
 and generic voicings were accepted for the current beta. No chart-specific
 voicing overrides were required.
+
+## Street of Dreams listening pass
+
+Open `midi/street-of-dreams-piano-beta.mid` and route the region to a software
+piano instrument if Logic initially creates an external `GM Device 1` track.
+The plan and arrangement remain `partially_confirmed` until this pass.
+
+Listen for:
+
+- whether 68 BPM feels appropriate for the printed “Ballad” direction;
+- whether three complete 32-measure choruses are useful in practice;
+- whether each chorus correctly takes the first ending on its first internal
+  pass and the second ending on its second internal pass;
+- whether the required first-ending C7 and continuing optional second-ending C7
+  both lead naturally back to F9;
+- whether the head-out omits the optional C7 and resolves cleanly to E-flat 6;
+- whether `Fm9/Bb` sounds clear with B-flat in the bass and the chord root
+  omitted under the four-note ceiling;
+- any other generic voicing that is awkward despite matching the printed chord.
+
+## Street of Dreams bass-guide pass
+
+Open `midi/street-of-dreams-bass-guide-beta.mid` as a separate Logic project for
+the first audition. If it imports onto `GM Device 1`, create a software-instrument
+track, move the `Bass Guide` region onto it, and choose an upright or acoustic
+bass patch from the Library.
+
+This file intentionally contains no piano. Listen for:
+
+- whether the low register is clear on the selected bass patch;
+- whether each sustained note changes exactly with the printed harmony;
+- whether B-flat, rather than F, sounds under every `Fm9/Bb`;
+- whether the first-ending C bass leads naturally into the repeated F;
+- whether the optional final C bass works between continuing choruses;
+- whether the final head-out stops on E-flat without the optional C;
+- whether the stronger practice-chorus velocity is useful or distracting;
+- whether sustained structural notes are sufficiently useful to validate the
+  bass layer before introducing a rhythmic pulse.
+
+Do not combine this region with piano yet. The bass-only pass is designed to
+make register, timing, and pitch-policy problems unmistakable.
+
+### Two-feel comparison
+
+After hearing the sustained guide, open
+`midi/street-of-dreams-bass-two-feel-beta.mid` with the same bass patch. Compare
+it directly with v0.1 rather than judging it as a finished walking line.
+
+The two-feel should:
+
+- sit somewhat higher on the instrument;
+- state roots or slash basses on every authoritative harmony change;
+- add a fifth on beat 3 only when the measure contains one printed chord;
+- leave two-chord measures unchanged on beats 1 and 3;
+- add no chromatic approaches or walking notes;
+- hold E-flat as the unembellished final bass note.
+
+Evaluate whether the added beat-3 motion supplies useful pulse without becoming
+mechanical, and whether the raised register blends more naturally with piano.
+
+### Phrase-transition comparison
+
+After accepting the two-feel, audition
+`midi/street-of-dreams-bass-phrase-transitions-beta.mid` through the same bass
+patch. V0.3 should sound identical to v0.2 except at curated phrase endings,
+where one new quarter note appears on beat 4 and approaches the following root
+chromatically from below.
+
+Listen especially at:
+
+- C7 leading into F9 after common measures 4 and 12;
+- E-flat 7 leading into A-flat 6 after common measure 8;
+- first-ending C7 leading into the repeated F9;
+- second-ending C7 leading into a new chorus;
+- the final E-flat, which must remain free of an added approach.
+
+The question is not yet whether the line resembles a complete bassist. Decide
+whether activity limited to phrase boundaries creates forward motion while
+preserving the spacious two-feel elsewhere.
+
+On July 18, 2026, all three Street of Dreams bass versions played successfully
+in Logic. The raised two-feel was a clear improvement over the sustained guide,
+and the phrase-transition version was preferred by a wide margin. V0.3 is now
+the human-confirmed default for future bass arrangements. Swung-eighth pickups
+and longer walking transitions remain separate future experiments.

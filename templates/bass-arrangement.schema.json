@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-jazz-studio.local/schemas/bass-arrangement-v0.schema.json",
+  "title": "AI Jazz Studio Bass Arrangement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["arrangement_version", "arrangement_id", "performance_plan", "renderer", "output", "tracks", "pitch", "rhythm", "segments", "review"],
+  "properties": {
+    "arrangement_version": {"enum": ["0.1", "0.2", "0.3"]},
+    "arrangement_id": {"$ref": "#/$defs/id"},
+    "performance_plan": {"type": "string", "minLength": 1},
+    "renderer": {"enum": ["bass_guide_v0.1", "bass_guide_v0.2", "bass_guide_v0.3"]},
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["midi", "audit"],
+      "properties": {
+        "midi": {"type": "string", "pattern": "^midi/.+\\.mid$"},
+        "audit": {"type": "string", "pattern": "^generated/.+\\.txt$"}
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {"$ref": "#/$defs/track"}
+    },
+    "pitch": {"$ref": "#/$defs/pitch"},
+    "rhythm": {"$ref": "#/$defs/rhythm"},
+    "transition_windows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/transition"}
+    },
+    "segments": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/segment"}
+    },
+    "review": {"$ref": "#/$defs/review"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"arrangement_version": {"const": "0.1"}}},
+      "then": {
+        "properties": {
+          "renderer": {"const": "bass_guide_v0.1"},
+          "rhythm": {"properties": {"mode": {"const": "sustain_to_next_chord"}}}
+        },
+        "not": {"required": ["transition_windows"]}
+      }
+    },
+    {
+      "if": {"properties": {"arrangement_version": {"const": "0.2"}}},
+      "then": {
+        "properties": {
+          "renderer": {"const": "bass_guide_v0.2"},
+          "rhythm": {"properties": {"mode": {"const": "two_feel_root_fifth"}}}
+        },
+        "not": {"required": ["transition_windows"]}
+      }
+    },
+    {
+      "if": {"properties": {"arrangement_version": {"const": "0.3"}}},
+      "then": {
+        "required": ["transition_windows"],
+        "properties": {
+          "renderer": {"const": "bass_guide_v0.3"},
+          "rhythm": {"properties": {"mode": {"const": "two_feel_root_fifth"}}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["track_id", "track_name", "role", "midi_channel", "instrument_hint", "embedded_program_change", "include_during_count_in"],
+      "properties": {
+        "track_id": {"$ref": "#/$defs/id"},
+        "track_name": {"type": "string", "minLength": 1},
+        "role": {"const": "bass_foundation"},
+        "midi_channel": {"type": "integer", "minimum": 1, "maximum": 16},
+        "instrument_hint": {"enum": ["upright_bass", "acoustic_bass", "electric_bass"]},
+        "embedded_program_change": {"const": false},
+        "include_during_count_in": {"const": false}
+      }
+    },
+    "pitch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "slash_bass_precedence", "lowest_midi_note", "highest_midi_note", "octave_policy"],
+      "properties": {
+        "mode": {"enum": ["authoritative_bass_or_root", "authoritative_bass_or_root_with_generated_fifth"]},
+        "slash_bass_precedence": {"const": true},
+        "lowest_midi_note": {"type": "integer", "minimum": 0, "maximum": 127},
+        "highest_midi_note": {"type": "integer", "minimum": 0, "maximum": 127},
+        "preferred_lowest_midi_note": {"type": "integer", "minimum": 0, "maximum": 127},
+        "preferred_highest_midi_note": {"type": "integer", "minimum": 0, "maximum": 127},
+        "octave_policy": {"enum": ["lowest_available_pitch", "voice_led_preferred_register"]}
+      }
+    },
+    "rhythm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "trigger_on_every_chord_event", "release_gap_note_value", "repeated_pulse", "approach_notes", "walking", "humanization"],
+      "properties": {
+        "mode": {"enum": ["sustain_to_next_chord", "two_feel_root_fifth"]},
+        "trigger_on_every_chord_event": {"const": true},
+        "add_beat_3_fifth_in_one_chord_measures": {"type": "boolean"},
+        "preserve_final_root": {"type": "boolean"},
+        "release_gap_note_value": {"const": "1/64"},
+        "repeated_pulse": {"const": false},
+        "approach_notes": {"enum": [false, "phrase_boundaries_only"]},
+        "walking": {"const": false},
+        "humanization": {"const": false}
+      }
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["after_source_measure", "pattern", "musical_motion"],
+      "properties": {
+        "after_source_measure": {"$ref": "#/$defs/id"},
+        "pattern": {"const": "chromatic_below_quarter"},
+        "musical_motion": {"type": "string", "minLength": 1}
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["velocity", "final_turnaround"],
+      "properties": {
+        "velocity": {"type": "integer", "minimum": 1, "maximum": 127},
+        "final_turnaround": {"enum": ["include", "omit"]},
+        "hold_final_note": {"type": "boolean"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "confirmed", "unresolved"],
+      "properties": {
+        "status": {"enum": ["provisional", "partially_confirmed", "human_confirmed"]},
+        "confirmed": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "unresolved": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+      }
+    }
+  }
+}

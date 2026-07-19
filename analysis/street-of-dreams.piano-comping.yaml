@@ -1,0 +1,61 @@
+arrangement_version: "0.1"
+arrangement_id: street-of-dreams-piano-comping-beta
+performance_plan: analysis/street-of-dreams.performance.yaml
+renderer: piano_comping_v0.1
+variation_seed: 4437
+
+output:
+  midi: midi/street-of-dreams-piano-beta.mid
+  audit: generated/street-of-dreams-piano-beta-audit.txt
+
+tracks:
+  - track_id: piano-comping
+    track_name: "Piano Comping"
+    role: harmonic_accompaniment
+    midi_channel: 1
+    instrument_hint: acoustic_piano
+    embedded_program_change: false
+    include_during_count_in: false
+
+voicing:
+  notes_per_chord: {minimum: 3, maximum: 4}
+  include_root: true
+  include_third_when_defined: true
+  include_seventh_when_defined: true
+  include_sixth_when_defined: true
+  include_printed_alterations: true
+  invent_unprinted_extensions: false
+  range: {lowest_midi_note: 48, highest_midi_note: 84}
+  preferred_center: {lowest_midi_note: 60, highest_midi_note: 72}
+  maximum_preferred_upper_voice_motion_semitones: 7
+  prefer_common_tones: true
+
+voicing_overrides:
+  symbols: {}
+
+rhythm:
+  mode: sustain_to_next_chord
+  trigger_on_every_chord_event: true
+  release_gap_note_value: "1/64"
+  anticipations: false
+  syncopation: false
+  humanization: false
+
+segments:
+  head-in: {velocity: 64, final_turnaround: include}
+  practice-chorus-1: {velocity: 72, final_turnaround: include}
+  head-out: {velocity: 64, final_turnaround: omit, hold_final_chord: true}
+
+review:
+  status: human_confirmed
+  confirmed:
+    - single-track beta scope
+    - generic root-inclusive policy except where an authoritative slash bass requires root omission
+    - deterministic sustained-chord rhythm
+    - separate Logic patch selection
+    - C3-C6 register
+    - velocity targets 64 and 72
+    - Fm9/Bb generic voicing played successfully in Logic
+    - remaining generic voicings played successfully in Logic
+    - segment balance accepted for the beta
+  unresolved: []

@@ -68,6 +68,8 @@ These define the current data contract and parser behavior:
 - `docs/performance-plan-v0.1.md`
 - `templates/performance-plan.schema.json`
 - `docs/piano-comping-v0.1.md`
+- `docs/bass-guide-v0.1.md`
+- `templates/bass-arrangement.schema.json`
 - `docs/logic-beta-workflow.md`
 
 ## Golden fixtures
@@ -81,6 +83,16 @@ These define the current data contract and parser behavior:
 
 - Human analysis: `analysis/georgia-on-my-mind.md`
 - Confirmed IR: `analysis/georgia-on-my-mind.ir.yaml`
+
+### Street of Dreams
+
+- Human analysis: `analysis/street-of-dreams.md`
+- Confirmed IR: `analysis/street-of-dreams.ir.yaml`
+- Provisional performance plan: `analysis/street-of-dreams.performance.yaml`
+- Provisional arrangement: `analysis/street-of-dreams.piano-comping.yaml`
+- Provisional bass guide: `analysis/street-of-dreams.bass-guide.yaml`
+- Human-confirmed bass two-feel: `analysis/street-of-dreams.bass-two-feel.yaml`
+- Human-confirmed phrase-transition bass: `analysis/street-of-dreams.bass-phrase-transitions.yaml`
 
 ## Validation boundary
 
