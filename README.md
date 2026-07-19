@@ -69,6 +69,10 @@ These define the current data contract and parser behavior:
 - `templates/performance-plan.schema.json`
 - `docs/piano-comping-v0.1.md`
 - `docs/bass-guide-v0.1.md`
+- `docs/drum-map-calibration.md`
+- `docs/brush-drums-v0.1.md`
+- `templates/drum-map.schema.json`
+- `templates/brush-drum-arrangement.schema.json`
 - `templates/bass-arrangement.schema.json`
 - `docs/logic-beta-workflow.md`
 
@@ -93,6 +97,9 @@ These define the current data contract and parser behavior:
 - Provisional bass guide: `analysis/street-of-dreams.bass-guide.yaml`
 - Human-confirmed bass two-feel: `analysis/street-of-dreams.bass-two-feel.yaml`
 - Human-confirmed phrase-transition bass: `analysis/street-of-dreams.bass-phrase-transitions.yaml`
+- Provisional brush drums: `analysis/street-of-dreams.brush-drums.yaml`
+- Provisional expanded brush drums: `analysis/street-of-dreams.brush-drums-expanded.yaml`
+- Human-confirmed strong brush drums: `analysis/street-of-dreams.brush-drums-strong.yaml`
 
 ## Validation boundary
 

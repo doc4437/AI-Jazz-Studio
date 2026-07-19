@@ -1,0 +1,75 @@
+drum_map_version: "0.1"
+profile_id: logic-speakeasy-brushes
+
+target:
+  application: Logic Pro
+  instrument: Drum Kit Designer
+  patch: Speakeasy
+  input_mapping: GM
+
+note_naming:
+  convention: logic
+  anchor: "MIDI 24 = C0; MIDI 36 = C1"
+
+observed_capabilities:
+  source: user_inspected_piano_roll_labels
+  articulations:
+    - snare_sweeps_8th_note
+    - snare_sweeps_16th_note
+    - snare_half_note_circles
+    - snare_quarter_note_circles
+    - snare_sweep_accents
+    - snare_sweep_accent_hit
+    - sweep_stroke
+    - snare_center_mutes
+    - snare_drag
+    - hi_hat_foot_close
+    - hi_hat_foot_splash
+    - ordinary_gm_kit_pieces
+
+calibration:
+  midi: midi/logic-speakeasy-brushes-calibration.mid
+  audit: generated/logic-speakeasy-brushes-calibration-audit.txt
+  tempo_bpm: 68
+  count_in_bars: 1
+  first_midi_note: 14
+  last_midi_note: 55
+  bars_per_note: 1
+  note_duration_bars: 1
+  velocity: 72
+  midi_channel: 1
+
+confirmed_mapping:
+  snare_quarter_note_circles: 19
+  snare_half_note_circles: 21
+  hi_hat_foot_splash: 31
+  hi_hat_foot_close_low_alias: 33
+  hi_hat_foot_close_gm: 44
+  snare_rimshot: 40
+  hi_hat_closed: 42
+  kick_primary: 36
+
+observed_mapping_pending_audition:
+  sweep_stroke: {midi_note: 14, logic_note: D-1}
+  snare_sweep_accent_hit: {midi_note: 15, logic_note: D#-1}
+  snare_sweep_accents: {midi_note: 16, logic_note: E-1}
+  snare_quarter_note_circles: {midi_note: 19, logic_note: G-1}
+  snare_half_note_circles: {midi_note: 21, logic_note: A-1}
+  snare_sweeps_16th_note: {midi_note: 23, logic_note: B-1}
+  snare_sweeps_8th_note: {midi_note: 24, logic_note: C0}
+  snare_center_mute_1: {midi_note: 25, logic_note: C#0}
+  snare_center_mute_2: {midi_note: 27, logic_note: D#0}
+
+review:
+  status: human_confirmed
+  confirmed:
+    - Speakeasy is a Drum Kit Designer patch
+    - extended brush sweep and circle articulations are visible in Logic
+    - ordinary kit and cymbal articulations are visible in Logic
+    - Logic C0 and C1 anchors are visible in the Piano Roll
+    - half-note circles auditioned as the preferred smooth ballad texture
+    - quarter-note circles auditioned as a convincing more-pulsed brush texture
+    - pedal hi-hat close and foot splash auditioned successfully
+    - snare rimshot and subtle closed hi-hat auditioned successfully
+  unresolved:
+    - select and confirm ride or cymbal colors only when a future arrangement requires them

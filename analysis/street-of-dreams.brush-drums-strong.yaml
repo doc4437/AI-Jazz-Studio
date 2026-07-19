@@ -1,0 +1,111 @@
+arrangement_version: "0.3"
+arrangement_id: street-of-dreams-brush-drums-strong-beta
+performance_plan: analysis/street-of-dreams.performance.yaml
+drum_map_profile: analysis/logic-speakeasy-brushes.drum-map.yaml
+renderer: brush_drums_v0.3
+
+output:
+  midi: midi/street-of-dreams-brush-drums-strong-beta.mid
+  audit: generated/street-of-dreams-brush-drums-strong-beta-audit.txt
+
+tracks:
+  - track_id: brush-drums-strong
+    track_name: "Brush Drums Strong"
+    role: rhythmic_accompaniment
+    midi_channel: 1
+    instrument_hint: logic_drum_kit_designer_speakeasy
+    embedded_program_change: false
+    include_during_count_in: false
+
+texture:
+  voice: snare_half_note_circles
+  realization: one_held_note_per_segment
+  release_gap_note_value: "1/64"
+
+timekeeping:
+  voice: hi_hat_foot_close_gm
+  beats: [2, 4]
+  note_length_note_value: "1/32"
+
+kick:
+  voice: kick_primary
+  mode: segment_shaped_feathering
+  beats: [1, 3]
+
+orchestration:
+  kick: true
+  fills: true
+  rimshots: true
+  foot_splashes: true
+  closed_hi_hat_details: true
+  swung_time: true
+  ride: false
+  crashes: false
+  humanization: false
+
+phrase_colors:
+  - {after_source_measure: common-04, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: common-08, pattern: foot_splash}
+  - {after_source_measure: common-12, pattern: rimshot_swung_pickup}
+  - {after_source_measure: ending-1-01, pattern: rimshot_swung_pickup}
+  - {after_source_measure: ending-2-01, pattern: foot_splash, continuing_only: true}
+
+final_accent:
+  voice: snare_rimshot
+  placement: final_bar_beat_1
+
+segments:
+  head-in:
+    circle_voice: snare_half_note_circles
+    circle_velocity: 52
+    hi_hat_velocity: 38
+    kick_beats: [1, 3]
+    kick_velocities: [34, 0, 28, 0]
+    beat_1_velocity: 34
+    beat_3_velocity: 28
+    color_velocity: 49
+    rimshot_velocity: 56
+    swing_hat_pattern: false
+  practice-chorus-1:
+    circle_voice: snare_quarter_note_circles
+    circle_velocity: 62
+    hi_hat_velocity: 47
+    kick_beats: [1, 2, 3, 4]
+    kick_velocities: [43, 30, 37, 32]
+    beat_1_velocity: 43
+    beat_3_velocity: 37
+    color_velocity: 58
+    rimshot_velocity: 68
+    swing_hat_pattern: true
+    swing_hat_velocities: [44, 38, 34, 42, 38, 34]
+  head-out:
+    circle_voice: snare_quarter_note_circles
+    circle_velocity: 56
+    hi_hat_velocity: 40
+    kick_beats: [1, 3]
+    kick_velocities: [36, 0, 30, 0]
+    beat_1_velocity: 36
+    beat_3_velocity: 30
+    color_velocity: 51
+    rimshot_velocity: 60
+    swing_hat_pattern: false
+    final_accent_velocity: 62
+    clean_final_release: true
+
+review:
+  status: human_confirmed
+  confirmed:
+    - v0.2 phrase-shaped foundation retained and strengthened
+    - practice chorus uses a complete swung closed-hi-hat time pattern
+    - practice chorus feathers kick on all four beats
+    - head-in and head-out retain more spacious half-time kick placement
+    - strong phrase boundaries use a rimshot plus swung pickup
+    - splashes replace conflicting beat-4 hat events
+    - final ending receives no turnaround fill
+    - final rimshot is intentionally more assertive
+    - complete arrangement played successfully with piano and bass in Logic
+    - practice-chorus strength and dynamic arc accepted
+    - swung closed-hi-hat time accepted with the circle texture
+    - stronger phrase pickups and final rimshot accepted
+    - v0.3 selected as the preferred drum baseline
+  unresolved: []

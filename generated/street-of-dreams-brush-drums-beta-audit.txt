@@ -1,0 +1,33 @@
+AI Jazz Studio Brush Drum MIDI Audit
+===================================
+Title: Street of Dreams — Piano Beta Practice
+File: midi/street-of-dreams-brush-drums-beta.mid
+Drum map: logic-speakeasy-brushes
+Target patch: Speakeasy
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Brush Drums)
+Tempo: 68 BPM
+Meter: 4/4
+Total bars: 98
+Count-in bars: 2
+Held-circle events: 3
+Pedal-hi-hat events: 192
+Feathered-kick events: 0
+Swing-time events: 0
+Phrase-color events: 0
+Final-accent events: 0
+Total drum onsets: 195
+Hi-hat mapping: hi_hat_foot_close_gm -> MIDI 44
+First onset: bar 3, beat 1
+Final circle release gap: 30 ticks
+
+Segment event counts
+--------------------
+head-in: 65
+practice-chorus-1: 65
+head-out: 65
+
+Event-kind counts
+-----------------
+held_circle: 3
+hi_hat_foot_close: 192

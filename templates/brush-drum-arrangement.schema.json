@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-jazz-studio.local/schemas/brush-drum-arrangement-v0.schema.json",
+  "title": "AI Jazz Studio Brush Drum Arrangement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["arrangement_version", "arrangement_id", "performance_plan", "drum_map_profile", "renderer", "output", "tracks", "texture", "timekeeping", "orchestration", "segments", "review"],
+  "properties": {
+    "arrangement_version": {"enum": ["0.1", "0.2", "0.3"]},
+    "arrangement_id": {"$ref": "#/$defs/id"},
+    "performance_plan": {"type": "string", "minLength": 1},
+    "drum_map_profile": {"type": "string", "minLength": 1},
+    "renderer": {"enum": ["brush_drums_v0.1", "brush_drums_v0.2", "brush_drums_v0.3"]},
+    "output": {
+      "type": "object", "additionalProperties": false, "required": ["midi", "audit"],
+      "properties": {
+        "midi": {"type": "string", "pattern": "^midi/.+\\.mid$"},
+        "audit": {"type": "string", "pattern": "^generated/.+\\.txt$"}
+      }
+    },
+    "tracks": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"$ref": "#/$defs/track"}},
+    "texture": {"$ref": "#/$defs/texture"},
+    "timekeeping": {"$ref": "#/$defs/timekeeping"},
+    "kick": {"$ref": "#/$defs/kick"},
+    "orchestration": {"$ref": "#/$defs/orchestration"},
+    "phrase_colors": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/phraseColor"}},
+    "final_accent": {"$ref": "#/$defs/finalAccent"},
+    "segments": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/segment"}},
+    "review": {"$ref": "#/$defs/review"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"arrangement_version": {"const": "0.1"}}},
+      "then": {"properties": {"renderer": {"const": "brush_drums_v0.1"}}, "not": {"anyOf": [{"required": ["kick"]}, {"required": ["phrase_colors"]}, {"required": ["final_accent"]}]}}
+    },
+    {
+      "if": {"properties": {"arrangement_version": {"const": "0.2"}}},
+      "then": {"required": ["kick", "phrase_colors", "final_accent"], "properties": {"renderer": {"const": "brush_drums_v0.2"}}}
+    },
+    {
+      "if": {"properties": {"arrangement_version": {"const": "0.3"}}},
+      "then": {"required": ["kick", "phrase_colors", "final_accent"], "properties": {"renderer": {"const": "brush_drums_v0.3"}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "track": {
+      "type": "object", "additionalProperties": false,
+      "required": ["track_id", "track_name", "role", "midi_channel", "instrument_hint", "embedded_program_change", "include_during_count_in"],
+      "properties": {
+        "track_id": {"$ref": "#/$defs/id"}, "track_name": {"type": "string", "minLength": 1},
+        "role": {"const": "rhythmic_accompaniment"}, "midi_channel": {"type": "integer", "minimum": 1, "maximum": 16},
+        "instrument_hint": {"type": "string", "minLength": 1}, "embedded_program_change": {"const": false},
+        "include_during_count_in": {"const": false}
+      }
+    },
+    "texture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["voice", "realization", "release_gap_note_value"],
+      "properties": {"voice": {"type": "string", "minLength": 1}, "realization": {"const": "one_held_note_per_segment"}, "release_gap_note_value": {"const": "1/64"}}
+    },
+    "timekeeping": {
+      "type": "object", "additionalProperties": false,
+      "required": ["voice", "beats", "note_length_note_value"],
+      "properties": {"voice": {"type": "string", "minLength": 1}, "beats": {"const": [2, 4]}, "note_length_note_value": {"const": "1/32"}}
+    },
+    "kick": {
+      "type": "object", "additionalProperties": false,
+      "required": ["voice", "mode", "beats"],
+      "properties": {"voice": {"type": "string", "minLength": 1}, "mode": {"enum": ["feathered_half_notes", "segment_shaped_feathering"]}, "beats": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 4}, "uniqueItems": true}}
+    },
+    "orchestration": {
+      "type": "object", "minProperties": 1, "additionalProperties": {"type": "boolean"}
+    },
+    "phraseColor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["after_source_measure", "pattern"],
+      "properties": {
+        "after_source_measure": {"$ref": "#/$defs/id"},
+        "pattern": {"enum": ["swung_closed_hat_pickup", "foot_splash", "rimshot", "rimshot_swung_pickup"]},
+        "continuing_only": {"type": "boolean"}
+      }
+    },
+    "finalAccent": {
+      "type": "object", "additionalProperties": false, "required": ["voice", "placement"],
+      "properties": {"voice": {"type": "string", "minLength": 1}, "placement": {"const": "final_bar_beat_1"}}
+    },
+    "segment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["circle_velocity", "hi_hat_velocity"],
+      "properties": {
+        "circle_voice": {"type": "string", "minLength": 1},
+        "circle_velocity": {"type": "integer", "minimum": 1, "maximum": 127},
+        "hi_hat_velocity": {"type": "integer", "minimum": 1, "maximum": 127},
+        "beat_1_velocity": {"type": "integer", "minimum": 1, "maximum": 127},
+        "beat_3_velocity": {"type": "integer", "minimum": 1, "maximum": 127},
+        "kick_beats": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 4}, "uniqueItems": true},
+        "kick_velocities": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 0, "maximum": 127}},
+        "color_velocity": {"type": "integer", "minimum": 1, "maximum": 127},
+        "rimshot_velocity": {"type": "integer", "minimum": 1, "maximum": 127},
+        "swing_hat_pattern": {"type": "boolean"},
+        "swing_hat_velocities": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "integer", "minimum": 1, "maximum": 127}},
+        "final_accent_velocity": {"type": "integer", "minimum": 1, "maximum": 127},
+        "clean_final_release": {"type": "boolean"}
+      }
+    },
+    "review": {
+      "type": "object", "additionalProperties": false, "required": ["status", "confirmed", "unresolved"],
+      "properties": {
+        "status": {"enum": ["provisional", "partially_confirmed", "human_confirmed"]},
+        "confirmed": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "unresolved": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  }
+}

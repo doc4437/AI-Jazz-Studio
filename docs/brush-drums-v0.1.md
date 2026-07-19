@@ -1,0 +1,104 @@
+# Brush Drums Arrangement v0.1
+
+Status: provisional minimal ballad texture.
+
+## Purpose
+
+V0.1 tests whether a calibrated Logic Drum Kit Designer brush articulation can
+provide stable time across a complete practice session without simulating a
+fully improvising drummer.
+
+## Inputs
+
+- one human-confirmed performance plan;
+- one human-confirmed drum-map profile;
+- one reviewed brush-drums arrangement;
+- no melody data and no audio analysis.
+
+## Texture
+
+- Hold one `snare_half_note_circles` MIDI event through each complete chorus.
+- Release it 1/64 note before the next chorus and restart at the chorus boundary.
+- Use Logic's synchronized, duration-sensitive Speakeasy circle behavior rather
+  than synthesizing brush texture from repeated hits.
+
+## Timekeeping
+
+- Trigger `hi_hat_foot_close_gm` on beats 2 and 4 of every musical measure.
+- Use short 1/32-note MIDI durations.
+- Keep head-in and head-out soft; raise the practice chorus modestly.
+
+## Explicit omissions
+
+V0.1 emits no kick, fills, rimshots, foot splashes, closed-hi-hat detail, ride,
+crashes, swing displacement, or humanization. These are musical colors for later
+versions, not requirements for validating the brush foundation.
+
+## Acceptance criteria
+
+- No notes during reserved count-in bars.
+- Exactly one held circle per performance segment.
+- Pedal hi-hat occurs only on beats 2 and 4.
+- Circle and hi-hat use mappings from the named confirmed profile.
+- Segment boundaries restart the circle cleanly.
+- The final circle releases before the MIDI file ends.
+- Tempo, meter, markers, and session length match the performance plan.
+- Identical inputs produce byte-identical MIDI.
+
+## V0.2 expanded arrangement
+
+V0.2 treats the three choruses as an arc rather than repeating one safe texture:
+
+- head-in and head-out retain smooth half-note circles;
+- the practice chorus moves to more active quarter-note circles;
+- a very soft kick feathers beats 1 and 3;
+- pedal hi-hat continues on beats 2 and 4;
+- selected phrase boundaries receive distinct colors: swung closed-hi-hat
+  pickups, foot splashes, or sparse rimshots;
+- hi-hat pickups and splashes replace the routine beat-4 pedal closure on their
+  phrase bars rather than stacking contradictory hi-hat actions;
+- a continuing second ending may receive a transition color, while the final
+  ending does not;
+- the final bar receives one restrained rimshot accent.
+
+Ride, crashes, random fills, and timing humanization remain deferred. The aim is
+a shaped ballad performance, not maximal drum activity.
+
+## V0.3 stronger performance
+
+V0.3 is an intentional upper-bound experiment before selecting a baseline. It
+retains the phrase-aware v0.2 design while giving the practice chorus a complete
+swung closed-hi-hat time pattern and feathering the kick on all four beats. The
+outer choruses retain more spacious kick placement, but the head-out keeps the
+more active quarter-note circle texture.
+
+Important phrase boundaries may combine a rimshot with a swung pickup, and the
+final rimshot is more assertive. Hi-hat splashes still replace conflicting hat
+events, the final ending still receives no turnaround fill, and ride, crashes,
+randomization, and timing humanization remain deferred.
+
+The full v0.3 arrangement subsequently played with the accepted piano and bass
+tracks in Logic and was strongly preferred over both earlier drum versions. Its
+dynamic arc, swung practice-chorus time, feathered kick, varied phrase colors,
+stronger pickups, and final accent are human-confirmed. V0.3 is the recommended
+starting baseline for future ballad brush arrangements.
+
+The baseline is behavioral rather than a demand to copy Street of Dreams bar for
+bar. New arrangements should preserve the layered model—calibrated texture,
+segment-shaped timekeeping, dynamic arc, and explicitly selected phrase colors—
+while declaring phrase boundaries against their own confirmed source measures.
+
+## Validation contract
+
+The drum-map and brush-arrangement JSON Schemas validate file shape, versioned
+renderer contracts, mappings, orchestration fields, patterns, segment settings,
+and review state. The renderer additionally rejects arrangements that:
+
+- do not cover every performance-plan segment exactly;
+- reference an unconfirmed semantic drum voice;
+- contain duplicate or nonexistent phrase-measure references;
+- use unsupported phrase-color patterns;
+- put phrase colors in v0.1 or omit them from expanded versions;
+- declare v0.3 without an active six-hit swung-time velocity profile;
+- generate duplicate note triggers, nonpositive durations, count-in notes, or
+  events extending beyond the session.

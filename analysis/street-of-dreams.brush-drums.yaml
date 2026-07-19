@@ -1,0 +1,56 @@
+arrangement_version: "0.1"
+arrangement_id: street-of-dreams-brush-drums-beta
+performance_plan: analysis/street-of-dreams.performance.yaml
+drum_map_profile: analysis/logic-speakeasy-brushes.drum-map.yaml
+renderer: brush_drums_v0.1
+
+output:
+  midi: midi/street-of-dreams-brush-drums-beta.mid
+  audit: generated/street-of-dreams-brush-drums-beta-audit.txt
+
+tracks:
+  - track_id: brush-drums
+    track_name: "Brush Drums"
+    role: rhythmic_accompaniment
+    midi_channel: 1
+    instrument_hint: logic_drum_kit_designer_speakeasy
+    embedded_program_change: false
+    include_during_count_in: false
+
+texture:
+  voice: snare_half_note_circles
+  realization: one_held_note_per_segment
+  release_gap_note_value: "1/64"
+
+timekeeping:
+  voice: hi_hat_foot_close_gm
+  beats: [2, 4]
+  note_length_note_value: "1/32"
+
+orchestration:
+  kick: false
+  fills: false
+  rimshots: false
+  foot_splashes: false
+  closed_hi_hat_details: false
+  ride: false
+  crashes: false
+  humanization: false
+
+segments:
+  head-in: {circle_velocity: 50, hi_hat_velocity: 36}
+  practice-chorus-1: {circle_velocity: 56, hi_hat_velocity: 42}
+  head-out: {circle_velocity: 50, hi_hat_velocity: 36, clean_final_release: true}
+
+review:
+  status: partially_confirmed
+  confirmed:
+    - Speakeasy half-note circles selected from the calibrated drum map
+    - pedal hi-hat selected as the only discrete timekeeping voice
+    - pedal hi-hat placed on beats 2 and 4
+    - one held circle event per 32-bar chorus
+    - no kick, fills, rimshots, splashes, cymbals, or humanization
+  unresolved:
+    - audition and confirm held-circle behavior across a complete chorus
+    - audition and confirm circle and hi-hat velocity balance
+    - confirm clean circle restart at chorus boundaries and final release
