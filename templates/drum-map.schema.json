@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-jazz-studio.local/schemas/drum-map-v0.1.schema.json",
+  "title": "AI Jazz Studio Drum Map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["drum_map_version", "profile_id", "target", "note_naming", "observed_capabilities", "calibration", "confirmed_mapping", "observed_mapping_pending_audition", "review"],
+  "properties": {
+    "drum_map_version": {"const": "0.1"},
+    "profile_id": {"$ref": "#/$defs/id"},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["application", "instrument", "patch", "input_mapping"],
+      "properties": {
+        "application": {"type": "string", "minLength": 1},
+        "instrument": {"type": "string", "minLength": 1},
+        "patch": {"type": "string", "minLength": 1},
+        "input_mapping": {"type": "string", "minLength": 1}
+      }
+    },
+    "note_naming": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["convention", "anchor"],
+      "properties": {
+        "convention": {"type": "string", "minLength": 1},
+        "anchor": {"type": "string", "minLength": 1}
+      }
+    },
+    "observed_capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "articulations"],
+      "properties": {
+        "source": {"type": "string", "minLength": 1},
+        "articulations": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["midi", "audit", "tempo_bpm", "count_in_bars", "first_midi_note", "last_midi_note", "bars_per_note", "note_duration_bars", "velocity", "midi_channel"],
+      "properties": {
+        "midi": {"type": "string", "pattern": "^midi/.+\\.mid$"},
+        "audit": {"type": "string", "pattern": "^generated/.+\\.txt$"},
+        "tempo_bpm": {"type": "number", "exclusiveMinimum": 0},
+        "count_in_bars": {"type": "integer", "minimum": 0},
+        "first_midi_note": {"type": "integer", "minimum": 0, "maximum": 127},
+        "last_midi_note": {"type": "integer", "minimum": 0, "maximum": 127},
+        "bars_per_note": {"type": "integer", "minimum": 1},
+        "note_duration_bars": {"type": "number", "exclusiveMinimum": 0},
+        "velocity": {"type": "integer", "minimum": 1, "maximum": 127},
+        "midi_channel": {"type": "integer", "minimum": 1, "maximum": 16}
+      }
+    },
+    "confirmed_mapping": {"$ref": "#/$defs/mapping"},
+    "observed_mapping_pending_audition": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["midi_note", "logic_note"],
+        "properties": {
+          "midi_note": {"type": "integer", "minimum": 0, "maximum": 127},
+          "logic_note": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "review": {"$ref": "#/$defs/review"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"},
+    "mapping": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 127}
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "confirmed", "unresolved"],
+      "properties": {
+        "status": {"enum": ["provisional", "partially_confirmed", "human_confirmed"]},
+        "confirmed": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "unresolved": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+arrangement_version: "0.2"
+arrangement_id: street-of-dreams-brush-drums-expanded-beta
+performance_plan: analysis/street-of-dreams.performance.yaml
+drum_map_profile: analysis/logic-speakeasy-brushes.drum-map.yaml
+renderer: brush_drums_v0.2
+
+output:
+  midi: midi/street-of-dreams-brush-drums-expanded-beta.mid
+  audit: generated/street-of-dreams-brush-drums-expanded-beta-audit.txt
+
+tracks:
+  - track_id: brush-drums-expanded
+    track_name: "Brush Drums Expanded"
+    role: rhythmic_accompaniment
+    midi_channel: 1
+    instrument_hint: logic_drum_kit_designer_speakeasy
+    embedded_program_change: false
+    include_during_count_in: false
+
+texture:
+  voice: snare_half_note_circles
+  realization: one_held_note_per_segment
+  release_gap_note_value: "1/64"
+
+timekeeping:
+  voice: hi_hat_foot_close_gm
+  beats: [2, 4]
+  note_length_note_value: "1/32"
+
+kick:
+  voice: kick_primary
+  mode: feathered_half_notes
+  beats: [1, 3]
+
+orchestration:
+  kick: true
+  fills: true
+  rimshots: true
+  foot_splashes: true
+  closed_hi_hat_details: true
+  ride: false
+  crashes: false
+  humanization: false
+
+phrase_colors:
+  - {after_source_measure: common-04, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: common-08, pattern: foot_splash}
+  - {after_source_measure: common-12, pattern: rimshot}
+  - {after_source_measure: ending-1-01, pattern: foot_splash}
+  - {after_source_measure: ending-2-01, pattern: foot_splash, continuing_only: true}
+
+final_accent:
+  voice: snare_rimshot
+  placement: final_bar_beat_1
+
+segments:
+  head-in:
+    circle_voice: snare_half_note_circles
+    circle_velocity: 48
+    hi_hat_velocity: 34
+    beat_1_velocity: 27
+    beat_3_velocity: 22
+    color_velocity: 43
+    rimshot_velocity: 48
+  practice-chorus-1:
+    circle_voice: snare_quarter_note_circles
+    circle_velocity: 55
+    hi_hat_velocity: 41
+    beat_1_velocity: 33
+    beat_3_velocity: 27
+    color_velocity: 51
+    rimshot_velocity: 58
+  head-out:
+    circle_voice: snare_half_note_circles
+    circle_velocity: 48
+    hi_hat_velocity: 34
+    beat_1_velocity: 27
+    beat_3_velocity: 22
+    color_velocity: 43
+    rimshot_velocity: 48
+    final_accent_velocity: 46
+    clean_final_release: true
+
+review:
+  status: partially_confirmed
+  confirmed:
+    - v0.1 circle and pedal-hi-hat foundation retained
+    - practice chorus uses the more active quarter-note circle
+    - soft kick feathers beats 1 and 3
+    - curated phrase colors vary by harmonic arrival
+    - swung closed-hi-hat pickup uses triplet placement
+    - continuing second ending receives color while final ending does not
+    - final bar receives one restrained rimshot accent
+    - no ride, crashes, continuous walking fills, or randomization
+  unresolved:
+    - audition overall activity and balance in Logic
+    - confirm that feathered kick remains felt rather than prominent
+    - confirm phrase colors and final rimshot are tasteful
+    - compare half-note and quarter-note circle contrast across choruses

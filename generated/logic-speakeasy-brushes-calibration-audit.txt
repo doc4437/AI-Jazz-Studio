@@ -1,0 +1,66 @@
+AI Jazz Studio Drum-Map Calibration Audit
+=========================================
+Profile: logic-speakeasy-brushes
+Target: Logic Pro / Drum Kit Designer / Speakeasy
+Expected input mapping: GM
+File: midi/logic-speakeasy-brushes-calibration.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Speakeasy Note Scan)
+Tempo: 68 BPM
+Meter: 4/4
+MIDI channel: 1
+Count-in/silence: 1 bar
+Test range: MIDI 14-55
+Test count: 42
+Duration: one nearly complete bar per note
+Velocity: 72
+
+Test sequence
+-------------
+bar 2: MIDI 14 / D-1
+bar 3: MIDI 15 / D#-1
+bar 4: MIDI 16 / E-1
+bar 5: MIDI 17 / F-1
+bar 6: MIDI 18 / F#-1
+bar 7: MIDI 19 / G-1
+bar 8: MIDI 20 / G#-1
+bar 9: MIDI 21 / A-1
+bar 10: MIDI 22 / A#-1
+bar 11: MIDI 23 / B-1
+bar 12: MIDI 24 / C0
+bar 13: MIDI 25 / C#0
+bar 14: MIDI 26 / D0
+bar 15: MIDI 27 / D#0
+bar 16: MIDI 28 / E0
+bar 17: MIDI 29 / F0
+bar 18: MIDI 30 / F#0
+bar 19: MIDI 31 / G0
+bar 20: MIDI 32 / G#0
+bar 21: MIDI 33 / A0
+bar 22: MIDI 34 / A#0
+bar 23: MIDI 35 / B0
+bar 24: MIDI 36 / C1
+bar 25: MIDI 37 / C#1
+bar 26: MIDI 38 / D1
+bar 27: MIDI 39 / D#1
+bar 28: MIDI 40 / E1
+bar 29: MIDI 41 / F1
+bar 30: MIDI 42 / F#1
+bar 31: MIDI 43 / G1
+bar 32: MIDI 44 / G#1
+bar 33: MIDI 45 / A1
+bar 34: MIDI 46 / A#1
+bar 35: MIDI 47 / B1
+bar 36: MIDI 48 / C2
+bar 37: MIDI 49 / C#2
+bar 38: MIDI 50 / D2
+bar 39: MIDI 51 / D#2
+bar 40: MIDI 52 / E2
+bar 41: MIDI 53 / F2
+bar 42: MIDI 54 / F#2
+bar 43: MIDI 55 / G2
+
+Listening record
+----------------
+For each useful sound, record the marker's MIDI number, Logic note name,
+articulation label, and whether the sound depends on note duration.

@@ -174,3 +174,69 @@ in Logic. The raised two-feel was a clear improvement over the sustained guide,
 and the phrase-transition version was preferred by a wide margin. V0.3 is now
 the human-confirmed default for future bass arrangements. Swung-eighth pickups
 and longer walking transitions remain separate future experiments.
+
+## Street of Dreams brush-drums pass
+
+Open `midi/street-of-dreams-brush-drums-beta.mid` and move the `Brush Drums`
+region onto a software-instrument track using Drum Kit Designer's `Speakeasy`
+patch with GM input mapping.
+
+V0.1 contains only:
+
+- one held half-note-circle event per 32-bar chorus;
+- soft pedal-hi-hat closures on beats 2 and 4;
+- a modest velocity increase in the practice chorus.
+
+It deliberately contains no kick, fills, rimshots, foot splashes, closed-hi-hat
+detail, ride, crashes, or humanization.
+
+Listen first with drums soloed to verify that the circle continues through each
+chorus and restarts cleanly at bars 35 and 67. Then combine it with the accepted
+piano and phrase-transition bass. Evaluate whether the brush texture is smooth,
+whether the pedal hi-hat is audible but unobtrusive, whether the practice chorus
+grows naturally, and whether the final release is clean.
+
+### Expanded brush-drums comparison
+
+After hearing the minimal brush foundation, audition
+`midi/street-of-dreams-brush-drums-expanded-beta.mid` through the same Speakeasy
+track. V0.2 deliberately takes a larger musical position:
+
+- smooth half-note circles frame the performance;
+- the practice chorus changes to more active quarter-note circles;
+- a very soft kick feathers beats 1 and 3;
+- pedal hi-hat continues on 2 and 4 except where a phrase color replaces it;
+- swung closed-hi-hat pickups, foot splashes, and rimshots distinguish different
+  harmonic arrivals;
+- the final bar receives one restrained rimshot accent;
+- the final ending receives no turnaround fill.
+
+First solo the drums and confirm that every mapped voice triggers correctly.
+Then listen with piano and phrase-transition bass. Evaluate the overall arc,
+whether the kick is felt rather than foregrounded, whether the practice chorus
+opens up convincingly, whether phrase colors feel earned, and whether the final
+accent helps or distracts.
+
+### Strong brush-drums comparison
+
+Use `midi/street-of-dreams-brush-drums-strong-beta.mid` as the final exploratory
+comparison before choosing a preferred baseline. V0.3 concentrates its added
+strength in the practice chorus:
+
+- a full swung closed-hi-hat time pattern;
+- four-beat feathered kick rather than half-note kick;
+- a stronger quarter-note-circle texture;
+- rimshot-plus-swung-note phrase pickups;
+- a more assertive final rimshot.
+
+The head-in and head-out remain substantially more spacious, so the session has
+a visible dynamic arc. Compare v0.2 and v0.3 through the same Speakeasy patch at
+the same track volume. Decide whether v0.3 crosses into crowding, or whether its
+practice chorus finally feels like a rhythm section actively supporting a
+soloist.
+
+On July 19, 2026, v0.3 played successfully with the accepted Street of Dreams
+piano and bass tracks and was selected as the preferred drum arrangement by a
+wide margin. The stronger practice-chorus time, feathered kick, phrase colors,
+rimshot pickups, and final accent produced the desired full-band result. V0.3 is
+now the human-confirmed ballad-brush baseline.
