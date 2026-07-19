@@ -1,0 +1,120 @@
+# Bass Guide Arrangement v0.1
+
+Status: provisional single-instrument beta.
+
+## Purpose
+
+The bass guide tests whether an independent monophonic renderer can consume the
+same confirmed lead-sheet IR and performance plan as the piano renderer. It is a
+structural bass foundation, not an idiomatic walking line.
+
+## Pitch policy
+
+- Use the printed slash bass when a normalized chord contains one.
+- Otherwise use the chord root.
+- Choose the lowest available instance in the configured E1-C3 range.
+- Emit exactly one pitch at each authoritative chord onset.
+- Do not infer inversions or add approach, passing, enclosure, or pedal tones.
+
+`Fm9/Bb` therefore produces B-flat, not F. The bass renderer does not need to
+understand the complete chord quality to identify its authoritative bass target.
+
+## Rhythm policy
+
+- Trigger at every performed chord event.
+- Sustain until 1/64 note before the next event.
+- Respect beat-3 and beat-4 harmonic changes.
+- Emit nothing during reserved count-in bars.
+- Do not repeat quarter-note pulses or create walking rhythm in v0.1.
+
+## Diagnostic workflow
+
+The first deliverable is bass-only MIDI. This isolates pitch, register, timing,
+form, and Logic instrument selection from interactions with piano voicings. Only
+after the bass-only result is accepted should a combined piano-and-bass export be
+introduced.
+
+## Acceptance criteria
+
+- One monophonic musical track named `Bass Guide`.
+- One bass onset per selected performed chord event.
+- Slash bass takes precedence over chord root.
+- Optional turnaround policies match the performance plan.
+- No notes during the count-in.
+- Every pitch remains inside the configured range.
+- No overlapping or stuck notes.
+- Tempo, meter, markers, and session length match the performance plan.
+- Identical inputs produce byte-identical MIDI.
+
+## Explicitly deferred
+
+- walking quarter notes;
+- repeated root pulses;
+- fifths and octave movement;
+- chromatic or diatonic approach notes;
+- voice-leading optimization;
+- interaction with piano root omission;
+- combined multi-track export;
+- articulation and velocity humanization.
+
+## v0.2 two-feel experiment
+
+The next renderer mode preserves all v0.1 authoritative targets and adds one
+constrained musical behavior:
+
+- In a one-chord measure, play the authoritative root or slash bass on beat 1
+  and the chord's perfect fifth on beat 3.
+- In a two-chord measure, play the two authoritative bass targets as printed;
+  do not add extra notes.
+- In the final measure, hold the final root and do not generate a fifth.
+- Choose voice-led octaves inside E1-C3 while preferring A1-C3, rather than
+  always selecting the lowest available pitch.
+
+The original `sustain_to_next_chord` mode and its v0.1 output remain reproducible.
+The two-feel adds no chromatic approaches, walking logic, substitutions, or
+harmonic interpretation beyond identifying a perfect fifth from the chord root.
+
+The Street of Dreams two-feel was played with piano in Logic and accepted as a
+clear musical improvement over the sustained guide. It is the human-confirmed
+baseline for subsequent bass experiments.
+
+## v0.3 phrase-transition experiment
+
+Phrase-aware activity is represented in the bass arrangement, not the
+lead-sheet IR. V0.3 retains the complete accepted two-feel and adds explicitly
+declared transition windows at selected source-measure boundaries.
+
+The first transition vocabulary is deliberately singular: one quarter-note
+chromatic approach from below on beat 4, resolving to the next authoritative
+root or slash bass on beat 1. The renderer only adds the note when a next
+authoritative event exists, so the final E-flat remains unembellished.
+
+Street of Dreams initially tests transitions after `common-04`, `common-08`,
+`common-12`, the first ending, and the continuing second ending. Walking lines,
+multi-note approaches, and swung-eighth pickups remain deferred until this
+minimal phrase-aware behavior is auditioned.
+
+The complete v0.3 line subsequently played successfully with piano in Logic and
+was preferred over both earlier versions. Its phrase-boundary choices,
+chromatic-below vocabulary, raised register, form behavior, and final resolution
+are human-confirmed. V0.3 is therefore the recommended bass baseline for new
+arrangements; v0.1 remains the diagnostic mode and v0.2 the no-approach fallback.
+
+## Validation contract
+
+`templates/bass-arrangement.schema.json` validates arrangement shape, supported
+versions, renderer and rhythm compatibility, track configuration, pitch fields,
+transition vocabulary, segment data, and review state.
+
+The renderer also performs semantic validation before generating MIDI:
+
+- the arrangement must reference the supplied performance plan;
+- the arrangement must cover exactly the plan's segment IDs;
+- configured and preferred ranges must be nested and valid MIDI ranges;
+- v0.3 must contain transition windows, while earlier versions must not;
+- every transition source must resolve to a real IR measure ID;
+- transition source IDs must be unique;
+- every transition pattern must belong to the supported vocabulary.
+
+Render-time checks additionally enforce monophony, count-in silence, note range,
+contiguous session structure, summary arithmetic, and deterministic output.

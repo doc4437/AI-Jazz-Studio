@@ -112,8 +112,14 @@ The renderer now has two deliberately separate voicing paths:
 
 The generic path supports the normalized qualities in the two golden fixtures:
 major and minor triads, dominant and major sevenths, minor sevenths,
-half-diminished and diminished sevenths, major and minor sixths, altered
+minor ninths, half-diminished and diminished sevenths, major and minor sixths, altered
 dominants (`7b9`, `7#5`), ninth chords, and slash basses.
+
+When a separately printed slash bass would push a ninth chord beyond the
+four-note beta ceiling, the slash bass remains mandatory and the chord root may
+be omitted before any defining third, seventh, alteration, or ninth. Street of
+Dreams introduced the first such case: `Fm9/Bb` is voiced as B-flat in the bass
+with A-flat, E-flat, and G above it.
 
 Georgia retains exact overrides for every chord symbol in its accepted beta.
 This makes it a regression fixture: the generic renderer must reproduce its MIDI

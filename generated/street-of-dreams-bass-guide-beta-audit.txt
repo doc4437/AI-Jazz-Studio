@@ -1,0 +1,48 @@
+AI Jazz Studio Bass MIDI Audit
+=============================
+Title: Street of Dreams — Piano Beta Practice
+File: midi/street-of-dreams-bass-guide-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Bass Guide)
+PPQ: 480
+Tempo: 68 BPM (user_selected)
+Meter: 4/4
+Key signature: Eb major
+Total bars: 98
+Count-in bars: 2
+Bass onsets: 143
+Authoritative onsets: 143
+Generated beat-3 fifths: 0
+Generated phrase approaches: 0
+Slash-bass onsets: 12
+Range: MIDI 29-39
+First bass onset: bar 3, beat 1
+Last bass onset: bar 98, beat 1
+Final bass target: Eb6 -> MIDI 39
+
+Segment onset counts
+--------------------
+head-in: 48
+practice-chorus-1: 48
+head-out: 47
+
+Phrase approaches by source measure
+-----------------------------------
+
+
+Bass targets (first authoritative occurrence)
+---------------------------------------------
+F9: MIDI 29
+Fm9/Bb: MIDI 34
+Bb7: MIDI 34
+Ebmaj7: MIDI 39
+Abmaj7: MIDI 32
+Gm7: MIDI 31
+C7: MIDI 36
+Bbm7: MIDI 34
+Eb7: MIDI 39
+Ab6: MIDI 32
+Db7: MIDI 37
+B7#5: MIDI 35
+Fm7: MIDI 29
+Eb6: MIDI 39

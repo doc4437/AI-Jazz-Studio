@@ -1,0 +1,52 @@
+arrangement_version: "0.1"
+arrangement_id: street-of-dreams-bass-guide-beta
+performance_plan: analysis/street-of-dreams.performance.yaml
+renderer: bass_guide_v0.1
+
+output:
+  midi: midi/street-of-dreams-bass-guide-beta.mid
+  audit: generated/street-of-dreams-bass-guide-beta-audit.txt
+
+tracks:
+  - track_id: bass-guide
+    track_name: "Bass Guide"
+    role: bass_foundation
+    midi_channel: 2
+    instrument_hint: upright_bass
+    embedded_program_change: false
+    include_during_count_in: false
+
+pitch:
+  mode: authoritative_bass_or_root
+  slash_bass_precedence: true
+  lowest_midi_note: 28
+  highest_midi_note: 48
+  octave_policy: lowest_available_pitch
+
+rhythm:
+  mode: sustain_to_next_chord
+  trigger_on_every_chord_event: true
+  release_gap_note_value: "1/64"
+  repeated_pulse: false
+  approach_notes: false
+  walking: false
+  humanization: false
+
+segments:
+  head-in: {velocity: 68, final_turnaround: include}
+  practice-chorus-1: {velocity: 76, final_turnaround: include}
+  head-out: {velocity: 68, final_turnaround: omit, hold_final_note: true}
+
+review:
+  status: human_confirmed
+  confirmed:
+    - bass-only diagnostic scope
+    - one monophonic note per authoritative chord onset
+    - printed slash bass takes precedence over chord root
+    - sustained notes with a 1/64-note release gap
+    - no walking, approach notes, fills, or substitutions
+    - E1-C3 MIDI range
+    - pitch selection and slash-bass behavior played successfully in Logic
+    - sustained guide accepted as a structural diagnostic baseline
+    - segment velocity balance accepted for the diagnostic scope
+  unresolved: []

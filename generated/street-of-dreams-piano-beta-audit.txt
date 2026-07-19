@@ -1,0 +1,50 @@
+AI Jazz Studio MIDI Audit
+=========================
+Title: Street of Dreams — Piano Beta Practice
+File: midi/street-of-dreams-piano-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Piano Comping)
+PPQ: 480
+Tempo: 68 BPM (user_selected)
+Meter: 4/4
+Key signature: Eb major
+Total bars: 98
+Count-in bars: 2
+Musical bars: 96
+Chord onsets: 143
+Note-on events: 572
+Release gap: 30 ticks (1/64 note)
+First piano onset: bar 3, beat 1
+Last piano onset: bar 98, beat 1
+Final chord: Eb6
+
+Markers
+-------
+bar 1: COUNT IN
+bar 3: HEAD IN
+bar 35: PRACTICE CHORUS
+bar 67: HEAD OUT
+bar 98: END
+
+Segment onset counts
+--------------------
+head-in: 48
+practice-chorus-1: 48
+head-out: 47
+
+Selected voicings (first occurrence)
+------------------------------------
+F9: 65, 67, 69, 75
+Fm9/Bb: 58, 67, 68, 75
+Bb7: 58, 65, 68, 74
+Ebmaj7: 63, 67, 70, 74
+Abmaj7: 56, 63, 67, 72
+Gm7: 55, 62, 65, 70
+C7: 60, 64, 67, 70
+Bbm7: 58, 65, 68, 73
+Eb7: 63, 67, 70, 73
+Ab6: 56, 63, 65, 72
+Db7: 61, 65, 68, 71
+B7#5: 59, 67, 69, 75
+Fm7: 65, 68, 72, 75
+Eb6: 63, 67, 70, 72
