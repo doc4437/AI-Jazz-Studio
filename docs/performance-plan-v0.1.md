@@ -1,6 +1,6 @@
 # Performance Plan v0.1
 
-Status: draft baseline for review before MIDI generation.
+Status: accepted v0.1 baseline, exercised by four human-confirmed plans.
 
 ## Purpose
 
@@ -24,7 +24,7 @@ Examples:
 
 That selection belongs here, not in the lead-sheet IR.
 
-## Required top-level fields
+## Top-level fields
 
 - `plan_version`: contract version.
 - `plan_id`: stable plan identifier.
@@ -32,6 +32,8 @@ That selection belongs here, not in the lead-sheet IR.
 - `title`: human-facing practice-session name.
 - `tempo`: fixed beta tempo and provenance of that choice.
 - `meter`: inherited working meter.
+- `pickup`: optional placement of a notated chart pickup in the session
+  timeline.
 - `count_in`: bars reserved before the first chart measure.
 - `sequence`: ordered performance segments.
 - `markers`: bar-aligned rehearsal markers.
@@ -54,9 +56,34 @@ The plan references form; it does not copy chord events.
 
 ## Count-in
 
-The beta plan reserves two full bars before the music. The performance plan does
-not prescribe how the count-in sounds. Initial Logic testing may use Logic's
-metronome, while a later arrangement may render a dedicated click track.
+The project default reserves two full bars before the first harmonic measure.
+The performance plan selects the realization but does not specify individual
+drum notes. Accepted realizations include Logic's metronome, silence, a future
+click track, or a rendered drum groove.
+
+For new practice sessions, the preferred realization is
+`rendered_drum_groove`: the drum arrangement begins a playable time feel in the
+two pre-roll bars and continues it into the first chorus. Piano and bass remain
+silent until the first harmonic measure. Historical fixtures may retain their
+original metronome realization so accepted MIDI remains reproducible.
+
+## Pickup placement
+
+When the source IR contains a chart-level pickup, the performance plan may place
+it within the count-in without creating an additional musical measure. The
+pickup object records:
+
+- its source as `chart.pickup`;
+- whether it appears only before the first form or before every form;
+- its project bar and beat;
+- its duration in quarter-note beats;
+- whether the event is reserved for the player, rendered by a melody guide, or
+  represented by a count-in cue.
+
+For a melody-only pickup reserved for the player, accompaniment renderers remain
+silent until the first full harmonic measure except for an explicitly selected
+rendered drum groove. The drum pulse may coincide with the pickup beat while
+piano and bass remain silent.
 
 ## Tempo
 
@@ -95,6 +122,7 @@ Markers are session coordinates, not printed rehearsal labels.
 - Segment start bars must be monotonic.
 - Expanded segment lengths must equal the session summary.
 - The first musical segment must begin after the reserved count-in.
+- A planned pickup must agree with the source IR and fit before its target form.
 - All continuing segments must resolve their turnaround policy.
 - The final segment must specify a final ending policy.
 - Plan tempo must be positive and clearly identified as printed or selected.
@@ -110,3 +138,22 @@ Markers are session coordinates, not printed rehearsal labels.
 - Logic Pro patch selection;
 - automation and effects;
 - tempo ramps and free-time interpretation.
+
+## Verified rendered-pre-roll result
+
+Do You Know What It Means to Miss New Orleans is the first plan to combine all
+of the following:
+
+- a chart-level one-beat pickup;
+- two pre-roll bars;
+- `rendered_drum_groove` realization;
+- first harmonic measure at bar 3;
+- three complete 32-measure choruses;
+- continuing turnarounds after the first two choruses;
+- a final chorus with the turnaround omitted.
+
+In the accepted Logic session, brush texture and timekeeping began at bar 1,
+continued through the melody pickup at bar 2 beat 4, and crossed the bar-3
+harmonic entrance without restarting. Piano and bass remained silent until bar
+3. This verifies that pre-roll realization can vary by instrument without
+changing the chart form or session coordinates.

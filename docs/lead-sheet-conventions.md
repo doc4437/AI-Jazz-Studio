@@ -40,6 +40,8 @@ processing.
 ## Structure
 
 - Written measure count and performed measure count are separate values.
+- A melody-only pickup is recorded explicitly but does not become an empty
+  harmonic measure or inflate either measure count.
 - Repeat signs are structural instructions and do not create extra written
   measures. They may create additional measures in the performed sequence.
 - Printed section labels such as `INTRO` and `HEAD` are preserved.

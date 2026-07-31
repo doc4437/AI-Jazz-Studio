@@ -1,6 +1,6 @@
 # Bass Guide Arrangement v0.1
 
-Status: provisional single-instrument beta.
+Status: human-confirmed phrase-aware baseline through v0.3.
 
 ## Purpose
 
@@ -99,6 +99,29 @@ was preferred over both earlier versions. Its phrase-boundary choices,
 chromatic-below vocabulary, raised register, form behavior, and final resolution
 are human-confirmed. V0.3 is therefore the recommended bass baseline for new
 arrangements; v0.1 remains the diagnostic mode and v0.2 the no-approach fallback.
+
+## New Orleans validation
+
+Do You Know What It Means to Miss New Orleans demonstrates that expressiveness
+can scale through arrangement data without adding a new renderer version. Its
+accepted v0.3 line uses the same single `chromatic_below_quarter` vocabulary as
+Street of Dreams but declares eleven transition windows, producing 39 phrase
+approaches across the three-chorus session.
+
+The result retains:
+
+- authoritative roots at every chord event;
+- beat-3 fifths in eligible one-chord measures;
+- silence during the drum pre-roll;
+- no continuous walking;
+- monophonic output;
+- a voice-led A1-B2 preferred register;
+- a grounded final C2.
+
+The first audit selected an upper C3 for the final note. Reducing the
+arrangement's preferred upper limit from MIDI 48 to 47 preserved the available
+range while guiding the voice-leading policy to C2. This is preferred to a
+hard-coded final-note override because it records a reusable musical preference.
 
 ## Validation contract
 

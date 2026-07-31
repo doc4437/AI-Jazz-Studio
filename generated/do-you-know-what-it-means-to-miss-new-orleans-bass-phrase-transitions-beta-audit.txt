@@ -1,0 +1,60 @@
+AI Jazz Studio Bass MIDI Audit
+=============================
+Title: Do You Know What It Means to Miss New Orleans — Practice Session
+File: midi/do-you-know-what-it-means-to-miss-new-orleans-bass-phrase-transitions-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Bass Phrase Transitions)
+PPQ: 480
+Tempo: 96 BPM (user_selected)
+Meter: 4/4
+Key signature: C major
+Total bars: 98
+Count-in bars: 2
+Bass onsets: 232
+Authoritative onsets: 175
+Generated beat-3 fifths: 18
+Generated phrase approaches: 39
+Slash-bass onsets: 0
+Range: MIDI 33-47
+First bass onset: bar 3, beat 1
+Last bass onset: bar 98, beat 1
+Final bass target: C6 -> MIDI 36
+
+Segment onset counts
+--------------------
+head-in: 78
+practice-chorus-1: 78
+head-out: 76
+
+Phrase approaches by source measure
+-----------------------------------
+shared-04: 6
+shared-06: 6
+ending-1-02: 3
+ending-2-02: 3
+continuation-02: 3
+continuation-04: 3
+continuation-06: 3
+continuation-08: 3
+continuation-12: 3
+continuation-14: 3
+continuation-15: 3
+
+Bass targets (first authoritative occurrence)
+---------------------------------------------
+Cmaj7: MIDI 36
+G7#5: MIDI 43
+Am7: MIDI 33
+Em7: MIDI 40
+D7: MIDI 38
+Dm7: MIDI 38
+D#dim7: MIDI 39
+A7: MIDI 45
+Ab7: MIDI 44
+G7: MIDI 43
+C6: MIDI 36
+Bbm7: MIDI 46
+Eb7: MIDI 39
+Ab6: MIDI 44
+F7: MIDI 41
+Gmaj7: MIDI 43

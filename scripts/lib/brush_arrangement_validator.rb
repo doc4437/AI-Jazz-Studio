@@ -4,7 +4,8 @@ module BrushArrangementValidator
   VERSION_CONTRACTS = {
     "0.1" => "brush_drums_v0.1",
     "0.2" => "brush_drums_v0.2",
-    "0.3" => "brush_drums_v0.3"
+    "0.3" => "brush_drums_v0.3",
+    "0.4" => "brush_drums_v0.4"
   }.freeze
   PHRASE_PATTERNS = %w[swung_closed_hat_pickup foot_splash rimshot rimshot_swung_pickup].freeze
 
@@ -20,6 +21,17 @@ module BrushArrangementValidator
     plan_segments = plan.fetch("sequence").map { |segment| segment.fetch("id") }.sort
     arrangement_segments = arrangement.fetch("segments").keys.sort
     raise "drum segment coverage mismatch" unless plan_segments == arrangement_segments
+
+    if version == "0.4"
+      pre_roll = arrangement.fetch("pre_roll")
+      first_segment = plan.fetch("sequence").first.fetch("id")
+      raise "pre-roll must continue the first performance segment" unless pre_roll.fetch("source_segment") == first_segment
+      raise "rendered drum pre-roll requires count-in bars" unless plan.dig("count_in", "bars").positive?
+      raise "performance plan does not select a rendered drum groove" unless plan.dig("count_in", "realization") == "rendered_drum_groove"
+      raise "v0.4 drum track must enter during count-in" unless arrangement.dig("tracks", 0, "include_during_count_in")
+    elsif arrangement.dig("tracks", 0, "include_during_count_in")
+      raise "count-in drums require arrangement v0.4"
+    end
 
     mapping = profile.fetch("confirmed_mapping")
     required_voices = [arrangement.dig("texture", "voice"), arrangement.dig("timekeeping", "voice")]
@@ -40,7 +52,7 @@ module BrushArrangementValidator
       raise "unsupported drum phrase pattern: #{color.fetch('pattern')}" unless PHRASE_PATTERNS.include?(color.fetch("pattern"))
     end
 
-    if version == "0.3"
+    if %w[0.3 0.4].include?(version)
       active_segments = arrangement.fetch("segments").values.select { |segment| segment["swing_hat_pattern"] }
       raise "v0.3 requires an active swung-time segment" if active_segments.empty?
       active_segments.each do |segment|

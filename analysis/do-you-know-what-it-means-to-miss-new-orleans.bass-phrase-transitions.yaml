@@ -1,0 +1,95 @@
+arrangement_version: "0.3"
+arrangement_id: do-you-know-what-it-means-to-miss-new-orleans-bass-phrase-transitions-beta
+performance_plan: analysis/do-you-know-what-it-means-to-miss-new-orleans.performance.yaml
+renderer: bass_guide_v0.3
+
+output:
+  midi: midi/do-you-know-what-it-means-to-miss-new-orleans-bass-phrase-transitions-beta.mid
+  audit: generated/do-you-know-what-it-means-to-miss-new-orleans-bass-phrase-transitions-beta-audit.txt
+
+tracks:
+  - track_id: bass-phrase-transitions
+    track_name: "Bass Phrase Transitions"
+    role: bass_foundation
+    midi_channel: 2
+    instrument_hint: upright_bass
+    embedded_program_change: false
+    include_during_count_in: false
+
+pitch:
+  mode: authoritative_bass_or_root_with_generated_fifth
+  slash_bass_precedence: true
+  lowest_midi_note: 28
+  highest_midi_note: 48
+  preferred_lowest_midi_note: 33
+  preferred_highest_midi_note: 47
+  octave_policy: voice_led_preferred_register
+
+rhythm:
+  mode: two_feel_root_fifth
+  trigger_on_every_chord_event: true
+  add_beat_3_fifth_in_one_chord_measures: true
+  preserve_final_root: true
+  release_gap_note_value: "1/64"
+  repeated_pulse: false
+  approach_notes: phrase_boundaries_only
+  walking: false
+  humanization: false
+
+# The windows retain two-feel clarity while allowing the line to lean into
+# important arrivals. Repeated source measures receive the same deterministic
+# treatment on every occurrence.
+transition_windows:
+  - after_source_measure: shared-04
+    pattern: chromatic_below_quarter
+    musical_motion: D7_to_Dm7
+  - after_source_measure: shared-06
+    pattern: chromatic_below_quarter
+    musical_motion: A7_to_ending_Dm7
+  - after_source_measure: ending-1-02
+    pattern: chromatic_below_quarter
+    musical_motion: G7_to_repeated_Cmaj7
+  - after_source_measure: ending-2-02
+    pattern: chromatic_below_quarter
+    musical_motion: C6_to_bridge_Bbm7
+  - after_source_measure: continuation-02
+    pattern: chromatic_below_quarter
+    musical_motion: F7_to_Bbm7
+  - after_source_measure: continuation-04
+    pattern: chromatic_below_quarter
+    musical_motion: Ab6_to_Am7
+  - after_source_measure: continuation-06
+    pattern: chromatic_below_quarter
+    musical_motion: Em7_to_Am7
+  - after_source_measure: continuation-08
+    pattern: chromatic_below_quarter
+    musical_motion: G7_to_return_Cmaj7
+  - after_source_measure: continuation-12
+    pattern: chromatic_below_quarter
+    musical_motion: D7_to_Dm7
+  - after_source_measure: continuation-14
+    pattern: chromatic_below_quarter
+    musical_motion: A7_to_D7
+  - after_source_measure: continuation-15
+    pattern: chromatic_below_quarter
+    musical_motion: G7_to_C6
+
+segments:
+  head-in: {velocity: 70, final_turnaround: include}
+  practice-chorus-1: {velocity: 78, final_turnaround: include}
+  head-out: {velocity: 72, final_turnaround: omit, hold_final_note: true}
+
+review:
+  status: human_confirmed
+  confirmed:
+    - human-confirmed v0.3 two-feel and phrase-transition vocabulary retained
+    - upright-friendly E1-C3 range with A1-C3 preferred register
+    - roots or authoritative slash basses on every printed chord event
+    - generated fifth on beat 3 of eligible one-chord measures
+    - selected beat-4 chromatic approaches into important harmonic arrivals
+    - stronger middle chorus and warm head-out dynamic arc
+    - bass silence during the two-bar rendered drum pre-roll
+    - final C remains unembellished and sustained
+    - complete arrangement played successfully with piano and brush drums in Logic
+    - approach-note density, preferred register, and grounded final C accepted
+  unresolved: []

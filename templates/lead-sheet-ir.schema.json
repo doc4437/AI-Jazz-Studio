@@ -132,8 +132,28 @@
         },
         "interpreted_key": {"$ref": "#/$defs/nullableString"},
         "key_confidence": {"$ref": "#/$defs/confidence"},
+        "pickup": {"$ref": "#/$defs/pickup"},
         "written_measure_count": {"$ref": "#/$defs/positiveInteger"},
         "performed_measure_count": {"$ref": "#/$defs/positiveInteger"}
+      }
+    },
+    "pickup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration_beats",
+        "harmonic_content",
+        "included_in_measure_counts",
+        "confidence"
+      ],
+      "properties": {
+        "duration_beats": {"$ref": "#/$defs/beat"},
+        "harmonic_content": {
+          "type": "string",
+          "enum": ["none_printed", "printed_chord_events", "uncertain"]
+        },
+        "included_in_measure_counts": {"type": "boolean"},
+        "confidence": {"$ref": "#/$defs/confidence"}
       }
     },
     "defaults": {

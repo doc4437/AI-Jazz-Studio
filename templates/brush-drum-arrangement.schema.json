@@ -6,11 +6,11 @@
   "additionalProperties": false,
   "required": ["arrangement_version", "arrangement_id", "performance_plan", "drum_map_profile", "renderer", "output", "tracks", "texture", "timekeeping", "orchestration", "segments", "review"],
   "properties": {
-    "arrangement_version": {"enum": ["0.1", "0.2", "0.3"]},
+    "arrangement_version": {"enum": ["0.1", "0.2", "0.3", "0.4"]},
     "arrangement_id": {"$ref": "#/$defs/id"},
     "performance_plan": {"type": "string", "minLength": 1},
     "drum_map_profile": {"type": "string", "minLength": 1},
-    "renderer": {"enum": ["brush_drums_v0.1", "brush_drums_v0.2", "brush_drums_v0.3"]},
+    "renderer": {"enum": ["brush_drums_v0.1", "brush_drums_v0.2", "brush_drums_v0.3", "brush_drums_v0.4"]},
     "output": {
       "type": "object", "additionalProperties": false, "required": ["midi", "audit"],
       "properties": {
@@ -25,6 +25,7 @@
     "orchestration": {"$ref": "#/$defs/orchestration"},
     "phrase_colors": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/phraseColor"}},
     "final_accent": {"$ref": "#/$defs/finalAccent"},
+    "pre_roll": {"$ref": "#/$defs/preRoll"},
     "segments": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/segment"}},
     "review": {"$ref": "#/$defs/review"}
   },
@@ -40,6 +41,32 @@
     {
       "if": {"properties": {"arrangement_version": {"const": "0.3"}}},
       "then": {"required": ["kick", "phrase_colors", "final_accent"], "properties": {"renderer": {"const": "brush_drums_v0.3"}}}
+    },
+    {
+      "if": {"properties": {"arrangement_version": {"enum": ["0.1", "0.2", "0.3"]}}},
+      "then": {
+        "properties": {
+          "tracks": {
+            "items": {
+              "properties": {"include_during_count_in": {"const": false}}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"arrangement_version": {"const": "0.4"}}},
+      "then": {
+        "required": ["kick", "phrase_colors", "final_accent", "pre_roll"],
+        "properties": {
+          "renderer": {"const": "brush_drums_v0.4"},
+          "tracks": {
+            "items": {
+              "properties": {"include_during_count_in": {"const": true}}
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -51,7 +78,7 @@
         "track_id": {"$ref": "#/$defs/id"}, "track_name": {"type": "string", "minLength": 1},
         "role": {"const": "rhythmic_accompaniment"}, "midi_channel": {"type": "integer", "minimum": 1, "maximum": 16},
         "instrument_hint": {"type": "string", "minLength": 1}, "embedded_program_change": {"const": false},
-        "include_during_count_in": {"const": false}
+        "include_during_count_in": {"type": "boolean"}
       }
     },
     "texture": {
@@ -84,6 +111,19 @@
     "finalAccent": {
       "type": "object", "additionalProperties": false, "required": ["voice", "placement"],
       "properties": {"voice": {"type": "string", "minLength": 1}, "placement": {"const": "final_bar_beat_1"}}
+    },
+    "preRoll": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "source_segment", "include_texture", "include_timekeeping", "include_kick", "include_swing_hat_pattern"],
+      "properties": {
+        "mode": {"const": "continue_into_head_in"},
+        "source_segment": {"$ref": "#/$defs/id"},
+        "include_texture": {"const": true},
+        "include_timekeeping": {"type": "boolean"},
+        "include_kick": {"type": "boolean"},
+        "include_swing_hat_pattern": {"type": "boolean"}
+      }
     },
     "segment": {
       "type": "object", "additionalProperties": false,

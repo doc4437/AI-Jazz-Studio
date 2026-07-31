@@ -440,14 +440,36 @@ Exercises:
 - rhythmic separator versus slash-chord notation;
 - grouped optional turnaround.
 
+### Street of Dreams
+
+Exercises:
+
+- HEIC ingestion without required rotation;
+- fifteen shared measures with one-measure alternate endings;
+- required first-ending turnaround versus optional final turnaround;
+- minor-ninth slash-bass harmony;
+- 17 unique written measures and 32 performed measures;
+- generic chord-vocabulary expansion.
+
+### Do You Know What It Means to Miss New Orleans
+
+Exercises:
+
+- one-beat melody-only pickup outside harmonic measure counts;
+- six shared measures with two-measure alternate endings;
+- sixteen-measure continuation after the second ending;
+- 26 unique written measures and 32 performed measures;
+- optional two-chord turnaround on beats 3 and 4;
+- analyst-interpreted A1-A2-B-A3 form without printed rehearsal letters.
+
 ## Foundation status
 
 Completed before parser implementation:
 
 - machine-validatable IR schema defined;
 - ingestion and normalization requirements demonstrated with PNG and HEIC;
-- two human-confirmed structural and harmonic fixtures produced;
-- schema validation passed for both fixtures;
+- four human-confirmed structural and harmonic fixtures produced;
+- schema validation passed for all four fixtures;
 - acceptance criteria defined.
 
 ## Recommended implementation sequence
@@ -457,7 +479,7 @@ the safest order is:
 
 1. Build ingestion and normalization with transformation manifests.
 2. Build a measure-geometry review tool before chord recognition.
-3. Produce parser-generated structural IR for the two existing fixtures.
+3. Produce parser-generated structural IR for the confirmed fixtures.
 4. Add chord candidate recognition.
 5. Add chord-to-measure and beat alignment.
 6. Add musical normalization and provenance classification.

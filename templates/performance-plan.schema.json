@@ -30,13 +30,14 @@
       }
     },
     "meter": {"type": "string", "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"},
+    "pickup": {"$ref": "#/$defs/pickup"},
     "count_in": {
       "type": "object",
       "additionalProperties": false,
       "required": ["bars", "realization"],
       "properties": {
         "bars": {"type": "integer", "minimum": 0},
-        "realization": {"enum": ["logic_metronome", "future_click_track", "silent_reserved_bars"]}
+        "realization": {"enum": ["logic_metronome", "future_click_track", "silent_reserved_bars", "rendered_drum_groove"]}
       }
     },
     "sequence": {
@@ -72,6 +73,32 @@
   },
   "$defs": {
     "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "pickup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "placement",
+        "bar",
+        "beat",
+        "duration_beats",
+        "realization"
+      ],
+      "properties": {
+        "source": {"const": "chart.pickup"},
+        "placement": {
+          "type": "string",
+          "enum": ["before_first_form", "before_each_form"]
+        },
+        "bar": {"type": "integer", "minimum": 1},
+        "beat": {"type": "number", "exclusiveMinimum": 0},
+        "duration_beats": {"type": "number", "exclusiveMinimum": 0},
+        "realization": {
+          "type": "string",
+          "enum": ["reserved_player_entry", "melody_guide", "count_in_cue"]
+        }
+      }
+    },
     "segment": {
       "type": "object",
       "additionalProperties": false,

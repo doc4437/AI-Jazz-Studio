@@ -80,7 +80,12 @@ ir = YAML.safe_load(File.read(project_path(plan.dig("source_ir", "path"))))
 
 BrushArrangementValidator.validate!(arrangement, plan, ir, profile, plan_path: plan_path, project_path: method(:project_path))
 version = arrangement.fetch("arrangement_version")
-expected_renderer = {"0.1" => "brush_drums_v0.1", "0.2" => "brush_drums_v0.2", "0.3" => "brush_drums_v0.3"}.fetch(version) do
+expected_renderer = {
+  "0.1" => "brush_drums_v0.1",
+  "0.2" => "brush_drums_v0.2",
+  "0.3" => "brush_drums_v0.3",
+  "0.4" => "brush_drums_v0.4"
+}.fetch(version) do
   raise "unsupported brush arrangement version: #{version}"
 end
 raise "brush renderer/version mismatch" unless arrangement.fetch("renderer") == expected_renderer
@@ -104,6 +109,54 @@ events = []
 measure_occurrences = []
 expected_start_bar = count_in_bars + 1
 rendered_bars = 0
+pre_roll = arrangement["pre_roll"]
+
+if pre_roll
+  source_segment = pre_roll.fetch("source_segment")
+  settings = arrangement.dig("segments", source_segment) || raise("missing pre-roll source settings")
+
+  (1..count_in_bars).each do |absolute_bar|
+    if pre_roll.fetch("include_timekeeping")
+      arrangement.dig("timekeeping", "beats").each do |beat|
+        tick = (absolute_bar - 1) * TICKS_PER_BAR + (beat - 1) * PPQ
+        events << {
+          tick: tick, off_tick: tick + HIT_LENGTH_TICKS,
+          note: hi_hat_note, velocity: settings.fetch("hi_hat_velocity"),
+          kind: "hi_hat_foot_close", segment: "pre-roll", bar: absolute_bar, beat: beat
+        }
+      end
+    end
+
+    if pre_roll.fetch("include_kick")
+      kick_beats = settings["kick_beats"] || arrangement.dig("kick", "beats")
+      kick_beats.each do |beat|
+        tick = (absolute_bar - 1) * TICKS_PER_BAR + (beat - 1) * PPQ
+        velocity = settings.fetch("kick_velocities")[beat - 1] if settings["kick_velocities"]
+        velocity ||= settings.fetch(beat == 1 ? "beat_1_velocity" : "beat_3_velocity")
+        events << {
+          tick: tick, off_tick: tick + HIT_LENGTH_TICKS,
+          note: mapping.fetch(arrangement.dig("kick", "voice")),
+          velocity: velocity, kind: "feathered_kick",
+          segment: "pre-roll", bar: absolute_bar, beat: beat
+        }
+      end
+    end
+
+    if pre_roll.fetch("include_swing_hat_pattern") && settings["swing_hat_pattern"]
+      swing_positions = [[1, 0], [2, 0], [2, PPQ * 2 / 3], [3, 0], [4, 0], [4, PPQ * 2 / 3]]
+      swing_positions.each_with_index do |(beat, offset), hit_index|
+        tick = (absolute_bar - 1) * TICKS_PER_BAR + (beat - 1) * PPQ + offset
+        events << {
+          tick: tick, off_tick: tick + HIT_LENGTH_TICKS,
+          note: mapping.fetch("hi_hat_closed"),
+          velocity: settings.fetch("swing_hat_velocities").fetch(hit_index),
+          kind: "swing_hat_time", segment: "pre-roll",
+          bar: absolute_bar, beat: offset.zero? ? beat : "#{beat}-triplet-and"
+        }
+      end
+    end
+  end
+end
 
 plan.fetch("sequence").each do |segment|
   measures = traversal(ir, segment.fetch("source_traversal")) * segment.fetch("repetitions")
@@ -117,11 +170,17 @@ plan.fetch("sequence").each do |segment|
   circle_voice = settings["circle_voice"] || arrangement.dig("texture", "voice")
   circle_note = mapping.fetch(circle_voice)
 
+  circle_start_tick = if pre_roll && pre_roll.fetch("source_segment") == segment.fetch("id")
+                        0
+                      else
+                        start_tick
+                      end
+  circle_start_bar = circle_start_tick.zero? ? 1 : segment.fetch("start_bar")
   events << {
-    tick: start_tick, off_tick: segment_end_tick - RELEASE_GAP_TICKS,
+    tick: circle_start_tick, off_tick: segment_end_tick - RELEASE_GAP_TICKS,
     note: circle_note, velocity: settings.fetch("circle_velocity"),
     kind: "held_circle", voice: circle_voice,
-    segment: segment.fetch("id"), bar: segment.fetch("start_bar"), beat: 1
+    segment: segment.fetch("id"), bar: circle_start_bar, beat: 1
   }
 
   measures.each_with_index do |measure, bar_offset|
@@ -139,7 +198,7 @@ plan.fetch("sequence").each do |segment|
       }
     end
 
-    if %w[0.2 0.3].include?(version)
+    if %w[0.2 0.3 0.4].include?(version)
       kick_beats = settings["kick_beats"] || arrangement.dig("kick", "beats")
       kick_beats.each do |beat|
         tick = (absolute_bar - 1) * TICKS_PER_BAR + (beat - 1) * PPQ
@@ -153,7 +212,7 @@ plan.fetch("sequence").each do |segment|
         }
       end
 
-      if version == "0.3" && settings["swing_hat_pattern"]
+      if %w[0.3 0.4].include?(version) && settings["swing_hat_pattern"]
         swing_positions = [[1, 0], [2, 0], [2, PPQ * 2 / 3], [3, 0], [4, 0], [4, PPQ * 2 / 3]]
         swing_positions.each_with_index do |(beat, offset), hit_index|
           tick = (absolute_bar - 1) * TICKS_PER_BAR + (beat - 1) * PPQ + offset
@@ -170,7 +229,7 @@ plan.fetch("sequence").each do |segment|
   end
 end
 
-if %w[0.2 0.3].include?(version)
+if %w[0.2 0.3 0.4].include?(version)
   arrangement.fetch("phrase_colors").each do |color|
     measure_occurrences.each do |occurrence|
       next unless occurrence.fetch(:source_measure) == color.fetch("after_source_measure")
@@ -246,7 +305,8 @@ if %w[0.2 0.3].include?(version)
 end
 
 raise "musical-bar summary mismatch" unless rendered_bars == plan.dig("session_summary", "musical_bars")
-raise "drums entered during count-in" unless events.map { |event| event.fetch(:tick) }.min == count_in_bars * TICKS_PER_BAR
+expected_first_drum_tick = pre_roll ? 0 : count_in_bars * TICKS_PER_BAR
+raise "unexpected first drum onset" unless events.map { |event| event.fetch(:tick) }.min == expected_first_drum_tick
 raise "event exceeds session" unless events.all? { |event| event.fetch(:off_tick) <= end_tick }
 raise "nonpositive drum duration" unless events.all? { |event| event.fetch(:off_tick) > event.fetch(:tick) }
 duplicate_triggers = events.group_by { |event| [event.fetch(:tick), event.fetch(:note)] }.select { |_key, same| same.length > 1 }
@@ -276,6 +336,12 @@ FileUtils.mkdir_p(File.dirname(midi_path))
 FileUtils.mkdir_p(File.dirname(audit_path))
 File.binwrite(midi_path, midi)
 
+count_in_audit = ["Count-in bars: #{count_in_bars}"]
+if pre_roll
+  count_in_audit << "Count-in realization: #{plan.dig('count_in', 'realization')}"
+  count_in_audit << "Pre-roll onsets: #{events.count { |event| event.fetch(:bar) <= count_in_bars }}"
+end
+
 audit = <<~TEXT
   AI Jazz Studio Brush Drum MIDI Audit
   ===================================
@@ -288,7 +354,7 @@ audit = <<~TEXT
   Tempo: #{plan.dig("tempo", "bpm")} BPM
   Meter: #{plan.fetch("meter")}
   Total bars: #{total_bars}
-  Count-in bars: #{count_in_bars}
+  #{count_in_audit.join("\n")}
   Held-circle events: #{events.count { |event| event.fetch(:kind) == "held_circle" }}
   Pedal-hi-hat events: #{events.count { |event| event.fetch(:kind) == "hi_hat_foot_close" }}
   Feathered-kick events: #{events.count { |event| event.fetch(:kind) == "feathered_kick" }}

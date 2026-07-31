@@ -5,32 +5,39 @@ or scanned Real Book lead sheets into Logic Pro practice sessions.
 
 ## Current phase
 
-The lead-sheet discovery and IR-design phase has produced its first verified
-end-to-end vertical slice: chart IR to performance plan to piano arrangement to
-Standard MIDI playback in Logic Pro. General parser implementation and
-multi-instrument arranging have not started.
+The project now has a verified, human-reviewed path from photographed lead sheet
+to a multi-track Logic Pro practice session:
 
-Completed foundations:
+```text
+source chart
+-> lead-sheet IR
+-> performance plan
+-> independent piano, bass, and drum arrangements
+-> deterministic Standard MIDI files
+-> software-instrument tracks in Logic Pro
+-> live practice acceptance
+```
+
+Completed foundations and verified behavior:
 
 - lead-sheet reading conventions;
-- two human-confirmed golden chart fixtures;
-- lead-sheet IR v0.1;
-- JSON Schema validation for IR v0.1;
+- four human-confirmed golden chart fixtures;
+- machine-validatable lead-sheet IR and performance-plan contracts;
 - parser architecture and acceptance criteria;
-- source-image normalization and provenance rules.
-
-Current downstream milestone:
-
-- performance-plan v0.1 and schema;
-- human-confirmed Georgia piano beta performance plan;
-- human-confirmed deterministic piano-comping arrangement model;
-- generated 68 BPM, 98-bar piano MIDI;
-- successful full-length playback in Logic Pro.
+- source-image normalization, HEIC handling, and provenance rules;
 - song-agnostic piano renderer with a generic voicing engine;
 - byte-identical preservation of the accepted Georgia beta through explicit
   arrangement overrides;
-- human-confirmed Tain't piano beta successfully played in Logic without
-  chart-specific voicing overrides.
+- human-confirmed phrase-aware upright-bass renderer;
+- calibrated Logic Speakeasy brush map and layered brush-drum renderer;
+- full piano, bass, and drum playback for Street of Dreams;
+- full piano, bass, and drum playback for Do You Know What It Means to Miss New
+  Orleans;
+- a human-confirmed two-bar rendered drum pre-roll that flows into the first
+  chorus while piano and bass remain silent.
+
+General image-to-IR parser implementation has not started. The current parser
+fixtures and schemas define the target that an automated parser must reproduce.
 
 ## Conceptual layers
 
@@ -50,16 +57,17 @@ count-in, or Logic-specific decisions.
 - `charts/` — untouched source charts and recorded analysis derivatives.
 - `analysis/` — human-readable chart analysis and confirmed IR fixtures.
 - `docs/` — project conventions, specifications, and architecture.
-- `templates/` — machine-validatable schemas and future reusable templates.
-- `midi/` — future generated MIDI deliverables.
-- `generated/` — future generated intermediate artifacts.
-- `logic/` — future Logic Pro session artifacts.
+- `templates/` — machine-validatable schemas and reusable data contracts.
+- `midi/` — deterministic generated MIDI deliverables.
+- `generated/` — renderer audits and other generated artifacts.
+- `logic/` — Logic Pro session artifacts when retained.
 - `scripts/` — reproducible renderers and validation utilities.
 - `archive/` — retired or superseded project artifacts.
 
-## Normative documents
+## Project documents
 
-These define the current data contract and parser behavior:
+These define the current data contracts, parser target, arrangement behavior,
+verified workflow, and durable lessons:
 
 - `docs/lead-sheet-conventions.md`
 - `docs/intermediate-representation-v0.1.md`
@@ -75,6 +83,7 @@ These define the current data contract and parser behavior:
 - `templates/brush-drum-arrangement.schema.json`
 - `templates/bass-arrangement.schema.json`
 - `docs/logic-beta-workflow.md`
+- `docs/verified-lessons.md`
 
 ## Golden fixtures
 
@@ -92,14 +101,29 @@ These define the current data contract and parser behavior:
 
 - Human analysis: `analysis/street-of-dreams.md`
 - Confirmed IR: `analysis/street-of-dreams.ir.yaml`
-- Provisional performance plan: `analysis/street-of-dreams.performance.yaml`
-- Provisional arrangement: `analysis/street-of-dreams.piano-comping.yaml`
-- Provisional bass guide: `analysis/street-of-dreams.bass-guide.yaml`
+- Human-confirmed performance plan: `analysis/street-of-dreams.performance.yaml`
+- Human-confirmed piano arrangement: `analysis/street-of-dreams.piano-comping.yaml`
+- Human-confirmed diagnostic bass guide: `analysis/street-of-dreams.bass-guide.yaml`
 - Human-confirmed bass two-feel: `analysis/street-of-dreams.bass-two-feel.yaml`
 - Human-confirmed phrase-transition bass: `analysis/street-of-dreams.bass-phrase-transitions.yaml`
 - Provisional brush drums: `analysis/street-of-dreams.brush-drums.yaml`
 - Provisional expanded brush drums: `analysis/street-of-dreams.brush-drums-expanded.yaml`
 - Human-confirmed strong brush drums: `analysis/street-of-dreams.brush-drums-strong.yaml`
+
+### Do You Know What It Means to Miss New Orleans
+
+- Human analysis:
+  `analysis/do-you-know-what-it-means-to-miss-new-orleans.md`
+- Confirmed IR:
+  `analysis/do-you-know-what-it-means-to-miss-new-orleans.ir.yaml`
+- Human-confirmed 96 BPM three-chorus performance plan:
+  `analysis/do-you-know-what-it-means-to-miss-new-orleans.performance.yaml`
+- Human-confirmed generic piano arrangement:
+  `analysis/do-you-know-what-it-means-to-miss-new-orleans.piano-comping.yaml`
+- Human-confirmed v0.4 brush arrangement with continuous two-bar pre-roll:
+  `analysis/do-you-know-what-it-means-to-miss-new-orleans.brush-drums.yaml`
+- Human-confirmed phrase-transition upright-bass arrangement:
+  `analysis/do-you-know-what-it-means-to-miss-new-orleans.bass-phrase-transitions.yaml`
 
 ## Validation boundary
 
@@ -115,20 +139,31 @@ cover relationships that JSON Schema does not express cleanly, including:
 - chord events ordered within each measure;
 - optional groups and navigation behavior remaining internally consistent.
 
-Both current IR fixtures pass the v0.1 JSON Schema.
+All four current IR fixtures pass the v0.1 JSON Schema.
 
-## Verified beta result
+## Verified results
 
-On July 16, 2026, the Georgia piano beta MIDI opened in Logic Pro with its tempo,
-meter, markers, count-in space, chord events, three-form session structure,
-continuing turnarounds, and final ending intact. Logic initially assigned the
-MIDI region to an external `GM Device 1` track. Moving the region to a software-
-instrument track with an acoustic piano patch produced successful audible
-playback through the complete session.
+- Georgia established the first complete IR-to-piano-to-Logic path and the
+  external-`GM Device 1` recovery workflow.
+- Tain't validated generic piano voicing without chart-specific overrides.
+- Street of Dreams validated the phrase-aware upright-bass baseline and strong
+  Speakeasy brush baseline in a complete trio session.
+- Do You Know What It Means to Miss New Orleans validated a melody-only pickup,
+  multi-measure alternate endings, generic piano voicing, denser bass transition
+  windows, and a continuously played two-bar drum pre-roll at 96 BPM.
+
+The New Orleans session is the current reference for new three-chorus practice
+sessions: restrained head-in, stronger practice chorus, warm head-out, continuing
+turnarounds between choruses, and a clean final resolution.
 
 ## Next design work
 
-Use future chart tests to continue separating chart-specific voicing choices
-from improvements that belong in the generic engine. The sustained-chord path is
-now validated on two charts; rhythm refinement or a first independent bass
-renderer can be considered as the next experimental layer.
+- Continue testing unrelated charts before automating image-to-IR parsing.
+- Explore trio-aware or root-light piano voicings without weakening standalone
+  piano usefulness.
+- Add rhythmic piano comping only when it can remain deterministic and leave
+  space for the practicing musician.
+- Expand bass transition vocabulary beyond the accepted single chromatic
+  approach without turning every chorus into continuous walking.
+- Preserve independent per-instrument MIDI files until a combined-session export
+  provides a clear usability advantage.
