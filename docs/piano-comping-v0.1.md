@@ -110,10 +110,10 @@ The renderer now has two deliberately separate voicing paths:
 2. An arrangement may provide sparse, exact MIDI-note overrides for chords whose
    voicing has been deliberately chosen or accepted by ear.
 
-The generic path supports the normalized qualities in the two golden fixtures:
-major and minor triads, dominant and major sevenths, minor sevenths,
-minor ninths, half-diminished and diminished sevenths, major and minor sixths, altered
-dominants (`7b9`, `7#5`), ninth chords, and slash basses.
+The generic path supports the normalized qualities across the four golden
+fixtures: major and minor triads, dominant and major sevenths, minor sevenths,
+minor ninths, half-diminished and diminished sevenths, major and minor sixths,
+altered dominants (`7b9`, `7#5`), ninth chords, and slash basses.
 
 When a separately printed slash bass would push a ninth chord beyond the
 four-note beta ceiling, the slash bass remains mandatory and the chord root may
@@ -123,23 +123,14 @@ with A-flat, E-flat, and G above it.
 
 Georgia retains exact overrides for every chord symbol in its accepted beta.
 This makes it a regression fixture: the generic renderer must reproduce its MIDI
-byte-for-byte. Tain't initially uses no chart-specific overrides so listening can
-reveal where an override or a better general rule is warranted.
+byte-for-byte. Tain't, Street of Dreams, and Do You Know What It Means to Miss
+New Orleans use no chart-specific overrides.
 
-## Logic beta workflow
+## Logic workflow
 
-1. Open the generated single-track MIDI file as a new Logic project.
-2. Confirm the project tempo is 68 BPM, meter is 4/4, and key is F major.
-3. Keep the project tempo fixed.
-4. If Logic creates an external `GM Device 1` track, create a software-instrument
-   track with Option-Command-S and move the `Piano Comping` MIDI region onto it.
-5. Choose an acoustic piano patch and mute or delete the external MIDI track.
-6. Turn on Logic's metronome for the two reserved count-in bars if desired.
-7. Verify markers, chord timing, form transitions, turnaround use, and final stop.
-8. Save the Logic project separately; the generated MIDI remains reproducible.
-
-The first live test followed this external-track recovery path and then played
-audibly through the complete 98-bar session.
+Use `docs/logic-beta-workflow.md` for the current multi-track import and routing
+procedure. Piano remains silent during the two pre-roll bars even when drums
+provide a rendered count-in groove.
 
 ## Acceptance criteria
 
@@ -179,13 +170,28 @@ performance plan and arrangement are now `human_confirmed`:
 This validates the generic engine on a chart with no voicing overrides while
 retaining Georgia as the byte-identical chart-specific regression fixture.
 
+## Additional generic validation
+
+Street of Dreams and Do You Know What It Means to Miss New Orleans both played
+successfully using the generic engine with empty override maps. New Orleans
+specifically verified:
+
+- `G7#5` with its printed alteration retained;
+- `D#dim7` without special-case spelling logic;
+- voice leading through A-flat and G-major tonal regions;
+- a clean final `C6`;
+- a 62/74/66 three-chorus dynamic arc at 96 BPM.
+
+The accepted trio playback also showed that sustained piano can remain musical
+when bass and drums provide forward motion. Rhythmic piano comping remains an
+optional next layer rather than a correction required by the current baseline.
 
 ## Explicitly deferred
 
 - idiomatic syncopated comping;
 - swing and humanization;
 - rootless voicings;
-- interaction with bass or drums;
+- trio-aware root omission and coordinated rhythmic interaction;
 - substitutions and added extensions;
 - fills and anticipations;
 - pedal-controller data;

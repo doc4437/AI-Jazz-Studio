@@ -1,0 +1,221 @@
+ir_version: "0.1"
+document_id: do-you-know-what-it-means-to-miss-new-orleans
+
+source:
+  original_image: charts/do-you-know-what-it-means-to-miss-new-orleans.HEIC
+  analysis_image: charts/do-you-know-what-it-means-to-miss-new-orleans.png
+  preprocessing:
+    - render_heic_with_quick_look_to_png
+  printed_title: "DO YOU KNOW WHAT IT MEANS TO MISS NEW ORLEANS"
+  printed_attribution: "EDDIE DE LANGE / LOUIS ALTER"
+  printed_tempo_text: "SLOW SWING"
+  printed_tempo_bpm: null
+  printed_key_signature: "no sharps or flats"
+  printed_time_signature: "4/4"
+  printed_section_labels: []
+  printed_navigation_marks: []
+  contains_later_annotations: false
+
+chart:
+  title: Do You Know What It Means to Miss New Orleans
+  attributed_to: [Eddie De Lange, Louis Alter]
+  interpreted_key: C major
+  key_confidence: high
+  pickup:
+    duration_beats: 1
+    harmonic_content: none_printed
+    included_in_measure_counts: false
+    confidence: high
+  written_measure_count: 26
+  performed_measure_count: 32
+
+defaults:
+  time_signature: "4/4"
+
+sections:
+  - id: shared-opening
+    label: null
+    role: repeated_shared_material
+    written_measure_count: 6
+    measures:
+      - id: shared-01
+        number: 1
+        boundary_before: repeat_start
+        chord_events:
+          - {beat: 1, source_symbol: Cmaj7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Cmaj7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "G7#5", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: "G7#5", confidence: high, onset_confidence: high}
+      - id: shared-02
+        number: 2
+        chord_events:
+          - {beat: 1, source_symbol: Cmaj7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Cmaj7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "A-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Am7, confidence: high, onset_confidence: high}
+      - id: shared-03
+        number: 3
+        chord_events:
+          - {beat: 1, source_symbol: "E-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Em7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "A-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Am7, confidence: high, onset_confidence: high}
+      - id: shared-04
+        number: 4
+        chord_events:
+          - {beat: 1, source_symbol: D7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: D7, confidence: high, onset_confidence: high}
+      - id: shared-05
+        number: 5
+        chord_events:
+          - {beat: 1, source_symbol: "D-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Dm7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "D#o7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: D#dim7, confidence: high, onset_confidence: high}
+      - id: shared-06
+        number: 6
+        chord_events:
+          - {beat: 1, source_symbol: "E-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Em7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: A7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: A7, confidence: high, onset_confidence: high}
+
+  - id: ending-1
+    label: "1."
+    role: first_ending
+    written_measure_count: 2
+    measures:
+      - id: ending-1-01
+        number: 1
+        chord_events:
+          - {beat: 1, source_symbol: "D-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Dm7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: Ab7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Ab7, confidence: high, onset_confidence: high}
+      - id: ending-1-02
+        number: 2
+        chord_events:
+          - {beat: 1, source_symbol: G7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: G7, confidence: high, onset_confidence: high}
+        boundary_after: repeat_end
+
+  - id: ending-2
+    label: "2."
+    role: second_ending
+    written_measure_count: 2
+    measures:
+      - id: ending-2-01
+        number: 1
+        chord_events:
+          - {beat: 1, source_symbol: "D-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Dm7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: G7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: G7, confidence: high, onset_confidence: high}
+      - id: ending-2-02
+        number: 2
+        chord_events:
+          - {beat: 1, source_symbol: C6, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: C6, confidence: high, onset_confidence: high}
+        boundary_after: double_bar
+
+  - id: continuation
+    label: null
+    role: post_endings_continuation
+    written_measure_count: 16
+    measures:
+      - id: continuation-01
+        number: 1
+        chord_events:
+          - {beat: 1, source_symbol: "Bb-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Bbm7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: Eb7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Eb7, confidence: high, onset_confidence: high}
+      - id: continuation-02
+        number: 2
+        chord_events:
+          - {beat: 1, source_symbol: Ab6, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Ab6, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: F7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: F7, confidence: high, onset_confidence: high}
+      - id: continuation-03
+        number: 3
+        chord_events:
+          - {beat: 1, source_symbol: "Bb-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Bbm7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: Eb7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Eb7, confidence: high, onset_confidence: high}
+      - id: continuation-04
+        number: 4
+        chord_events:
+          - {beat: 1, source_symbol: Ab6, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Ab6, confidence: high, onset_confidence: high}
+      - id: continuation-05
+        number: 5
+        chord_events:
+          - {beat: 1, source_symbol: "A-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Am7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: D7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: D7, confidence: high, onset_confidence: high}
+      - id: continuation-06
+        number: 6
+        chord_events:
+          - {beat: 1, source_symbol: Gmaj7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Gmaj7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "E-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Em7, confidence: high, onset_confidence: high}
+      - id: continuation-07
+        number: 7
+        chord_events:
+          - {beat: 1, source_symbol: "A-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Am7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: D7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: D7, confidence: high, onset_confidence: high}
+      - id: continuation-08
+        number: 8
+        chord_events:
+          - {beat: 1, source_symbol: "D-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Dm7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: G7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: G7, confidence: high, onset_confidence: high}
+        boundary_after: double_bar
+      - id: continuation-09
+        number: 9
+        chord_events:
+          - {beat: 1, source_symbol: Cmaj7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Cmaj7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "G7#5", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: "G7#5", confidence: high, onset_confidence: high}
+      - id: continuation-10
+        number: 10
+        chord_events:
+          - {beat: 1, source_symbol: Cmaj7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Cmaj7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "A-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Am7, confidence: high, onset_confidence: high}
+      - id: continuation-11
+        number: 11
+        chord_events:
+          - {beat: 1, source_symbol: "E-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Em7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "A-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Am7, confidence: high, onset_confidence: high}
+      - id: continuation-12
+        number: 12
+        chord_events:
+          - {beat: 1, source_symbol: D7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: D7, confidence: high, onset_confidence: high}
+      - id: continuation-13
+        number: 13
+        chord_events:
+          - {beat: 1, source_symbol: "D-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Dm7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "D#o7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: D#dim7, confidence: high, onset_confidence: high}
+      - id: continuation-14
+        number: 14
+        chord_events:
+          - {beat: 1, source_symbol: "E-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Em7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: A7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: A7, confidence: high, onset_confidence: high}
+      - id: continuation-15
+        number: 15
+        chord_events:
+          - {beat: 1, source_symbol: D7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: D7, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: G7, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: G7, confidence: high, onset_confidence: high}
+      - id: continuation-16
+        number: 16
+        source_rhythmic_separator_after_beat: 2
+        chord_events:
+          - {beat: 1, source_symbol: C6, source_layer: chart_print, source_layer_confidence: high, normalized_symbol: C6, confidence: high, onset_confidence: high}
+          - {beat: 3, source_symbol: "(D-7", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: Dm7, confidence: high, onset_confidence: high, optional: true, option_group: final-turnaround}
+          - {beat: 4, source_symbol: "G7)", source_layer: chart_print, source_layer_confidence: high, normalized_symbol: G7, confidence: high, onset_confidence: high, optional: true, option_group: final-turnaround}
+        boundary_after: final_bar
+
+performance:
+  written_order:
+    - {section: shared-opening, measures: "1-6"}
+    - {section: ending-1, measures: "1-2"}
+    - {section: ending-2, measures: "1-2"}
+    - {section: continuation, measures: "1-16"}
+  performed_order:
+    - {section: shared-opening, measures: "1-6", pass: 1}
+    - {section: ending-1, measures: "1-2", pass: 1}
+    - {section: shared-opening, measures: "1-6", pass: 2}
+    - {section: ending-2, measures: "1-2", pass: 2}
+    - {section: continuation, measures: "1-16"}
+  optional_chord_policy:
+    final_stop: omit_final_turnaround
+    continue_next_chorus: use_final_turnaround
+
+review:
+  status: human_confirmed
+  confirmed:
+    - source provenance and preprocessing
+    - printed metadata and key interpretation
+    - one-beat melody-only pickup outside harmonic measure counts
+    - 26 unique written measures
+    - 32-measure performed traversal
+    - repeat with two-measure alternate endings
+    - A1-A2-B-A3 interpreted form
+    - all authoritative printed chord identities
+    - chord onset beats
+    - optional final Dm7-G7 turnaround behavior
+  unresolved: []

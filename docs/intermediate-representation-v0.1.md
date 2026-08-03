@@ -1,6 +1,6 @@
 # Lead-Sheet Intermediate Representation v0.1
 
-Status: accepted v0.1 baseline, validated by two human-confirmed fixtures. This
+Status: accepted v0.1 baseline, validated by four human-confirmed fixtures. This
 is a data contract, not a MIDI or Logic Pro format.
 
 Machine-validatable schema:
@@ -43,6 +43,12 @@ one-sharp key signature to G major in context, or `E-7` to `Em7`. Each material
 interpretation includes a confidence value or a review note.
 
 Allowed confidence values are `high`, `medium`, and `low`.
+
+An optional chart-level `pickup` object records a notated anacrusis without
+forcing it into the full-measure harmonic count. It records the pickup duration
+in quarter-note beats, whether printed harmony is present, whether it is
+included in the chart's measure counts, and the reading confidence. A
+melody-only pickup does not create an empty harmonic measure.
 
 ## Sections and measures
 
@@ -99,9 +105,14 @@ The performance layer references written section and measure IDs. It expresses
 repeats, endings, omissions, or other traversal choices without copying the
 musical contents of measures.
 
-The initial reference chart has no notated repeats. Its performance order is the
-16-measure Intro followed by the 16-measure Head. The optional final D7 remains
-a performance choice and is not silently enabled or disabled by the IR.
+The four confirmed fixtures exercise straight written order, printed section
+labels, repeat traversal, multi-measure alternate endings, post-ending
+continuation, Fine navigation, and optional turnarounds. Optional material
+remains a performance choice and is not silently enabled or disabled by the IR.
+
+Do You Know What It Means to Miss New Orleans also verifies that a melody-only
+pickup can be preserved without becoming an empty harmonic measure or changing
+the 32-measure performed count.
 
 ## Review rules
 

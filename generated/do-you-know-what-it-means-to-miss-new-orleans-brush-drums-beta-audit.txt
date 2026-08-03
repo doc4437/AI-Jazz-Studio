@@ -1,0 +1,42 @@
+AI Jazz Studio Brush Drum MIDI Audit
+===================================
+Title: Do You Know What It Means to Miss New Orleans — Practice Session
+File: midi/do-you-know-what-it-means-to-miss-new-orleans-brush-drums-beta.mid
+Drum map: logic-speakeasy-brushes
+Target patch: Speakeasy
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Brush Drums)
+Tempo: 96 BPM
+Meter: 4/4
+Total bars: 98
+Count-in bars: 2
+Count-in realization: rendered_drum_groove
+Pre-roll onsets: 9
+Held-circle events: 3
+Pedal-hi-hat events: 182
+Feathered-kick events: 260
+Swing-time events: 178
+Phrase-color events: 38
+Final-accent events: 1
+Total drum onsets: 662
+Hi-hat mapping: hi_hat_foot_close_gm -> MIDI 44
+First onset: bar 1, beat 1
+Final circle release gap: 30 ticks
+
+Segment event counts
+--------------------
+pre-roll: 8
+head-in: 137
+practice-chorus-1: 379
+head-out: 138
+
+Event-kind counts
+-----------------
+hi_hat_foot_close: 182
+feathered_kick: 260
+held_circle: 3
+swing_hat_time: 178
+swung_closed_hat_pickup: 24
+rimshot: 9
+foot_splash: 5
+final_accent: 1

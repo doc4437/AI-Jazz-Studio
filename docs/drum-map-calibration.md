@@ -1,5 +1,7 @@
 # Drum-Map Calibration
 
+Status: Speakeasy brush profile human-confirmed.
+
 ## Purpose
 
 Drum MIDI is instrument-specific. AI Jazz Studio therefore separates semantic
@@ -40,3 +42,8 @@ The provisional profile becomes human-confirmed only after the preferred
 semantic voices have exact MIDI-note assignments and their duration behavior is
 auditioned. A song-level drum arrangement must reference a confirmed drum-map
 profile rather than embedding unexplained MIDI numbers.
+
+The current `analysis/logic-speakeasy-brushes.drum-map.yaml` profile has crossed
+that boundary. Its circle textures, pedal and closed hi-hats, foot splash, kick,
+and rimshot mappings have all been exercised in complete Street of Dreams and
+Do You Know What It Means to Miss New Orleans sessions.

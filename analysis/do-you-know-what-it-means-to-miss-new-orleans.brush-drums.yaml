@@ -1,0 +1,118 @@
+arrangement_version: "0.4"
+arrangement_id: do-you-know-what-it-means-to-miss-new-orleans-brush-drums-beta
+performance_plan: analysis/do-you-know-what-it-means-to-miss-new-orleans.performance.yaml
+drum_map_profile: analysis/logic-speakeasy-brushes.drum-map.yaml
+renderer: brush_drums_v0.4
+
+output:
+  midi: midi/do-you-know-what-it-means-to-miss-new-orleans-brush-drums-beta.mid
+  audit: generated/do-you-know-what-it-means-to-miss-new-orleans-brush-drums-beta-audit.txt
+
+tracks:
+  - track_id: brush-drums
+    track_name: "Brush Drums"
+    role: rhythmic_accompaniment
+    midi_channel: 1
+    instrument_hint: logic_drum_kit_designer_speakeasy
+    embedded_program_change: false
+    include_during_count_in: true
+
+texture:
+  voice: snare_half_note_circles
+  realization: one_held_note_per_segment
+  release_gap_note_value: "1/64"
+
+timekeeping:
+  voice: hi_hat_foot_close_gm
+  beats: [2, 4]
+  note_length_note_value: "1/32"
+
+kick:
+  voice: kick_primary
+  mode: segment_shaped_feathering
+  beats: [1, 3]
+
+orchestration:
+  kick: true
+  fills: true
+  rimshots: true
+  foot_splashes: true
+  closed_hi_hat_details: true
+  swung_time: true
+  ride: false
+  crashes: false
+  humanization: false
+
+pre_roll:
+  mode: continue_into_head_in
+  source_segment: head-in
+  include_texture: true
+  include_timekeeping: true
+  include_kick: true
+  include_swing_hat_pattern: false
+
+phrase_colors:
+  - {after_source_measure: shared-04, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: ending-1-02, pattern: rimshot_swung_pickup}
+  - {after_source_measure: ending-2-02, pattern: foot_splash}
+  - {after_source_measure: continuation-04, pattern: rimshot}
+  - {after_source_measure: continuation-08, pattern: rimshot_swung_pickup}
+  - {after_source_measure: continuation-12, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: continuation-16, pattern: foot_splash, continuing_only: true}
+
+final_accent:
+  voice: snare_rimshot
+  placement: final_bar_beat_1
+
+segments:
+  head-in:
+    circle_voice: snare_half_note_circles
+    circle_velocity: 50
+    hi_hat_velocity: 40
+    kick_beats: [1, 3]
+    kick_velocities: [34, 0, 30, 0]
+    beat_1_velocity: 34
+    beat_3_velocity: 30
+    color_velocity: 50
+    rimshot_velocity: 58
+    swing_hat_pattern: false
+  practice-chorus-1:
+    circle_voice: snare_quarter_note_circles
+    circle_velocity: 61
+    hi_hat_velocity: 47
+    kick_beats: [1, 2, 3, 4]
+    kick_velocities: [42, 28, 36, 30]
+    beat_1_velocity: 42
+    beat_3_velocity: 36
+    color_velocity: 58
+    rimshot_velocity: 68
+    swing_hat_pattern: true
+    swing_hat_velocities: [43, 37, 33, 41, 37, 33]
+  head-out:
+    circle_voice: snare_quarter_note_circles
+    circle_velocity: 56
+    hi_hat_velocity: 42
+    kick_beats: [1, 3]
+    kick_velocities: [36, 0, 32, 0]
+    beat_1_velocity: 36
+    beat_3_velocity: 32
+    color_velocity: 53
+    rimshot_velocity: 62
+    swing_hat_pattern: false
+    final_accent_velocity: 64
+    clean_final_release: true
+
+review:
+  status: human_confirmed
+  confirmed:
+    - v0.3 strong-brush behavioral baseline retained
+    - two-bar played pre-roll uses the head-in texture, hi-hat, and feathered kick
+    - pre-roll groove continues across the first harmonic downbeat without restarting
+    - piano and bass remain silent during pre-roll
+    - melody pickup remains reserved at bar 2 beat 4
+    - middle chorus receives the strongest circle, kick, and swung-hi-hat activity
+    - phrase colors follow this chart's confirmed structural boundaries
+    - final chorus omits the turnaround fill and receives a clean final accent
+    - complete arrangement played successfully with piano in Logic
+    - continuous two-bar pre-roll, dynamic arc, and phrase colors accepted
+  unresolved: []

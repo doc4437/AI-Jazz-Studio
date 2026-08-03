@@ -1,6 +1,6 @@
 # Brush Drums Arrangement v0.1
 
-Status: provisional minimal ballad texture.
+Status: human-confirmed layered ballad baseline through v0.4.
 
 ## Purpose
 
@@ -34,7 +34,7 @@ V0.1 emits no kick, fills, rimshots, foot splashes, closed-hi-hat detail, ride,
 crashes, swing displacement, or humanization. These are musical colors for later
 versions, not requirements for validating the brush foundation.
 
-## Acceptance criteria
+## V0.1 acceptance criteria
 
 - No notes during reserved count-in bars.
 - Exactly one held circle per performance segment.
@@ -88,6 +88,32 @@ bar. New arrangements should preserve the layered model—calibrated texture,
 segment-shaped timekeeping, dynamic arc, and explicitly selected phrase colors—
 while declaring phrase boundaries against their own confirmed source measures.
 
+## V0.4 rendered pre-roll
+
+V0.4 preserves the accepted v0.3 musical behavior and adds a played two-bar
+count-in. The first segment's brush texture begins at project bar 1, selected
+timekeeping and kick events sound throughout the pre-roll, and the groove
+continues across the first harmonic downbeat without restarting.
+
+This is now the preferred default for new practice sessions:
+
+- two project bars remain reserved before the chart begins;
+- drums establish time during those bars;
+- piano and bass remain silent;
+- a chart pickup may occur inside the second pre-roll bar;
+- phrase colors and fills remain disabled during pre-roll;
+- historical v0.1-v0.3 outputs retain their original count-in silence.
+
+Do You Know What It Means to Miss New Orleans is the first v0.4 fixture. Its
+complete 96 BPM piano-and-drums pass was accepted in Logic. Nine drum onsets
+occur in the two pre-roll bars: one continuous circle-texture start plus soft
+kick and hi-hat time. The texture then continues through the head-in rather than
+restarting at bar 3.
+
+This confirms that a useful count-in can communicate musical feel rather than
+only metronomic position. The bar-2 beat-4 hi-hat also supplies a practical cue
+for the chart's melody pickup.
+
 ## Validation contract
 
 The drum-map and brush-arrangement JSON Schemas validate file shape, versioned
@@ -99,6 +125,6 @@ and review state. The renderer additionally rejects arrangements that:
 - contain duplicate or nonexistent phrase-measure references;
 - use unsupported phrase-color patterns;
 - put phrase colors in v0.1 or omit them from expanded versions;
-- declare v0.3 without an active six-hit swung-time velocity profile;
-- generate duplicate note triggers, nonpositive durations, count-in notes, or
-  events extending beyond the session.
+- declare v0.3 or v0.4 without an active six-hit swung-time velocity profile;
+- generate duplicate note triggers, nonpositive durations, unauthorized
+  count-in notes, or events extending beyond the session.
