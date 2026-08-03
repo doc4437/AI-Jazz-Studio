@@ -1,6 +1,6 @@
 # Lead-Sheet Intermediate Representation v0.1
 
-Status: accepted v0.1 baseline, validated by four human-confirmed fixtures. This
+Status: accepted v0.1 baseline, validated by five human-confirmed fixtures. This
 is a data contract, not a MIDI or Logic Pro format.
 
 Machine-validatable schema:
@@ -105,7 +105,7 @@ The performance layer references written section and measure IDs. It expresses
 repeats, endings, omissions, or other traversal choices without copying the
 musical contents of measures.
 
-The four confirmed fixtures exercise straight written order, printed section
+The five confirmed fixtures exercise straight written order, printed section
 labels, repeat traversal, multi-measure alternate endings, post-ending
 continuation, Fine navigation, and optional turnarounds. Optional material
 remains a performance choice and is not silently enabled or disabled by the IR.
@@ -113,6 +113,12 @@ remains a performance choice and is not silently enabled or disabled by the IR.
 Do You Know What It Means to Miss New Orleans also verifies that a melody-only
 pickup can be preserved without becoming an empty harmonic measure or changing
 the 32-measure performed count.
+
+Moonlight Serenade verifies single-measure alternate endings after an
+eleven-measure shared opening and irregular within-measure chord onsets on beats
+1-2-4 and 1-3-4. It also preserves the source distinction between a diminished
+symbol with no printed seventh and explicitly notated diminished-seventh
+symbols.
 
 ## Review rules
 

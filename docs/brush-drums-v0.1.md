@@ -114,6 +114,20 @@ This confirms that a useful count-in can communicate musical feel rather than
 only metronomic position. The bar-2 beat-4 hi-hat also supplies a practical cue
 for the chart's melody pickup.
 
+## Moonlight Serenade validation
+
+Moonlight Serenade reuses v0.4 across a longer 44-measure form. Its head-in and
+head-out use smooth half-note circles, while the practice chorus moves to
+quarter-note circles, four-beat feathered kick, and swung closed-hi-hat time.
+Thirteen source-measure phrase colors mark arrivals across the 12-12-8-12 form;
+the final-measure pickup is continuing-only and therefore absent from the last
+chorus.
+
+The structural audit reports 911 drum onsets across 134 bars, nine pre-roll
+onsets including the continuous circle start, and one clean final accent. The
+complete trio played successfully with the Speakeasy kit in Logic; its activity
+level, phrase colors, dynamic arc, and ending were accepted by ear.
+
 ## Validation contract
 
 The drum-map and brush-arrangement JSON Schemas validate file shape, versioned

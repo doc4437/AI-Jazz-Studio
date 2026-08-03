@@ -1,0 +1,42 @@
+AI Jazz Studio Brush Drum MIDI Audit
+===================================
+Title: Moonlight Serenade — Practice Session
+File: midi/moonlight-serenade-brush-drums-beta.mid
+Drum map: logic-speakeasy-brushes
+Target patch: Speakeasy
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Brush Drums)
+Tempo: 80 BPM
+Meter: 4/4
+Total bars: 134
+Count-in bars: 2
+Count-in realization: rendered_drum_groove
+Pre-roll onsets: 9
+Held-circle events: 3
+Pedal-hi-hat events: 241
+Feathered-kick events: 356
+Swing-time events: 240
+Phrase-color events: 70
+Final-accent events: 1
+Total drum onsets: 911
+Hi-hat mapping: hi_hat_foot_close_gm -> MIDI 44
+First onset: bar 1, beat 1
+Final circle release gap: 30 ticks
+
+Segment event counts
+--------------------
+pre-roll: 8
+head-in: 192
+practice-chorus-1: 520
+head-out: 191
+
+Event-kind counts
+-----------------
+hi_hat_foot_close: 241
+feathered_kick: 356
+held_circle: 3
+swing_hat_time: 240
+swung_closed_hat_pickup: 38
+rimshot: 20
+foot_splash: 12
+final_accent: 1

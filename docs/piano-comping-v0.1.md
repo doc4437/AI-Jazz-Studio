@@ -46,7 +46,9 @@ For every authoritative chord event:
 6. Add the fifth only when needed for clarity or voicing completeness.
 7. Do not invent ninths, elevenths, or thirteenths not present in the chart.
 
-The beta targets three or four notes per chord.
+The beta normally targets three or four notes per chord. It may use five when a
+single printed symbol contains five defining tones that should not be silently
+dropped, as in `C7b9#5`.
 
 ## Register and voice leading
 
@@ -66,7 +68,8 @@ The beta targets three or four notes per chord.
 - Hold it until immediately before the next chord event.
 - In one-chord measures, hold through the measure.
 - In two-chord measures, change on beats 1 and 3.
-- In three-chord measures, change on beats 1, 3, and 4.
+- In three-chord measures, honor the printed event positions; current fixtures
+  include both beats 1-3-4 and beats 1-2-4.
 - Use no anticipations, syncopation, swing displacement, or fills in v0.1.
 - Leave a 1/64-note release gap before the next chord to prevent overlapping
   notes. At 480 pulses per quarter note this equals 30 ticks.
@@ -110,10 +113,11 @@ The renderer now has two deliberately separate voicing paths:
 2. An arrangement may provide sparse, exact MIDI-note overrides for chords whose
    voicing has been deliberately chosen or accepted by ear.
 
-The generic path supports the normalized qualities across the four golden
+The generic path supports the normalized qualities across the five golden
 fixtures: major and minor triads, dominant and major sevenths, minor sevenths,
 minor ninths, half-diminished and diminished sevenths, major and minor sixths,
-altered dominants (`7b9`, `7#5`), ninth chords, and slash basses.
+major ninths, diminished triads, altered dominants (`7b9`, `7#5`, `7b9#5`),
+dominant suspensions, ninth and thirteenth chords, and slash basses.
 
 When a separately printed slash bass would push a ninth chord beyond the
 four-note beta ceiling, the slash bass remains mandatory and the chord root may
@@ -185,6 +189,18 @@ specifically verified:
 The accepted trio playback also showed that sustained piano can remain musical
 when bass and drums provide forward motion. Rhythmic piano comping remains an
 optional next layer rather than a correction required by the current baseline.
+
+## Moonlight Serenade validation
+
+Moonlight Serenade extends the generic engine without exact chart overrides.
+Automated regression coverage verifies `Fmaj9`, `Gdim`, `Eb13`, `D7sus4`,
+`C7b9#5`, and `Cm6/Eb`. The combined altered dominant uses five notes so its
+root, third, sharp fifth, minor seventh, and flat ninth all remain present.
+
+The accepted render contains 250 chord onsets across 134 project bars, begins
+at bar 3 after the rendered-drum pre-roll, and ends on Fmaj9 at bar 134. The
+complete trio played successfully in Logic, and the expanded generic voicings
+were accepted without chart-specific overrides.
 
 ## Explicitly deferred
 

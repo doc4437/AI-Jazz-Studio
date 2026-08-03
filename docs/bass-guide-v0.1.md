@@ -123,6 +123,20 @@ arrangement's preferred upper limit from MIDI 48 to 47 preserved the available
 range while guiding the voice-leading policy to C2. This is preferred to a
 hard-coded final-note override because it records a reusable musical preference.
 
+## Moonlight Serenade validation
+
+Moonlight Serenade applies the accepted v0.3 model to a 44-measure form with
+several three-chord measures. Twelve transition windows produce 48 chromatic
+approaches across the session, but no approach is added where printed harmony
+already changes on beat 4. The line therefore preserves the chart's
+Gm-Gdim-Gm events on beats 1-2-4 without competing generated motion.
+
+The structural audit reports 334 monophonic onsets, 250 authoritative targets,
+36 generated beat-3 fifths, 48 phrase approaches, twelve slash-bass onsets, and
+a MIDI 33-45 range. Bass begins at bar 3 after the drum pre-roll and ends on F2
+(MIDI 41) at bar 134. The complete trio played successfully in Logic, and the
+transition density, register, and final resolution were accepted by ear.
+
 ## Validation contract
 
 `templates/bass-arrangement.schema.json` validates arrangement shape, supported
