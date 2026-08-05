@@ -1,0 +1,81 @@
+plan_version: "0.1"
+plan_id: moonlight-serenade-practice
+
+source_ir:
+  path: analysis/moonlight-serenade.ir.yaml
+  document_id: moonlight-serenade
+
+title: "Moonlight Serenade — Practice Session"
+
+tempo:
+  mode: fixed
+  bpm: 80
+  source: user_selected
+  note: "The chart says Med. Slow but prints no BPM; 80 BPM was selected for this three-chorus practice plan."
+
+meter: "4/4"
+
+count_in:
+  bars: 2
+  realization: rendered_drum_groove
+
+pickup:
+  source: chart.pickup
+  placement: before_first_form
+  bar: 2
+  beat: 4
+  duration_beats: 1
+  realization: reserved_player_entry
+
+sequence:
+  - id: head-in
+    role: head_in
+    source_traversal: performance.performed_order
+    repetitions: 1
+    start_bar: 3
+    optional_chord_policy: use_final_turnaround
+    ending_policy: continue
+
+  - id: practice-chorus-1
+    role: practice_chorus
+    source_traversal: performance.performed_order
+    repetitions: 1
+    start_bar: 47
+    optional_chord_policy: use_final_turnaround
+    ending_policy: continue
+
+  - id: head-out
+    role: head_out
+    source_traversal: performance.performed_order
+    repetitions: 1
+    start_bar: 91
+    optional_chord_policy: omit_final_turnaround
+    ending_policy: final
+
+markers:
+  - {bar: 1, name: "COUNT IN"}
+  - {bar: 2, name: "PICKUP ON BEAT 4"}
+  - {bar: 3, name: "HEAD IN"}
+  - {bar: 47, name: "PRACTICE CHORUS"}
+  - {bar: 91, name: "HEAD OUT"}
+  - {bar: 134, name: "FINAL"}
+
+session_summary:
+  count_in_bars: 2
+  musical_bars: 132
+  total_bars: 134
+  form_length_bars: 44
+  performed_forms: 3
+
+review:
+  status: human_confirmed
+  confirmed:
+    - two-bar rendered drum groove before the first harmonic measure
+    - one-beat melody pickup reserved for the player at bar 2 beat 4
+    - head-in, one practice chorus, and head-out sequence
+    - complete 44-measure A1-A2-B-A3 traversal in every chorus
+    - optional Gm7-C7 turnaround used after head-in and practice chorus
+    - optional Gm7-C7 turnaround omitted for the final Fmaj9 stop
+    - restrained head-in, more conversational practice chorus, and settled head-out arc
+    - 80 BPM medium-slow practice tempo
+  unresolved: []

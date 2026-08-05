@@ -21,7 +21,7 @@ source chart
 Completed foundations and verified behavior:
 
 - lead-sheet reading conventions;
-- four human-confirmed golden chart fixtures;
+- five human-confirmed golden chart fixtures;
 - machine-validatable lead-sheet IR and performance-plan contracts;
 - parser architecture and acceptance criteria;
 - source-image normalization, HEIC handling, and provenance rules;
@@ -125,6 +125,23 @@ verified workflow, and durable lessons:
 - Human-confirmed phrase-transition upright-bass arrangement:
   `analysis/do-you-know-what-it-means-to-miss-new-orleans.bass-phrase-transitions.yaml`
 
+### Moonlight Serenade
+
+- Human analysis: `analysis/moonlight-serenade.md`
+- Confirmed IR: `analysis/moonlight-serenade.ir.yaml`
+- Human-confirmed 80 BPM three-chorus performance plan:
+  `analysis/moonlight-serenade.performance.yaml`
+- Human-confirmed generic piano arrangement:
+  `analysis/moonlight-serenade.piano-comping.yaml`
+- Human-confirmed piano MIDI: `midi/moonlight-serenade-piano-beta.mid`
+- Human-confirmed Speakeasy brush arrangement:
+  `analysis/moonlight-serenade.brush-drums.yaml`
+- Human-confirmed brush MIDI: `midi/moonlight-serenade-brush-drums-beta.mid`
+- Human-confirmed phrase-transition upright-bass arrangement:
+  `analysis/moonlight-serenade.bass-phrase-transitions.yaml`
+- Human-confirmed bass MIDI:
+  `midi/moonlight-serenade-bass-phrase-transitions-beta.mid`
+
 ## Validation boundary
 
 JSON Schema validation covers field presence, data types, enumerations, allowed
@@ -139,7 +156,7 @@ cover relationships that JSON Schema does not express cleanly, including:
 - chord events ordered within each measure;
 - optional groups and navigation behavior remaining internally consistent.
 
-All four current IR fixtures pass the v0.1 JSON Schema.
+All five current IR fixtures pass the v0.1 JSON Schema.
 
 ## Verified results
 
@@ -151,9 +168,14 @@ All four current IR fixtures pass the v0.1 JSON Schema.
 - Do You Know What It Means to Miss New Orleans validated a melody-only pickup,
   multi-measure alternate endings, generic piano voicing, denser bass transition
   windows, and a continuously played two-bar drum pre-roll at 96 BPM.
+- Moonlight Serenade validates a longer eleven-measure shared repeat, single-bar
+  alternate endings, chord onsets on beats 1-2-4 and 1-3-4, dominant
+  suspensions, a minor-sixth slash chord, and diminished symbols both with and
+  without an explicit seventh.
 
-The New Orleans session is the current reference for new three-chorus practice
-sessions: restrained head-in, stronger practice chorus, warm head-out, continuing
+New Orleans established the current three-chorus practice-session reference;
+Moonlight confirms that it scales beyond a 32-bar form. The shared behavior is
+a restrained head-in, stronger practice chorus, warm head-out, continuing
 turnarounds between choruses, and a clean final resolution.
 
 ## Next design work

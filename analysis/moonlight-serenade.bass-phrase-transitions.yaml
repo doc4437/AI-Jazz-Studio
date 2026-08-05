@@ -1,0 +1,99 @@
+arrangement_version: "0.3"
+arrangement_id: moonlight-serenade-bass-phrase-transitions-beta
+performance_plan: analysis/moonlight-serenade.performance.yaml
+renderer: bass_guide_v0.3
+
+output:
+  midi: midi/moonlight-serenade-bass-phrase-transitions-beta.mid
+  audit: generated/moonlight-serenade-bass-phrase-transitions-beta-audit.txt
+
+tracks:
+  - track_id: bass-phrase-transitions
+    track_name: "Bass Phrase Transitions"
+    role: bass_foundation
+    midi_channel: 2
+    instrument_hint: upright_bass
+    embedded_program_change: false
+    include_during_count_in: false
+
+pitch:
+  mode: authoritative_bass_or_root_with_generated_fifth
+  slash_bass_precedence: true
+  lowest_midi_note: 28
+  highest_midi_note: 48
+  preferred_lowest_midi_note: 33
+  preferred_highest_midi_note: 47
+  octave_policy: voice_led_preferred_register
+
+rhythm:
+  mode: two_feel_root_fifth
+  trigger_on_every_chord_event: true
+  add_beat_3_fifth_in_one_chord_measures: true
+  preserve_final_root: true
+  release_gap_note_value: "1/64"
+  repeated_pulse: false
+  approach_notes: phrase_boundaries_only
+  walking: false
+  humanization: false
+
+# These windows leave the dense beat-1/2/4 harmony untouched while adding
+# quarter-note chromatic approaches only where an open beat 4 precedes a clear
+# phrase arrival.
+transition_windows:
+  - after_source_measure: shared-03
+    pattern: chromatic_below_quarter
+    musical_motion: Gm7_to_Cdim7
+  - after_source_measure: shared-07
+    pattern: chromatic_below_quarter
+    musical_motion: F7_to_D7
+  - after_source_measure: shared-09
+    pattern: chromatic_below_quarter
+    musical_motion: Abdim7_to_Gm
+  - after_source_measure: shared-11
+    pattern: chromatic_below_quarter
+    musical_motion: C7sharp5_to_ending_Fmaj9
+  - after_source_measure: ending-1-01
+    pattern: chromatic_below_quarter
+    musical_motion: altered_C7_to_repeated_F6
+  - after_source_measure: ending-2-01
+    pattern: chromatic_below_quarter
+    musical_motion: Fmaj9_to_bridge_Bbmaj7
+  - after_source_measure: bridge-02
+    pattern: chromatic_below_quarter
+    musical_motion: Eb13_to_Em7
+  - after_source_measure: bridge-06
+    pattern: chromatic_below_quarter
+    musical_motion: E7_to_Am7b5
+  - after_source_measure: bridge-08
+    pattern: chromatic_below_quarter
+    musical_motion: altered_C7_to_final_A_F6
+  - after_source_measure: final-a-07
+    pattern: chromatic_below_quarter
+    musical_motion: F7_to_D7
+  - after_source_measure: final-a-09
+    pattern: chromatic_below_quarter
+    musical_motion: Abdim7_to_Gm
+  - after_source_measure: final-a-11
+    pattern: chromatic_below_quarter
+    musical_motion: C7sharp5_to_final_Fmaj9
+
+segments:
+  head-in: {velocity: 68, final_turnaround: include}
+  practice-chorus-1: {velocity: 78, final_turnaround: include}
+  head-out: {velocity: 70, final_turnaround: omit, hold_final_note: true}
+
+review:
+  status: human_confirmed
+  confirmed:
+    - accepted v0.3 two-feel and phrase-transition vocabulary retained
+    - upright-friendly E1-C3 range with A1-C3 preferred register
+    - roots or authoritative slash basses on every printed chord event
+    - generated fifth on beat 3 of eligible one-chord measures
+    - selected beat-4 chromatic approaches into important harmonic arrivals
+    - dense beat-1/2/4 measures receive no competing generated approach
+    - stronger middle chorus and warm head-out dynamic arc
+    - bass silence during the two-bar rendered drum pre-roll
+    - final F remains unembellished and sustained
+    - complete arrangement played successfully with piano and brush drums in Logic
+    - transition density, preferred register, and grounded final F accepted by ear
+  unresolved: []

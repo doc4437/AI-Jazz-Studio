@@ -462,14 +462,27 @@ Exercises:
 - optional two-chord turnaround on beats 3 and 4;
 - analyst-interpreted A1-A2-B-A3 form without printed rehearsal letters.
 
+### Moonlight Serenade
+
+Exercises:
+
+- one-beat melody-only pickup and a 44-measure performed form;
+- eleven shared measures with one-measure alternate endings;
+- irregular three-chord onsets on beats 1-2-4 and 1-3-4;
+- diminished symbols with and without an explicit seventh;
+- major ninths, thirteenths, suspended dominants, altered dominants, and a
+  minor-sixth slash chord;
+- a beat-level human correction that must propagate through every downstream
+  arrangement without maintaining duplicate chord grids.
+
 ## Foundation status
 
 Completed before parser implementation:
 
 - machine-validatable IR schema defined;
 - ingestion and normalization requirements demonstrated with PNG and HEIC;
-- four human-confirmed structural and harmonic fixtures produced;
-- schema validation passed for all four fixtures;
+- five human-confirmed structural and harmonic fixtures produced;
+- schema validation passed for all five fixtures;
 - acceptance criteria defined.
 
 ## Recommended implementation sequence

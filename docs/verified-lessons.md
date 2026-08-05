@@ -29,6 +29,18 @@ The following responsibilities remain separate:
 Musical fills, voicing choices, drum intensity, and generated bass approaches
 belong in arrangements. They must not leak backward into the chart IR.
 
+## Correct beat-level harmony once, then propagate it everywhere
+
+Moonlight Serenade exposed a barline-alignment error in the initial human read.
+The corrected measures contain Gm-Gdim-Gm on beats 1-2-4, followed by C9-C7#5
+on beats 1-3. Once corrected in the lead-sheet IR, piano and bass inherited the
+right timing without chart-specific fixes in either renderer.
+
+This confirms the practical value of the intermediate boundary: source-reading
+corrections belong in one authoritative representation. Downstream arrangements
+must reference that representation rather than maintaining independent chord
+grids that can drift out of alignment.
+
 ## A pickup is not an extra harmonic measure
 
 Do You Know What It Means to Miss New Orleans contains a one-beat, melody-only
@@ -74,8 +86,8 @@ behavior.
 
 The generic root-inclusive voicing engine has now succeeded without
 chart-specific overrides on Tain't Nobody's Biz-ness If I Do, Street of Dreams,
-and Do You Know What It Means to Miss New Orleans. Georgia remains the
-chart-specific byte-regression fixture.
+Do You Know What It Means to Miss New Orleans, and Moonlight Serenade. Georgia
+remains the chart-specific byte-regression fixture.
 
 The New Orleans test added meaningful pressure:
 
@@ -88,6 +100,11 @@ The New Orleans test added meaningful pressure:
 Sustained deterministic voicings can remain effective when bass and drums
 provide motion. Rhythmic piano complexity is therefore an optional future
 layer, not a prerequisite for a useful trio session.
+
+Moonlight added major ninths, thirteenths, diminished triads, dominant
+suspensions, a minor-sixth slash chord, and a combined `7b9#5` quality. The
+five-tone altered dominant was preserved without dropping a printed alteration,
+and regression renders left all earlier piano fixtures byte-identical.
 
 ## Bass expressiveness can scale through arrangement data
 
@@ -111,9 +128,15 @@ C3. Tightening the arrangement's preferred upper register to MIDI 47 selected
 C2 without hard-coding a chart-specific note. Audits are therefore useful not
 only for correctness but for identifying musical policy decisions.
 
+Moonlight confirmed a second reusable bass rule: generated movement must yield
+to printed harmonic rhythm. Its Gm-Gdim-Gm measures already change on beat 4,
+so the arrangement adds no competing approach note there. The accepted line
+still gains 48 phrase approaches elsewhere while preserving every authoritative
+onset and remaining monophonic.
+
 ## A three-chorus arc is a useful default
 
-For 32-measure standards, the current successful practice shape is:
+The current successful practice shape is:
 
 1. restrained head-in;
 2. stronger practice chorus;
@@ -122,6 +145,22 @@ For 32-measure standards, the current successful practice shape is:
 Optional turnarounds are used after the first two choruses and omitted after the
 third. Piano, bass, and drums express the same arc independently through their
 own arrangement settings.
+
+Moonlight demonstrates that this model is independent of a 32-bar form. Its
+44-measure A1-A2-B-A3 traversal scales to three choruses and 134 project bars
+without changing pre-roll, pickup, marker, turnaround, or ending semantics.
+
+## Behavioral instrument models generalize across charts
+
+Moonlight required new phrase decisions but no new bass or drum renderer
+version. The accepted bass v0.3 and brush v0.4 behaviors were reused through
+chart-specific arrangement data: transition windows, phrase colors, segment
+dynamics, and ending policies.
+
+This is the desired extension path. A new chart should first attempt to express
+its musical differences as arrangement data. Renderer code should change only
+when the required musical vocabulary cannot be represented by an accepted
+contract.
 
 ## Independent MIDI tracks remain practical
 

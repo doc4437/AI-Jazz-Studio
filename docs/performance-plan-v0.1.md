@@ -1,6 +1,6 @@
 # Performance Plan v0.1
 
-Status: accepted v0.1 baseline, exercised by four human-confirmed plans.
+Status: accepted v0.1 baseline, exercised by five human-confirmed plans.
 
 ## Purpose
 
@@ -157,3 +157,8 @@ continued through the melody pickup at bar 2 beat 4, and crossed the bar-3
 harmonic entrance without restarting. Piano and bass remained silent until bar
 3. This verifies that pre-roll realization can vary by instrument without
 changing the chart form or session coordinates.
+
+Moonlight Serenade reuses this timing model with a longer 44-measure form. Its
+three choruses begin at bars 3, 47, and 91, and the final measure lands at bar
+134. This confirms that the plan model scales from the 32-bar reference form
+without changing pickup or pre-roll semantics.

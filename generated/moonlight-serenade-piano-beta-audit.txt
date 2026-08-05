@@ -1,0 +1,62 @@
+AI Jazz Studio MIDI Audit
+=========================
+Title: Moonlight Serenade — Practice Session
+File: midi/moonlight-serenade-piano-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Piano Comping)
+PPQ: 480
+Tempo: 80 BPM (user_selected)
+Meter: 4/4
+Key signature: F major
+Total bars: 134
+Count-in bars: 2
+Musical bars: 132
+Chord onsets: 250
+Note-on events: 961
+Release gap: 30 ticks (1/64 note)
+First piano onset: bar 3, beat 1
+Last piano onset: bar 134, beat 1
+Final chord: Fmaj9
+
+Markers
+-------
+bar 1: COUNT IN
+bar 2: PICKUP ON BEAT 4
+bar 3: HEAD IN
+bar 47: PRACTICE CHORUS
+bar 91: HEAD OUT
+bar 134: FINAL
+
+Segment onset counts
+--------------------
+head-in: 84
+practice-chorus-1: 84
+head-out: 82
+
+Selected voicings (first occurrence)
+------------------------------------
+F6: 65, 69, 72, 74
+Abdim7: 68, 71, 74, 77
+Gm7: 67, 70, 74, 77
+Cdim7: 60, 66, 69, 75
+C7: 60, 64, 67, 70
+C7#5: 60, 64, 68, 70
+Fmaj9: 65, 67, 69, 76
+F7: 65, 69, 72, 75
+D7: 62, 66, 69, 72
+Gm: 67, 70, 74
+F/A: 69, 72, 77
+Gdim: 67, 70, 73
+C9: 60, 64, 70, 74
+C7b9#5: 60, 64, 68, 70, 73
+Bbmaj7: 58, 62, 65, 69
+Eb13: 63, 67, 72, 73
+Em7: 64, 67, 71, 74
+A7: 57, 64, 67, 73
+Cm6/Eb: 63, 67, 69, 72
+D7sus4: 62, 67, 69, 72
+D7#5: 62, 66, 70, 72
+Bm7b5: 59, 62, 65, 69
+E7: 64, 68, 71, 74
+E7sus4: 64, 69, 71, 74
+Am7b5: 57, 63, 67, 72

@@ -1,0 +1,64 @@
+arrangement_version: "0.1"
+arrangement_id: moonlight-serenade-piano-comping-beta
+performance_plan: analysis/moonlight-serenade.performance.yaml
+renderer: piano_comping_v0.1
+variation_seed: 4926
+
+output:
+  midi: midi/moonlight-serenade-piano-beta.mid
+  audit: generated/moonlight-serenade-piano-beta-audit.txt
+
+tracks:
+  - track_id: piano-comping
+    track_name: "Piano Comping"
+    role: harmonic_accompaniment
+    midi_channel: 1
+    instrument_hint: acoustic_piano
+    embedded_program_change: false
+    include_during_count_in: false
+
+voicing:
+  notes_per_chord: {minimum: 3, maximum: 5}
+  include_root: true
+  include_third_when_defined: true
+  include_seventh_when_defined: true
+  include_sixth_when_defined: true
+  include_printed_alterations: true
+  invent_unprinted_extensions: false
+  range: {lowest_midi_note: 48, highest_midi_note: 84}
+  preferred_center: {lowest_midi_note: 60, highest_midi_note: 72}
+  maximum_preferred_upper_voice_motion_semitones: 7
+  prefer_common_tones: true
+
+# No exact overrides: Moonlight Serenade is the regression fixture for the
+# expanded generic qualities, including the five-tone C7b9#5 sonority.
+voicing_overrides:
+  symbols: {}
+
+rhythm:
+  mode: sustain_to_next_chord
+  trigger_on_every_chord_event: true
+  release_gap_note_value: "1/64"
+  anticipations: false
+  syncopation: false
+  humanization: false
+
+segments:
+  head-in: {velocity: 60, final_turnaround: include}
+  practice-chorus-1: {velocity: 74, final_turnaround: include}
+  head-out: {velocity: 64, final_turnaround: omit, hold_final_chord: true}
+
+review:
+  status: human_confirmed
+  confirmed:
+    - single-track generic-voicing test
+    - no chart-specific voicing overrides
+    - root-inclusive standalone piano policy
+    - C3-C6 register with C4-C5 preferred center
+    - three-to-five-note voicings preserve the combined altered dominant
+    - restrained head-in, stronger practice chorus, and settled head-out dynamic arc
+    - piano silence during the rendered drum pre-roll and melody pickup
+    - optional turnaround included between choruses and omitted on the final Fmaj9
+    - complete arrangement played successfully with bass and brush drums in Logic
+    - generic expanded voicings and three-chorus dynamic arc accepted by ear
+  unresolved: []

@@ -1,0 +1,70 @@
+AI Jazz Studio Bass MIDI Audit
+=============================
+Title: Moonlight Serenade — Practice Session
+File: midi/moonlight-serenade-bass-phrase-transitions-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Bass Phrase Transitions)
+PPQ: 480
+Tempo: 80 BPM (user_selected)
+Meter: 4/4
+Key signature: F major
+Total bars: 134
+Count-in bars: 2
+Bass onsets: 334
+Authoritative onsets: 250
+Generated beat-3 fifths: 36
+Generated phrase approaches: 48
+Slash-bass onsets: 12
+Range: MIDI 33-45
+First bass onset: bar 3, beat 1
+Last bass onset: bar 134, beat 1
+Final bass target: Fmaj9 -> MIDI 41
+
+Segment onset counts
+--------------------
+head-in: 112
+practice-chorus-1: 112
+head-out: 110
+
+Phrase approaches by source measure
+-----------------------------------
+shared-03: 6
+shared-07: 6
+shared-09: 6
+shared-11: 6
+ending-1-01: 3
+ending-2-01: 3
+bridge-02: 3
+bridge-06: 3
+bridge-08: 3
+final-a-07: 3
+final-a-09: 3
+final-a-11: 3
+
+Bass targets (first authoritative occurrence)
+---------------------------------------------
+F6: MIDI 41
+Abdim7: MIDI 44
+Gm7: MIDI 43
+Cdim7: MIDI 36
+C7: MIDI 36
+C7#5: MIDI 36
+Fmaj9: MIDI 41
+F7: MIDI 41
+D7: MIDI 38
+Gm: MIDI 43
+F/A: MIDI 45
+Gdim: MIDI 43
+C9: MIDI 36
+C7b9#5: MIDI 36
+Bbmaj7: MIDI 34
+Eb13: MIDI 39
+Em7: MIDI 40
+A7: MIDI 45
+Cm6/Eb: MIDI 39
+D7sus4: MIDI 38
+D7#5: MIDI 38
+Bm7b5: MIDI 35
+E7: MIDI 40
+E7sus4: MIDI 40
+Am7b5: MIDI 45
