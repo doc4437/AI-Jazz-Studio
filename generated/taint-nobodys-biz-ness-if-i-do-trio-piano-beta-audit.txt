@@ -1,0 +1,56 @@
+AI Jazz Studio MIDI Audit
+=========================
+Title: Tain't Nobody's Biz-ness If I Do — Trio Edition
+File: midi/taint-nobodys-biz-ness-if-i-do-trio-piano-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Piano Comping — Trio Edition)
+PPQ: 480
+Tempo: 80 BPM (user_selected)
+Meter: 4/4
+Key signature: G major
+Total bars: 66
+Count-in bars: 2
+Musical bars: 64
+Chord onsets: 106
+Note-on events: 397
+Release gap: 30 ticks (1/64 note)
+First piano onset: bar 3, beat 1
+Last piano onset: bar 66, beat 1
+Final chord: G
+
+Markers
+-------
+bar 1: COUNT IN
+bar 3: INTRO
+bar 19: HEAD IN
+bar 35: PRACTICE CHORUS
+bar 51: HEAD OUT
+bar 66: END
+
+Segment onset counts
+--------------------
+intro: 17
+head-in: 30
+practice-chorus-1: 30
+head-out: 29
+
+Selected voicings (first occurrence)
+------------------------------------
+G: 67, 71, 74
+B7: 59, 66, 69, 75
+Em: 64, 67, 71
+E7: 64, 68, 71, 74
+Bm7: 59, 66, 69, 74
+Am: 69, 72, 76
+A: 69, 73, 76
+A7: 69, 73, 76, 79
+Eb7: 63, 67, 70, 73
+D7: 62, 66, 69, 72
+F#m7b5: 66, 69, 72, 76
+Em7: 64, 67, 71, 74
+G7/D: 62, 65, 67, 71
+C7: 60, 64, 67, 70
+C#dim7: 61, 64, 67, 70
+G/D: 62, 67, 71
+Am7: 57, 64, 67, 72
+Cm6: 60, 67, 69, 75

@@ -202,6 +202,43 @@ at bar 3 after the rendered-drum pre-roll, and ends on Fmaj9 at bar 134. The
 complete trio played successfully in Logic, and the expanded generic voicings
 were accepted without chart-specific overrides.
 
+## Georgia Trio Edition validation
+
+Georgia's original override-based piano MIDI remains frozen as the first live
+Logic regression fixture. The Trio Edition renders the same accepted harmony
+and 68 BPM form with an empty override map, producing a separately named MIDI
+file for direct listening comparison.
+
+The generic render contains the same 190 chord onsets and 733 note-ons across
+98 bars, but its voicing choices and track identity differ from the legacy
+file. The complete trio played successfully in Logic, and the generic piano's
+brighter register and dynamic arc were accepted by ear.
+
+## Tain't Trio Edition provisional comparison
+
+Tain't's original accepted piano and the Trio Edition both use the generic
+engine with no exact overrides. The new render keeps the same 80 BPM harmony
+and 66-bar coordinates while isolating a trio track name, played-pre-roll plan,
+and four-part dynamic arc: soft intro, restrained head-in, stronger practice
+chorus, and settled head-out.
+
+The structural audit reports 106 chord onsets and 397 note-ons. Piano remains
+silent through bars 1-2, begins with the written intro at bar 3, and ends on G
+at bar 66. Musical acceptance remains pending a complete Logic playthrough.
+
+## Nightingale validated vocabulary expansion
+
+`A Nightingale Sang in Berkeley Square` adds `6add9` and `9sus4` to the generic
+voicing vocabulary. Printed `Eb6/9` is normalized to `Eb6add9`, preventing its
+quality slash from being misread as an inversion; the five-note voicing retains
+root, third, fifth, sixth, and upper ninth. `Db9sus4` retains root, suspension,
+minor seventh, and ninth.
+
+The accepted render contains 225 chord onsets and 909 piano note-ons across
+116 bars. The final `Eb6add9` sounds at bar 115 and sustains through bar 116
+without being reattacked. The generic voicings and three-chorus dynamic arc
+were accepted in a complete Logic trio playthrough at 72 BPM.
+
 ## Explicitly deferred
 
 - idiomatic syncopated comping;

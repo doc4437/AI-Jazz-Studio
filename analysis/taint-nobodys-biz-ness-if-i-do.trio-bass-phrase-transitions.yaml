@@ -1,0 +1,72 @@
+arrangement_version: "0.3"
+arrangement_id: taint-nobodys-biz-ness-if-i-do-trio-bass-phrase-transitions-beta
+performance_plan: analysis/taint-nobodys-biz-ness-if-i-do.trio.performance.yaml
+renderer: bass_guide_v0.3
+
+output:
+  midi: midi/taint-nobodys-biz-ness-if-i-do-trio-bass-phrase-transitions-beta.mid
+  audit: generated/taint-nobodys-biz-ness-if-i-do-trio-bass-phrase-transitions-beta-audit.txt
+
+tracks:
+  - track_id: bass-phrase-transitions
+    track_name: "Bass Phrase Transitions — Trio Edition"
+    role: bass_foundation
+    midi_channel: 2
+    instrument_hint: upright_bass
+    embedded_program_change: false
+    include_during_count_in: false
+
+pitch:
+  mode: authoritative_bass_or_root_with_generated_fifth
+  slash_bass_precedence: true
+  lowest_midi_note: 28
+  highest_midi_note: 48
+  preferred_lowest_midi_note: 33
+  preferred_highest_midi_note: 47
+  octave_policy: voice_led_preferred_register
+
+rhythm:
+  mode: two_feel_root_fifth
+  trigger_on_every_chord_event: true
+  add_beat_3_fifth_in_one_chord_measures: true
+  preserve_final_root: true
+  release_gap_note_value: "1/64"
+  repeated_pulse: false
+  approach_notes: phrase_boundaries_only
+  walking: false
+  humanization: false
+
+# Beat-4 chromatic approaches are limited to selected structural arrivals. The
+# renderer leaves printed beat-4 harmony authoritative and omits the last
+# continuing approach when the final optional D7 is omitted.
+transition_windows:
+  - {after_source_measure: intro-04, pattern: chromatic_below_quarter, musical_motion: B7_to_E7}
+  - {after_source_measure: intro-08, pattern: chromatic_below_quarter, musical_motion: E7_to_Am}
+  - {after_source_measure: intro-12, pattern: chromatic_below_quarter, musical_motion: A_to_A7}
+  - {after_source_measure: intro-14, pattern: chromatic_below_quarter, musical_motion: A7_to_Eb7}
+  - {after_source_measure: intro-16, pattern: chromatic_below_quarter, musical_motion: D7_to_head_G}
+  - {after_source_measure: head-04, pattern: chromatic_below_quarter, musical_motion: Csharpdim7_to_G_over_D}
+  - {after_source_measure: head-08, pattern: chromatic_below_quarter, musical_motion: D7_to_G}
+  - {after_source_measure: head-12, pattern: chromatic_below_quarter, musical_motion: Csharpdim7_to_G_over_D}
+  - {after_source_measure: head-14, pattern: chromatic_below_quarter, musical_motion: D7_to_G}
+  - {after_source_measure: head-15, pattern: chromatic_below_quarter, musical_motion: Cm6_to_G}
+  - {after_source_measure: head-16, pattern: chromatic_below_quarter, musical_motion: D7_to_repeated_G}
+
+segments:
+  intro: {velocity: 64, final_turnaround: omit}
+  head-in: {velocity: 68, final_turnaround: include}
+  practice-chorus-1: {velocity: 78, final_turnaround: include}
+  head-out: {velocity: 70, final_turnaround: omit, hold_final_note: true}
+
+review:
+  status: partially_confirmed
+  confirmed:
+    - accepted v0.3 two-feel and phrase-transition vocabulary retained
+    - upright-friendly E1-C3 range with A1-B2 preferred register
+    - authoritative slash basses take precedence over chord roots
+    - generated fifth on beat 3 of eligible one-chord measures
+    - beat-4 chromatic approaches restricted to selected structural arrivals
+    - bass silence during the two-bar rendered drum pre-roll
+    - final G remains unembellished and sustained
+  unresolved:
+    - audition approach density, slash-bass motion, preferred register, and final G in Logic

@@ -4,7 +4,8 @@ module BassArrangementValidator
   VERSION_CONTRACTS = {
     "0.1" => ["bass_guide_v0.1", "sustain_to_next_chord", false],
     "0.2" => ["bass_guide_v0.2", "two_feel_root_fifth", false],
-    "0.3" => ["bass_guide_v0.3", "two_feel_root_fifth", true]
+    "0.3" => ["bass_guide_v0.3", "two_feel_root_fifth", true],
+    "0.4" => ["bass_guide_v0.4", "two_feel_root_root", false]
   }.freeze
   TRANSITION_PATTERNS = ["chromatic_below_quarter"].freeze
 

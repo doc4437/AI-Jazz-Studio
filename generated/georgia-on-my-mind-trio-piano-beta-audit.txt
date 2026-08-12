@@ -1,0 +1,60 @@
+AI Jazz Studio MIDI Audit
+=========================
+Title: Georgia on My Mind — Trio Edition
+File: midi/georgia-on-my-mind-trio-piano-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Piano Comping — Trio Edition)
+PPQ: 480
+Tempo: 68 BPM (user_selected)
+Meter: 4/4
+Key signature: F major
+Total bars: 98
+Count-in bars: 2
+Musical bars: 96
+Chord onsets: 190
+Note-on events: 733
+Release gap: 30 ticks (1/64 note)
+First piano onset: bar 3, beat 1
+Last piano onset: bar 98, beat 1
+Final chord: F6
+
+Markers
+-------
+bar 1: COUNT IN
+bar 3: HEAD IN
+bar 35: PRACTICE CHORUS
+bar 67: HEAD OUT
+bar 98: FINE
+
+Segment onset counts
+--------------------
+head-in: 64
+practice-chorus-1: 64
+head-out: 62
+
+Selected voicings (first occurrence)
+------------------------------------
+Fmaj7: 65, 69, 72, 76
+Em7b5: 64, 67, 70, 74
+A7: 57, 64, 67, 73
+Dm: 62, 65, 69
+D7/C: 60, 62, 66, 69
+G/B: 59, 62, 67
+Bb6: 58, 62, 65, 67
+D7: 62, 66, 69, 72
+Gm7: 55, 62, 65, 70
+C7: 60, 64, 67, 70
+Am7: 57, 60, 64, 67
+D7b9: 62, 63, 66, 72
+C7#5: 60, 64, 68, 70
+F6: 65, 69, 72, 74
+Eb9: 63, 65, 67, 73
+A7b9: 57, 67, 70, 73
+Gm6: 55, 62, 64, 70
+Dm7: 62, 65, 69, 72
+Bb7: 58, 62, 65, 68
+G7: 55, 62, 65, 71
+Dm/C#: 61, 62, 65, 69
+Dm/C: 60, 62, 65, 69
+Bm7b5: 59, 62, 65, 69
+E7b9: 64, 65, 68, 74

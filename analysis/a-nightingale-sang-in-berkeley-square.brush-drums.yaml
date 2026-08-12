@@ -1,0 +1,123 @@
+arrangement_version: "0.4"
+arrangement_id: a-nightingale-sang-in-berkeley-square-brush-drums-beta
+performance_plan: analysis/a-nightingale-sang-in-berkeley-square.performance.yaml
+drum_map_profile: analysis/logic-speakeasy-brushes.drum-map.yaml
+renderer: brush_drums_v0.4
+
+output:
+  midi: midi/a-nightingale-sang-in-berkeley-square-brush-drums-beta.mid
+  audit: generated/a-nightingale-sang-in-berkeley-square-brush-drums-beta-audit.txt
+
+tracks:
+  - track_id: brush-drums
+    track_name: "Brush Drums"
+    role: rhythmic_accompaniment
+    midi_channel: 1
+    instrument_hint: logic_drum_kit_designer_speakeasy
+    embedded_program_change: false
+    include_during_count_in: true
+
+texture:
+  voice: snare_half_note_circles
+  realization: one_held_note_per_segment
+  release_gap_note_value: "1/64"
+
+timekeeping:
+  voice: hi_hat_foot_close_gm
+  beats: [2, 4]
+  note_length_note_value: "1/32"
+
+kick:
+  voice: kick_primary
+  mode: segment_shaped_feathering
+  beats: [1, 3]
+
+orchestration:
+  kick: true
+  fills: true
+  rimshots: true
+  foot_splashes: true
+  closed_hi_hat_details: true
+  swung_time: true
+  ride: false
+  crashes: false
+  humanization: false
+
+pre_roll:
+  mode: continue_into_head_in
+  source_segment: head-in
+  include_texture: true
+  include_timekeeping: true
+  include_kick: true
+  include_swing_hat_pattern: false
+
+# The 10-10-8-10 form invites phrase colors at internal four-bar points, ending
+# transitions, bridge pivots, and the long final cadence. Colors recur in each
+# chorus, but segment density and texture make the middle pass most adventurous.
+phrase_colors:
+  - {after_source_measure: shared-04, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: shared-08, pattern: rimshot_swung_pickup}
+  - {after_source_measure: ending-1-02, pattern: foot_splash}
+  - {after_source_measure: ending-2-02, pattern: rimshot}
+  - {after_source_measure: bridge-02, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: bridge-04, pattern: rimshot}
+  - {after_source_measure: bridge-06, pattern: foot_splash}
+  - {after_source_measure: bridge-08, pattern: rimshot_swung_pickup}
+  - {after_source_measure: final-a-04, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: final-a-06, pattern: foot_splash}
+  - {after_source_measure: final-a-08, pattern: rimshot}
+  - {after_source_measure: final-a-10, pattern: rimshot_swung_pickup, continuing_only: true}
+
+final_accent:
+  voice: snare_rimshot
+  placement: final_harmonic_onset
+
+segments:
+  head-in:
+    circle_voice: snare_half_note_circles
+    circle_velocity: 48
+    hi_hat_velocity: 39
+    kick_beats: [1, 3]
+    kick_velocities: [32, 0, 28, 0]
+    beat_1_velocity: 32
+    beat_3_velocity: 28
+    color_velocity: 50
+    rimshot_velocity: 58
+    swing_hat_pattern: false
+  practice-chorus-1:
+    circle_voice: snare_quarter_note_circles
+    circle_velocity: 64
+    hi_hat_velocity: 50
+    kick_beats: [1, 2, 3, 4]
+    kick_velocities: [44, 30, 38, 32]
+    beat_1_velocity: 44
+    beat_3_velocity: 38
+    color_velocity: 62
+    rimshot_velocity: 72
+    swing_hat_pattern: true
+    swing_hat_velocities: [45, 39, 35, 43, 39, 35]
+  head-out:
+    circle_voice: snare_half_note_circles
+    circle_velocity: 54
+    hi_hat_velocity: 42
+    kick_beats: [1, 3]
+    kick_velocities: [35, 0, 31, 0]
+    beat_1_velocity: 35
+    beat_3_velocity: 31
+    color_velocity: 54
+    rimshot_velocity: 63
+    swing_hat_pattern: false
+    final_accent_velocity: 62
+    clean_final_release: true
+
+review:
+  status: human_confirmed
+  confirmed:
+    - accepted v0.4 strong-brush behavioral vocabulary retained
+    - two-bar played pre-roll continues into the head-in without restarting
+    - melody pickup remains reserved at bar 2 beat 4.5
+    - practice chorus receives the strongest circles, kick, swung time, and phrase colors
+    - head-out returns to smoother half-note circles
+    - final continuing fill is suppressed and the sustained cadence receives a clean accent at its bar-115 harmonic onset
+    - creative activity level and phrase colors accepted in a complete Logic trio playthrough using the Speakeasy kit
+  unresolved: []

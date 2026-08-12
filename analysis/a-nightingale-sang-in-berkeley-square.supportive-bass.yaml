@@ -1,0 +1,56 @@
+arrangement_version: "0.4"
+arrangement_id: a-nightingale-sang-in-berkeley-square-supportive-bass-beta
+performance_plan: analysis/a-nightingale-sang-in-berkeley-square.performance.yaml
+renderer: bass_guide_v0.4
+
+output:
+  midi: midi/a-nightingale-sang-in-berkeley-square-supportive-bass-beta.mid
+  audit: generated/a-nightingale-sang-in-berkeley-square-supportive-bass-beta-audit.txt
+
+tracks:
+  - track_id: supportive-bass
+    track_name: "Supportive Bass — Root Two-Feel"
+    role: bass_foundation
+    midi_channel: 2
+    instrument_hint: upright_bass
+    embedded_program_change: false
+    include_during_count_in: false
+
+pitch:
+  mode: authoritative_bass_or_root
+  slash_bass_precedence: true
+  lowest_midi_note: 28
+  highest_midi_note: 48
+  preferred_lowest_midi_note: 33
+  preferred_highest_midi_note: 47
+  octave_policy: voice_led_preferred_register
+
+rhythm:
+  mode: two_feel_root_root
+  trigger_on_every_chord_event: true
+  add_beat_3_root_in_one_chord_measures: true
+  retrigger_continuations: false
+  preserve_final_root: true
+  release_gap_note_value: "1/64"
+  repeated_pulse: false
+  approach_notes: false
+  walking: false
+  humanization: false
+
+segments:
+  head-in: {velocity: 56, final_turnaround: omit}
+  practice-chorus-1: {velocity: 62, final_turnaround: omit}
+  head-out: {velocity: 56, final_turnaround: omit, hold_final_note: true}
+
+review:
+  status: human_confirmed
+  confirmed:
+    - quieter supportive velocity profile based on teacher feedback
+    - roots at every printed harmonic onset
+    - repeated root on beat 3 of eligible one-chord measures
+    - no automatic fifths, walking, or chromatic approaches
+    - slash-bass precedence retained for future compatible charts
+    - bass silence during the two-bar drum pre-roll and melody pickup
+    - final Eb root sustains through the two-bar tonic ending without retrigger
+    - quieter balance, root-predominant simplicity, register, and final sustain accepted in a complete Logic trio playthrough
+  unresolved: []

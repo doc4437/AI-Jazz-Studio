@@ -86,8 +86,9 @@ behavior.
 
 The generic root-inclusive voicing engine has now succeeded without
 chart-specific overrides on Tain't Nobody's Biz-ness If I Do, Street of Dreams,
-Do You Know What It Means to Miss New Orleans, and Moonlight Serenade. Georgia
-remains the chart-specific byte-regression fixture.
+Do You Know What It Means to Miss New Orleans, Moonlight Serenade, and the
+Georgia Trio Edition. Georgia's original override-based arrangement remains the
+chart-specific byte-regression fixture.
 
 The New Orleans test added meaningful pressure:
 
@@ -134,6 +135,12 @@ so the arrangement adds no competing approach note there. The accepted line
 still gains 48 phrase approaches elsewhere while preserving every authoritative
 onset and remaining monophonic.
 
+Georgia confirmed the same priority in a different setting. Its printed
+D-C-sharp-C slash-bass descent remained authoritative, while phrase approaches
+were added only at other structural arrivals. The separately rendered generic
+piano, v0.3 bass, and v0.4 brushes all worked together at 68 BPM without
+changing the accepted legacy piano fixture.
+
 ## A three-chorus arc is a useful default
 
 The current successful practice shape is:
@@ -149,6 +156,52 @@ own arrangement settings.
 Moonlight demonstrates that this model is independent of a 32-bar form. Its
 44-measure A1-A2-B-A3 traversal scales to three choruses and 134 project bars
 without changing pre-roll, pickup, marker, turnaround, or ending semantics.
+
+Nightingale extends the same result to an asymmetric 38-measure 10-10-8-10
+form. Three complete traversals, a half-beat pickup, and a two-bar rendered
+lead-in remained aligned across independent piano, bass, and drum files.
+
+## Chord-quality slashes must remain distinct from slash basses
+
+The printed `Eb6/9` in Nightingale means an E-flat major-sixth chord with an
+added upper ninth; the slash is part of the chord quality, not an inversion.
+The IR therefore preserves `Eb6/9` as `source_symbol` while normalizing the
+machine-facing form to `Eb6add9`. This lets bass renderers continue to give
+true slash basses precedence without mistaking the numeral `9` for a bass note.
+
+## Sustained harmony and final placement are semantic
+
+Nightingale's final E-flat harmony begins in bar 115 and continues through bar
+116 without a new printed attack. The IR represents the final measure as an
+explicit continuation so every performed measure remains machine-addressable,
+while piano and bass arrangements suppress the redundant retrigger and sustain
+their bar-115 notes.
+
+The drum ending follows the same musical event: its final accent lands on the
+bar-115 harmonic onset, not mechanically on the last notated measure. Ending
+logic should therefore target a final harmonic onset when one is available.
+
+## Bass simplicity is an arrangement style, not a regression
+
+Teacher feedback favored a quieter line built predominantly from roots on
+beats 1 and 3. Bass v0.4 encodes that choice as `two_feel_root_root`: every
+printed harmonic onset receives its root or authoritative slash bass, eligible
+one-chord measures add a beat-3 root, and automatic fifths, approaches, and
+walking are disabled.
+
+Nightingale's accepted realization uses a 56/62/56 velocity arc and contains
+225 authoritative roots plus only three generated beat-3 roots, with no fifths
+or approaches. The complete trio playthrough confirmed that a simpler bass can
+provide a stronger foundation while piano and drums carry more arrangement
+color. The expressive v0.3 phrase-transition model remains available for songs
+that benefit from greater bass motion.
+
+## Generic voicing vocabulary can expand without chart overrides
+
+Nightingale added `6add9` and `9sus4` to the generic piano engine. The accepted
+render required no chart-specific voicing override, and regression renders of
+earlier accepted fixtures remained byte-identical. New chord vocabulary should
+continue to enter through generic quality semantics whenever possible.
 
 ## Behavioral instrument models generalize across charts
 

@@ -1,6 +1,6 @@
 # Lead-Sheet Intermediate Representation v0.1
 
-Status: accepted v0.1 baseline, validated by five human-confirmed fixtures. This
+Status: accepted v0.1 baseline, validated by six human-confirmed fixtures. This
 is a data contract, not a MIDI or Logic Pro format.
 
 Machine-validatable schema:
@@ -92,6 +92,10 @@ contains a continuation event.
 
 Slash-chord bass notes remain part of `normalized_symbol`. Parentheses are not
 included in the normalized symbol; they are represented by `optional: true`.
+Chord-quality slashes are normalized away when they could be mistaken for an
+inversion: printed `Eb6/9` becomes machine-facing `Eb6add9`, while the source
+symbol remains unchanged. This denotes an E-flat-major sonority containing the
+sixth and an upper ninth; it does not designate a bass note.
 
 Only `chart_print` chord events enter the authoritative chord grid by default.
 Handwritten annotations may be stored separately for audit or study. An

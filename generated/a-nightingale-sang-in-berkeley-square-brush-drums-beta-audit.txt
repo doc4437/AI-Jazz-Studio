@@ -1,0 +1,42 @@
+AI Jazz Studio Brush Drum MIDI Audit
+===================================
+Title: A Nightingale Sang in Berkeley Square — Practice Session
+File: midi/a-nightingale-sang-in-berkeley-square-brush-drums-beta.mid
+Drum map: logic-speakeasy-brushes
+Target patch: Speakeasy
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Brush Drums)
+Tempo: 72 BPM
+Meter: 4/4
+Total bars: 116
+Count-in bars: 2
+Count-in realization: rendered_drum_groove
+Pre-roll onsets: 9
+Held-circle events: 3
+Pedal-hi-hat events: 211
+Feathered-kick events: 308
+Swing-time events: 206
+Phrase-color events: 64
+Final-accent events: 1
+Total drum onsets: 793
+Hi-hat mapping: hi_hat_foot_close_gm -> MIDI 44
+First onset: bar 1, beat 1
+Final circle release gap: 30 ticks
+
+Segment event counts
+--------------------
+pre-roll: 8
+head-in: 168
+practice-chorus-1: 450
+head-out: 167
+
+Event-kind counts
+-----------------
+hi_hat_foot_close: 211
+feathered_kick: 308
+held_circle: 3
+swing_hat_time: 206
+swung_closed_hat_pickup: 35
+rimshot: 20
+foot_splash: 9
+final_accent: 1

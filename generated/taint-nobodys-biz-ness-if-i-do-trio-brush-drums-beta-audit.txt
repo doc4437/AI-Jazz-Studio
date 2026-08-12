@@ -1,0 +1,43 @@
+AI Jazz Studio Brush Drum MIDI Audit
+===================================
+Title: Tain't Nobody's Biz-ness If I Do — Trio Edition
+File: midi/taint-nobodys-biz-ness-if-i-do-trio-brush-drums-beta.mid
+Drum map: logic-speakeasy-brushes
+Target patch: Speakeasy
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Brush Drums — Trio Edition)
+Tempo: 80 BPM
+Meter: 4/4
+Total bars: 66
+Count-in bars: 2
+Count-in realization: rendered_drum_groove
+Pre-roll onsets: 9
+Held-circle events: 4
+Pedal-hi-hat events: 121
+Feathered-kick events: 164
+Swing-time events: 88
+Phrase-color events: 28
+Final-accent events: 1
+Total drum onsets: 406
+Hi-hat mapping: hi_hat_foot_close_gm -> MIDI 44
+First onset: bar 1, beat 1
+Final circle release gap: 30 ticks
+
+Segment event counts
+--------------------
+pre-roll: 8
+intro: 69
+head-in: 70
+practice-chorus-1: 190
+head-out: 69
+
+Event-kind counts
+-----------------
+hi_hat_foot_close: 121
+feathered_kick: 164
+held_circle: 4
+swing_hat_time: 88
+swung_closed_hat_pickup: 17
+rimshot: 7
+foot_splash: 4
+final_accent: 1

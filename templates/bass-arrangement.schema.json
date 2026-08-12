@@ -6,10 +6,10 @@
   "additionalProperties": false,
   "required": ["arrangement_version", "arrangement_id", "performance_plan", "renderer", "output", "tracks", "pitch", "rhythm", "segments", "review"],
   "properties": {
-    "arrangement_version": {"enum": ["0.1", "0.2", "0.3"]},
+    "arrangement_version": {"enum": ["0.1", "0.2", "0.3", "0.4"]},
     "arrangement_id": {"$ref": "#/$defs/id"},
     "performance_plan": {"type": "string", "minLength": 1},
-    "renderer": {"enum": ["bass_guide_v0.1", "bass_guide_v0.2", "bass_guide_v0.3"]},
+    "renderer": {"enum": ["bass_guide_v0.1", "bass_guide_v0.2", "bass_guide_v0.3", "bass_guide_v0.4"]},
     "output": {
       "type": "object",
       "additionalProperties": false,
@@ -69,6 +69,24 @@
           "rhythm": {"properties": {"mode": {"const": "two_feel_root_fifth"}}}
         }
       }
+    },
+    {
+      "if": {"properties": {"arrangement_version": {"const": "0.4"}}},
+      "then": {
+        "properties": {
+          "renderer": {"const": "bass_guide_v0.4"},
+          "rhythm": {
+            "properties": {
+              "mode": {"const": "two_feel_root_root"},
+              "add_beat_3_root_in_one_chord_measures": {"const": true},
+              "retrigger_continuations": {"const": false},
+              "approach_notes": {"const": false}
+            },
+            "required": ["add_beat_3_root_in_one_chord_measures", "retrigger_continuations"]
+          }
+        },
+        "not": {"required": ["transition_windows"]}
+      }
     }
   ],
   "$defs": {
@@ -106,9 +124,11 @@
       "additionalProperties": false,
       "required": ["mode", "trigger_on_every_chord_event", "release_gap_note_value", "repeated_pulse", "approach_notes", "walking", "humanization"],
       "properties": {
-        "mode": {"enum": ["sustain_to_next_chord", "two_feel_root_fifth"]},
+        "mode": {"enum": ["sustain_to_next_chord", "two_feel_root_fifth", "two_feel_root_root"]},
         "trigger_on_every_chord_event": {"const": true},
         "add_beat_3_fifth_in_one_chord_measures": {"type": "boolean"},
+        "add_beat_3_root_in_one_chord_measures": {"type": "boolean"},
+        "retrigger_continuations": {"type": "boolean"},
         "preserve_final_root": {"type": "boolean"},
         "release_gap_note_value": {"const": "1/64"},
         "repeated_pulse": {"const": false},

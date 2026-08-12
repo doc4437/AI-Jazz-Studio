@@ -19,11 +19,13 @@ module PianoVoicingEngine
     "m7b5" => [0, 3, 6, 10],
     "dim7" => [0, 3, 6, 9],
     "6" => [0, 4, 7, 9],
+    "6add9" => [0, 4, 7, 9, 14],
     "m6" => [0, 3, 7, 9],
     "7b9" => [0, 4, 10, 13],
     "7#5" => [0, 4, 8, 10],
     "7b9#5" => [0, 4, 8, 10, 13],
     "7sus4" => [0, 5, 7, 10],
+    "9sus4" => [0, 5, 10, 14],
     "9" => [0, 4, 10, 14],
     "13" => [0, 4, 10, 21]
   }.freeze
@@ -45,7 +47,7 @@ module PianoVoicingEngine
 
   def parse(symbol)
     chord, slash_bass = symbol.split("/", 2)
-    match = chord.match(/\A([A-G](?:#|b)?)(7b9#5|7sus4|maj9|maj7|m7b5|dim7|dim|m9|m7|m6|m|7b9|7#5|13|9|7|6)?\z/)
+    match = chord.match(/\A([A-G](?:#|b)?)(7b9#5|7sus4|9sus4|maj9|maj7|m7b5|dim7|dim|m9|m7|m6|m|7b9|7#5|6add9|13|9|7|6)?\z/)
     raise "unsupported normalized chord symbol: #{symbol}" unless match
 
     quality = match[2] || ""

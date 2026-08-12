@@ -114,6 +114,7 @@ plan.fetch("sequence").each do |segment|
     absolute_bar = segment.fetch("start_bar") + index
     measure.fetch("chord_events").each do |chord|
       next if chord["optional"] && !include_turnaround
+      next if chord["continues_previous"] && arrangement.dig("rhythm", "retrigger_continuations") == false
 
       symbol = chord.fetch("normalized_symbol")
       notes = PianoVoicingEngine.voice(symbol, previous: previous_voicing, rules: rules, overrides: overrides)

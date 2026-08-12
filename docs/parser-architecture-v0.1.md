@@ -481,8 +481,8 @@ Completed before parser implementation:
 
 - machine-validatable IR schema defined;
 - ingestion and normalization requirements demonstrated with PNG and HEIC;
-- five human-confirmed structural and harmonic fixtures produced;
-- schema validation passed for all five fixtures;
+- six human-confirmed structural and harmonic fixtures produced;
+- schema validation passed for all six fixtures;
 - acceptance criteria defined.
 
 ## Recommended implementation sequence
