@@ -52,13 +52,21 @@ def parse_range(text)
 end
 
 def traversal(ir, reference)
-  raise "unsupported source traversal: #{reference}" unless reference == "performance.performed_order"
-
   sections = ir.fetch("sections").to_h { |section| [section.fetch("id"), section] }
   measures = sections.transform_values do |section|
     section.fetch("measures").to_h { |measure| [measure.fetch("number"), measure] }
   end
-  references = ir.dig("performance", "performed_order") || raise("IR has no performed_order")
+
+  references = if reference.start_with?("sections.")
+                 section_id = reference.delete_prefix("sections.")
+                 section = sections.fetch(section_id) { raise "unknown traversal #{reference}" }
+                 [{"section" => section_id, "measures" => "1-#{section.fetch('written_measure_count')}", "repetitions" => 1}]
+               elsif reference == "performance.performed_order"
+                 ir.dig("performance", "performed_order") || raise("IR has no performed_order")
+               else
+                 raise "unsupported source traversal: #{reference}"
+               end
+
   references.flat_map do |item|
     selected = parse_range(item.fetch("measures")).map do |number|
       measures.fetch(item.fetch("section")).fetch(number)
@@ -125,7 +133,7 @@ preferred_low = arrangement.dig("pitch", "preferred_lowest_midi_note") || low
 preferred_high = arrangement.dig("pitch", "preferred_highest_midi_note") || high
 octave_policy = arrangement.dig("pitch", "octave_policy")
 rhythm_mode = arrangement.dig("rhythm", "mode")
-unless %w[sustain_to_next_chord two_feel_root_fifth].include?(rhythm_mode)
+unless %w[sustain_to_next_chord two_feel_root_fifth two_feel_root_root].include?(rhythm_mode)
   raise "unsupported bass rhythm mode: #{rhythm_mode}"
 end
 count_in_bars = plan.dig("count_in", "bars")
@@ -144,6 +152,8 @@ plan.fetch("sequence").each do |segment|
   measures.each_with_index do |measure, index|
     absolute_bar = segment.fetch("start_bar") + index
     selected_chords = measure.fetch("chord_events").reject { |chord| chord["optional"] && !include_turnaround }
+    selected_chords = selected_chords.reject { |chord| chord["continues_previous"] } if arrangement.dig("rhythm", "retrigger_continuations") == false
+    next_measure_continues = measures[index + 1]&.fetch("chord_events")&.all? { |chord| chord["continues_previous"] }
     selected_chords.each do |chord|
 
       symbol = chord.fetch("normalized_symbol")
@@ -175,6 +185,22 @@ plan.fetch("sequence").each do |segment|
         slash_bass: false,
         pitch_class: (chord_root_pitch_class(symbol) + 7) % 12,
         event_kind: "generated_fifth",
+        velocity: [velocity - 4, 1].max
+      }
+    end
+
+    if rhythm_mode == "two_feel_root_root" && selected_chords.length == 1 && selected_chords.first.fetch("beat") == 1 && !final_measure && !next_measure_continues
+      symbol = selected_chords.first.fetch("normalized_symbol")
+      events << {
+        tick: (absolute_bar - 1) * TICKS_PER_BAR + 2 * PPQ,
+        bar: absolute_bar,
+        beat: 3,
+        segment: segment.fetch("id"),
+        source_measure: measure.fetch("id"),
+        symbol: symbol,
+        slash_bass: symbol.include?("/"),
+        pitch_class: authoritative_pitch_class(symbol),
+        event_kind: "generated_root",
         velocity: [velocity - 4, 1].max
       }
     end
@@ -266,6 +292,14 @@ FileUtils.mkdir_p(File.dirname(midi_path))
 FileUtils.mkdir_p(File.dirname(audit_path))
 File.binwrite(midi_path, midi)
 
+generated_event_audit = [
+  "Generated beat-3 fifths: #{events.count { |event| event.fetch(:event_kind) == 'generated_fifth' }}"
+]
+if rhythm_mode == "two_feel_root_root"
+  generated_event_audit << "Generated beat-3 roots: #{events.count { |event| event.fetch(:event_kind) == 'generated_root' }}"
+end
+generated_event_audit << "Generated phrase approaches: #{events.count { |event| event.fetch(:event_kind) == 'generated_chromatic_approach' }}"
+
 audit = <<~TEXT
   AI Jazz Studio Bass MIDI Audit
   =============================
@@ -281,8 +315,7 @@ audit = <<~TEXT
   Count-in bars: #{count_in_bars}
   Bass onsets: #{events.length}
   Authoritative onsets: #{events.count { |event| event.fetch(:event_kind) == "authoritative" }}
-  Generated beat-3 fifths: #{events.count { |event| event.fetch(:event_kind) == "generated_fifth" }}
-  Generated phrase approaches: #{events.count { |event| event.fetch(:event_kind) == "generated_chromatic_approach" }}
+  #{generated_event_audit.join("\n")}
   Slash-bass onsets: #{events.count { |event| event.fetch(:slash_bass) }}
   Range: MIDI #{events.map { |event| event.fetch(:note) }.min}-#{events.map { |event| event.fetch(:note) }.max}
   First bass onset: bar #{events.first.fetch(:bar)}, beat #{events.first.fetch(:beat)}

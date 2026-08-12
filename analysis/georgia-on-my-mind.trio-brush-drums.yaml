@@ -1,0 +1,121 @@
+arrangement_version: "0.4"
+arrangement_id: georgia-on-my-mind-trio-brush-drums-beta
+performance_plan: analysis/georgia-on-my-mind.trio.performance.yaml
+drum_map_profile: analysis/logic-speakeasy-brushes.drum-map.yaml
+renderer: brush_drums_v0.4
+
+output:
+  midi: midi/georgia-on-my-mind-trio-brush-drums-beta.mid
+  audit: generated/georgia-on-my-mind-trio-brush-drums-beta-audit.txt
+
+tracks:
+  - track_id: brush-drums
+    track_name: "Brush Drums — Trio Edition"
+    role: rhythmic_accompaniment
+    midi_channel: 1
+    instrument_hint: logic_drum_kit_designer_speakeasy
+    embedded_program_change: false
+    include_during_count_in: true
+
+texture:
+  voice: snare_half_note_circles
+  realization: one_held_note_per_segment
+  release_gap_note_value: "1/64"
+
+timekeeping:
+  voice: hi_hat_foot_close_gm
+  beats: [2, 4]
+  note_length_note_value: "1/32"
+
+kick:
+  voice: kick_primary
+  mode: segment_shaped_feathering
+  beats: [1, 3]
+
+orchestration:
+  kick: true
+  fills: true
+  rimshots: true
+  foot_splashes: true
+  closed_hi_hat_details: true
+  swung_time: true
+  ride: false
+  crashes: false
+  humanization: false
+
+pre_roll:
+  mode: continue_into_head_in
+  source_segment: head-in
+  include_texture: true
+  include_timekeeping: true
+  include_kick: true
+  include_swing_hat_pattern: false
+
+# Georgia's performed form reads naturally as 8 + 8 + 8 + 8. Phrase colors
+# mark four-bar interiors, ending transitions, the bridge exit, and the final
+# arrival without adding a fill to the final stop.
+phrase_colors:
+  - {after_source_measure: shared-04, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: ending-1-03, pattern: rimshot_swung_pickup}
+  - {after_source_measure: ending-2-03, pattern: foot_splash}
+  - {after_source_measure: continuation-04, pattern: rimshot}
+  - {after_source_measure: continuation-08, pattern: rimshot_swung_pickup}
+  - {after_source_measure: continuation-12, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: continuation-15, pattern: foot_splash}
+  - {after_source_measure: continuation-16, pattern: rimshot_swung_pickup, continuing_only: true}
+
+final_accent:
+  voice: snare_rimshot
+  placement: final_bar_beat_1
+
+segments:
+  head-in:
+    circle_voice: snare_half_note_circles
+    circle_velocity: 47
+    hi_hat_velocity: 38
+    kick_beats: [1, 3]
+    kick_velocities: [31, 0, 27, 0]
+    beat_1_velocity: 31
+    beat_3_velocity: 27
+    color_velocity: 48
+    rimshot_velocity: 56
+    swing_hat_pattern: false
+  practice-chorus-1:
+    circle_voice: snare_quarter_note_circles
+    circle_velocity: 61
+    hi_hat_velocity: 47
+    kick_beats: [1, 2, 3, 4]
+    kick_velocities: [41, 27, 35, 29]
+    beat_1_velocity: 41
+    beat_3_velocity: 35
+    color_velocity: 58
+    rimshot_velocity: 68
+    swing_hat_pattern: true
+    swing_hat_velocities: [42, 36, 32, 40, 36, 32]
+  head-out:
+    circle_voice: snare_half_note_circles
+    circle_velocity: 52
+    hi_hat_velocity: 40
+    kick_beats: [1, 3]
+    kick_velocities: [33, 0, 29, 0]
+    beat_1_velocity: 33
+    beat_3_velocity: 29
+    color_velocity: 51
+    rimshot_velocity: 60
+    swing_hat_pattern: false
+    final_accent_velocity: 62
+    clean_final_release: true
+
+review:
+  status: human_confirmed
+  confirmed:
+    - accepted v0.4 strong-brush behavioral baseline retained
+    - two-bar played pre-roll continues into the head-in without restarting
+    - piano and bass remain silent during pre-roll
+    - middle chorus receives the strongest circle, kick, and swung-hi-hat activity
+    - head-out returns to smoother half-note circles
+    - phrase colors follow Georgia's confirmed repeat, endings, and eight-bar phrase boundaries
+    - final chorus omits the continuing fill and receives a clean final accent
+    - complete arrangement played successfully with piano and bass in Logic using the Speakeasy kit
+    - lighter 68 BPM activity level, phrase colors, and ending accepted by ear
+  unresolved: []

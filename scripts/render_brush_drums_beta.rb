@@ -57,13 +57,22 @@ def parse_range(text)
 end
 
 def traversal(ir, reference)
-  raise "unsupported source traversal: #{reference}" unless reference == "performance.performed_order"
-
   sections = ir.fetch("sections").to_h { |section| [section.fetch("id"), section] }
   measures = sections.transform_values do |section|
     section.fetch("measures").to_h { |measure| [measure.fetch("number"), measure] }
   end
-  ir.dig("performance", "performed_order").flat_map do |item|
+
+  references = if reference.start_with?("sections.")
+                 section_id = reference.delete_prefix("sections.")
+                 section = sections.fetch(section_id) { raise "unknown traversal #{reference}" }
+                 [{"section" => section_id, "measures" => "1-#{section.fetch('written_measure_count')}", "repetitions" => 1}]
+               elsif reference == "performance.performed_order"
+                 ir.dig("performance", "performed_order") || raise("IR has no performed_order")
+               else
+                 raise "unsupported source traversal: #{reference}"
+               end
+
+  references.flat_map do |item|
     selected = parse_range(item.fetch("measures")).map do |number|
       measures.fetch(item.fetch("section")).fetch(number)
     end
@@ -295,12 +304,26 @@ if %w[0.2 0.3 0.4].include?(version)
 
   final_bar = total_bars
   final_settings = arrangement.dig("segments", plan.fetch("sequence").last.fetch("id"))
-  final_tick = (final_bar - 1) * TICKS_PER_BAR
+  final_accent_placement = arrangement.dig("final_accent", "placement")
+  final_accent_bar = if final_accent_placement == "final_harmonic_onset"
+                       final_segment_id = plan.fetch("sequence").last.fetch("id")
+                       final_occurrences = measure_occurrences.select { |occurrence| occurrence.fetch(:segment) == final_segment_id }
+                       final_occurrences.reverse_each.find do |occurrence|
+                         section = ir.fetch("sections").find do |candidate|
+                           candidate.fetch("measures").any? { |measure| measure.fetch("id") == occurrence.fetch(:source_measure) }
+                         end
+                         measure = section.fetch("measures").find { |candidate| candidate.fetch("id") == occurrence.fetch(:source_measure) }
+                         measure.fetch("chord_events").any? { |chord| !chord["continues_previous"] }
+                       end.fetch(:bar)
+                     else
+                       final_bar
+                     end
+  final_tick = (final_accent_bar - 1) * TICKS_PER_BAR
   events << {
     tick: final_tick, off_tick: final_tick + HIT_LENGTH_TICKS,
     note: mapping.fetch(arrangement.dig("final_accent", "voice")),
     velocity: final_settings.fetch("final_accent_velocity"), kind: "final_accent",
-    segment: plan.fetch("sequence").last.fetch("id"), bar: final_bar, beat: 1
+    segment: plan.fetch("sequence").last.fetch("id"), bar: final_accent_bar, beat: 1
   }
 end
 

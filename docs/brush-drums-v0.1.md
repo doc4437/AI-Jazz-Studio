@@ -128,6 +128,46 @@ onsets including the continuous circle start, and one clean final accent. The
 complete trio played successfully with the Speakeasy kit in Logic; its activity
 level, phrase colors, dynamic arc, and ending were accepted by ear.
 
+## Georgia Trio Edition validation
+
+Georgia applies v0.4 at the slower accepted tempo of 68 BPM. Half-note circles
+frame the session, the middle chorus receives quarter-note circles and swung
+time, and eight source-measure colors follow the repeat, alternate endings, and
+eight-bar phrase boundaries.
+
+The audit reports 664 drum onsets across 98 bars, including nine pre-roll
+onsets and one final accent. The complete trio played successfully through the
+Speakeasy kit, and the deliberately lighter 68 BPM activity, phrase colors, and
+ending were accepted by ear.
+
+## Tain't Trio Edition provisional application
+
+Tain't applies v0.4 to a separately written 16-bar intro followed by three
+passes through its 16-bar head. The played two-bar lead-in uses the intro's soft
+half-note-circle texture. The practice chorus moves to quarter-note circles,
+four-beat feathered kick, and swung closed-hi-hat time before the head-out
+settles back into half-note circles.
+
+Nine source-measure phrase colors mark four-bar boundaries and the final
+cadence. The structural audit reports 406 drum onsets across 66 bars, including
+nine pre-roll onsets and one clean final accent. Musical acceptance remains
+pending a complete Logic playthrough with the Speakeasy kit.
+
+## Nightingale validated creative-brush application
+
+`A Nightingale Sang in Berkeley Square` applies the strong v0.4 vocabulary to
+an unusual 10-10-8-10 ballad form at the accepted 72 BPM. The head-in and
+head-out use half-note circles, while the practice chorus uses stronger
+quarter-note circles, four-beat feathered kick, swung closed-hi-hat time, and
+recurring colors at internal phrases, endings, bridge pivots, and the final A.
+
+The structural audit reports 793 onsets across 116 bars, including a two-bar
+continuous played lead-in. Because the last E-flat chord begins in bar 115 and
+continues through bar 116, the final rimshot is placed at the harmonic arrival
+in bar 115 rather than mechanically at the start of the last notated measure.
+The creative activity level and phrase colors were accepted in a complete
+Logic trio playthrough using the Speakeasy kit.
+
 ## Validation contract
 
 The drum-map and brush-arrangement JSON Schemas validate file shape, versioned
@@ -142,3 +182,8 @@ and review state. The renderer additionally rejects arrangements that:
 - declare v0.3 or v0.4 without an active six-hit swung-time velocity profile;
 - generate duplicate note triggers, nonpositive durations, unauthorized
   count-in notes, or events extending beyond the session.
+
+At render time, `performance.performed_order` and `sections.<id>` are expanded
+through the same traversal contract used by piano and bass. Regression renders
+of the accepted Street, New Orleans, and Moonlight drum fixtures remained
+byte-identical after named-section support was added.

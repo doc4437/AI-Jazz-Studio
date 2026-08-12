@@ -1,0 +1,65 @@
+AI Jazz Studio Bass MIDI Audit
+=============================
+Title: Georgia on My Mind — Trio Edition
+File: midi/georgia-on-my-mind-trio-bass-phrase-transitions-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Bass Phrase Transitions — Trio Edition)
+PPQ: 480
+Tempo: 68 BPM (user_selected)
+Meter: 4/4
+Key signature: F major
+Total bars: 98
+Count-in bars: 2
+Bass onsets: 229
+Authoritative onsets: 190
+Generated beat-3 fifths: 9
+Generated phrase approaches: 30
+Slash-bass onsets: 24
+Range: MIDI 33-45
+First bass onset: bar 3, beat 1
+Last bass onset: bar 98, beat 1
+Final bass target: F6 -> MIDI 41
+
+Segment onset counts
+--------------------
+head-in: 77
+practice-chorus-1: 77
+head-out: 75
+
+Phrase approaches by source measure
+-----------------------------------
+shared-04: 6
+shared-05: 6
+ending-1-02: 3
+ending-1-03: 3
+continuation-04: 3
+continuation-08: 3
+continuation-12: 3
+continuation-15: 3
+
+Bass targets (first authoritative occurrence)
+---------------------------------------------
+Fmaj7: MIDI 41
+Em7b5: MIDI 40
+A7: MIDI 45
+Dm: MIDI 38
+D7/C: MIDI 36
+G/B: MIDI 35
+Bb6: MIDI 34
+D7: MIDI 38
+Gm7: MIDI 43
+C7: MIDI 36
+Am7: MIDI 33
+D7b9: MIDI 38
+C7#5: MIDI 36
+F6: MIDI 41
+Eb9: MIDI 39
+A7b9: MIDI 45
+Gm6: MIDI 43
+Dm7: MIDI 38
+Bb7: MIDI 34
+G7: MIDI 43
+Dm/C#: MIDI 37
+Dm/C: MIDI 36
+Bm7b5: MIDI 35
+E7b9: MIDI 40

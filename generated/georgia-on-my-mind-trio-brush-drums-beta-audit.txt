@@ -1,0 +1,42 @@
+AI Jazz Studio Brush Drum MIDI Audit
+===================================
+Title: Georgia on My Mind — Trio Edition
+File: midi/georgia-on-my-mind-trio-brush-drums-beta.mid
+Drum map: logic-speakeasy-brushes
+Target patch: Speakeasy
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Brush Drums — Trio Edition)
+Tempo: 68 BPM
+Meter: 4/4
+Total bars: 98
+Count-in bars: 2
+Count-in realization: rendered_drum_groove
+Pre-roll onsets: 9
+Held-circle events: 3
+Pedal-hi-hat events: 181
+Feathered-kick events: 260
+Swing-time events: 176
+Phrase-color events: 43
+Final-accent events: 1
+Total drum onsets: 664
+Hi-hat mapping: hi_hat_foot_close_gm -> MIDI 44
+First onset: bar 1, beat 1
+Final circle release gap: 30 ticks
+
+Segment event counts
+--------------------
+pre-roll: 8
+head-in: 139
+practice-chorus-1: 379
+head-out: 138
+
+Event-kind counts
+-----------------
+hi_hat_foot_close: 181
+feathered_kick: 260
+held_circle: 3
+swing_hat_time: 176
+swung_closed_hat_pickup: 26
+rimshot: 11
+foot_splash: 6
+final_accent: 1

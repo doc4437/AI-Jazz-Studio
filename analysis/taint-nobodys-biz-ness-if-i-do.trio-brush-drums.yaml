@@ -1,0 +1,131 @@
+arrangement_version: "0.4"
+arrangement_id: taint-nobodys-biz-ness-if-i-do-trio-brush-drums-beta
+performance_plan: analysis/taint-nobodys-biz-ness-if-i-do.trio.performance.yaml
+drum_map_profile: analysis/logic-speakeasy-brushes.drum-map.yaml
+renderer: brush_drums_v0.4
+
+output:
+  midi: midi/taint-nobodys-biz-ness-if-i-do-trio-brush-drums-beta.mid
+  audit: generated/taint-nobodys-biz-ness-if-i-do-trio-brush-drums-beta-audit.txt
+
+tracks:
+  - track_id: brush-drums
+    track_name: "Brush Drums — Trio Edition"
+    role: rhythmic_accompaniment
+    midi_channel: 1
+    instrument_hint: logic_drum_kit_designer_speakeasy
+    embedded_program_change: false
+    include_during_count_in: true
+
+texture:
+  voice: snare_half_note_circles
+  realization: one_held_note_per_segment
+  release_gap_note_value: "1/64"
+
+timekeeping:
+  voice: hi_hat_foot_close_gm
+  beats: [2, 4]
+  note_length_note_value: "1/32"
+
+kick:
+  voice: kick_primary
+  mode: segment_shaped_feathering
+  beats: [1, 3]
+
+orchestration:
+  kick: true
+  fills: true
+  rimshots: true
+  foot_splashes: true
+  closed_hi_hat_details: true
+  swung_time: true
+  ride: false
+  crashes: false
+  humanization: false
+
+pre_roll:
+  mode: continue_into_head_in
+  source_segment: intro
+  include_texture: true
+  include_timekeeping: true
+  include_kick: true
+  include_swing_hat_pattern: false
+
+# The written intro and head each divide naturally into four-bar phrases. The
+# phrase colors become more active through the head, while the final continuing
+# pickup is suppressed on the last pass.
+phrase_colors:
+  - {after_source_measure: intro-04, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: intro-08, pattern: rimshot}
+  - {after_source_measure: intro-12, pattern: foot_splash}
+  - {after_source_measure: intro-16, pattern: rimshot_swung_pickup}
+  - {after_source_measure: head-04, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: head-08, pattern: rimshot}
+  - {after_source_measure: head-12, pattern: swung_closed_hat_pickup}
+  - {after_source_measure: head-15, pattern: foot_splash}
+  - {after_source_measure: head-16, pattern: rimshot_swung_pickup, continuing_only: true}
+
+final_accent:
+  voice: snare_rimshot
+  placement: final_bar_beat_1
+
+segments:
+  intro:
+    circle_voice: snare_half_note_circles
+    circle_velocity: 45
+    hi_hat_velocity: 36
+    kick_beats: [1, 3]
+    kick_velocities: [29, 0, 25, 0]
+    beat_1_velocity: 29
+    beat_3_velocity: 25
+    color_velocity: 46
+    rimshot_velocity: 54
+    swing_hat_pattern: false
+  head-in:
+    circle_voice: snare_half_note_circles
+    circle_velocity: 48
+    hi_hat_velocity: 39
+    kick_beats: [1, 3]
+    kick_velocities: [32, 0, 28, 0]
+    beat_1_velocity: 32
+    beat_3_velocity: 28
+    color_velocity: 49
+    rimshot_velocity: 57
+    swing_hat_pattern: false
+  practice-chorus-1:
+    circle_voice: snare_quarter_note_circles
+    circle_velocity: 62
+    hi_hat_velocity: 48
+    kick_beats: [1, 2, 3, 4]
+    kick_velocities: [42, 28, 36, 30]
+    beat_1_velocity: 42
+    beat_3_velocity: 36
+    color_velocity: 59
+    rimshot_velocity: 69
+    swing_hat_pattern: true
+    swing_hat_velocities: [43, 37, 33, 41, 37, 33]
+  head-out:
+    circle_voice: snare_half_note_circles
+    circle_velocity: 53
+    hi_hat_velocity: 41
+    kick_beats: [1, 3]
+    kick_velocities: [34, 0, 30, 0]
+    beat_1_velocity: 34
+    beat_3_velocity: 30
+    color_velocity: 52
+    rimshot_velocity: 61
+    swing_hat_pattern: false
+    final_accent_velocity: 63
+    clean_final_release: true
+
+review:
+  status: partially_confirmed
+  confirmed:
+    - accepted v0.4 strong-brush behavioral baseline retained
+    - two-bar played pre-roll continues into the written intro without restarting
+    - piano and bass remain silent during pre-roll
+    - practice chorus receives the strongest circle, kick, and swung-hi-hat activity
+    - head-out returns to smoother half-note circles
+    - final pass suppresses the continuing fill and receives a clean final accent
+  unresolved:
+    - audition phrase-color density and the four-segment dynamic arc in Logic using the Speakeasy kit

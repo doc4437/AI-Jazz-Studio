@@ -21,7 +21,7 @@ source chart
 Completed foundations and verified behavior:
 
 - lead-sheet reading conventions;
-- five human-confirmed golden chart fixtures;
+- six human-confirmed golden chart fixtures;
 - machine-validatable lead-sheet IR and performance-plan contracts;
 - parser architecture and acceptance criteria;
 - source-image normalization, HEIC handling, and provenance rules;
@@ -91,11 +91,33 @@ verified workflow, and durable lessons:
 
 - Human analysis: `analysis/taint-nobodys-biz-ness-if-i-do.md`
 - Confirmed IR: `analysis/taint-nobodys-biz-ness-if-i-do.ir.yaml`
+- Legacy metronome performance plan:
+  `analysis/taint-nobodys-biz-ness-if-i-do.performance.yaml`
+- Legacy human-confirmed piano arrangement:
+  `analysis/taint-nobodys-biz-ness-if-i-do.piano-comping.yaml`
+- Human-confirmed 80 BPM trio performance plan:
+  `analysis/taint-nobodys-biz-ness-if-i-do.trio.performance.yaml`
+- Provisional trio piano:
+  `analysis/taint-nobodys-biz-ness-if-i-do.trio-piano.yaml`
+- Provisional Speakeasy trio brushes:
+  `analysis/taint-nobodys-biz-ness-if-i-do.trio-brush-drums.yaml`
+- Provisional phrase-transition trio bass:
+  `analysis/taint-nobodys-biz-ness-if-i-do.trio-bass-phrase-transitions.yaml`
 
 ### Georgia on My Mind
 
 - Human analysis: `analysis/georgia-on-my-mind.md`
 - Confirmed IR: `analysis/georgia-on-my-mind.ir.yaml`
+- Legacy metronome performance plan: `analysis/georgia-on-my-mind.performance.yaml`
+- Legacy override-based piano arrangement: `analysis/georgia-on-my-mind.piano-comping.yaml`
+- Human-confirmed 68 BPM trio performance plan:
+  `analysis/georgia-on-my-mind.trio.performance.yaml`
+- Human-confirmed override-free trio piano:
+  `analysis/georgia-on-my-mind.trio-piano.yaml`
+- Human-confirmed Speakeasy trio brushes:
+  `analysis/georgia-on-my-mind.trio-brush-drums.yaml`
+- Human-confirmed phrase-transition trio bass:
+  `analysis/georgia-on-my-mind.trio-bass-phrase-transitions.yaml`
 
 ### Street of Dreams
 
@@ -142,6 +164,20 @@ verified workflow, and durable lessons:
 - Human-confirmed bass MIDI:
   `midi/moonlight-serenade-bass-phrase-transitions-beta.mid`
 
+### A Nightingale Sang in Berkeley Square
+
+- Human analysis: `analysis/a-nightingale-sang-in-berkeley-square.md`
+- Human-confirmed IR:
+  `analysis/a-nightingale-sang-in-berkeley-square.ir.yaml`
+- Human-confirmed three-chorus form plan at the accepted 72 BPM tempo:
+  `analysis/a-nightingale-sang-in-berkeley-square.performance.yaml`
+- Human-confirmed generic piano arrangement:
+  `analysis/a-nightingale-sang-in-berkeley-square.piano-comping.yaml`
+- Human-confirmed creative Speakeasy brush arrangement:
+  `analysis/a-nightingale-sang-in-berkeley-square.brush-drums.yaml`
+- Human-confirmed quieter root-two-feel bass arrangement:
+  `analysis/a-nightingale-sang-in-berkeley-square.supportive-bass.yaml`
+
 ## Validation boundary
 
 JSON Schema validation covers field presence, data types, enumerations, allowed
@@ -156,12 +192,13 @@ cover relationships that JSON Schema does not express cleanly, including:
 - chord events ordered within each measure;
 - optional groups and navigation behavior remaining internally consistent.
 
-All five current IR fixtures pass the v0.1 JSON Schema.
+All six current IR fixtures pass the v0.1 JSON Schema.
 
 ## Verified results
 
 - Georgia established the first complete IR-to-piano-to-Logic path and the
-  external-`GM Device 1` recovery workflow.
+  external-`GM Device 1` recovery workflow; its later Trio Edition validated
+  the generic piano, v0.3 bass, and v0.4 brush models at 68 BPM.
 - Tain't validated generic piano voicing without chart-specific overrides.
 - Street of Dreams validated the phrase-aware upright-bass baseline and strong
   Speakeasy brush baseline in a complete trio session.

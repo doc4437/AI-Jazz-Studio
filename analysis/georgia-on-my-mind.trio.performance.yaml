@@ -1,0 +1,71 @@
+plan_version: "0.1"
+plan_id: georgia-on-my-mind-trio-practice
+
+source_ir:
+  path: analysis/georgia-on-my-mind.ir.yaml
+  document_id: georgia-on-my-mind
+
+title: "Georgia on My Mind — Trio Edition"
+
+tempo:
+  mode: fixed
+  bpm: 68
+  source: user_selected
+  note: "The chart says Ballad but prints no BPM; the accepted 68 BPM Georgia practice tempo is retained for the trio edition."
+
+meter: "4/4"
+
+count_in:
+  bars: 2
+  realization: rendered_drum_groove
+
+sequence:
+  - id: head-in
+    role: head_in
+    source_traversal: performance.performed_order
+    repetitions: 1
+    start_bar: 3
+    optional_chord_policy: use_final_turnaround
+    ending_policy: continue
+
+  - id: practice-chorus-1
+    role: practice_chorus
+    source_traversal: performance.performed_order
+    repetitions: 1
+    start_bar: 35
+    optional_chord_policy: use_final_turnaround
+    ending_policy: continue
+
+  - id: head-out
+    role: head_out
+    source_traversal: performance.performed_order
+    repetitions: 1
+    start_bar: 67
+    optional_chord_policy: omit_final_turnaround
+    ending_policy: final
+
+markers:
+  - {bar: 1, name: "COUNT IN"}
+  - {bar: 3, name: "HEAD IN"}
+  - {bar: 35, name: "PRACTICE CHORUS"}
+  - {bar: 67, name: "HEAD OUT"}
+  - {bar: 98, name: "FINE"}
+
+session_summary:
+  count_in_bars: 2
+  musical_bars: 96
+  total_bars: 98
+  form_length_bars: 32
+  performed_forms: 3
+
+review:
+  status: human_confirmed
+  confirmed:
+    - accepted 68 BPM Georgia practice tempo retained
+    - two-bar rendered drum groove before the first harmonic measure
+    - head-in, one practice chorus, and head-out sequence
+    - complete 32-measure repeat and alternate-ending traversal in every chorus
+    - optional Gm7-C7 turnaround used after head-in and practice chorus
+    - optional Gm7-C7 turnaround omitted at Fine on the final F6
+    - restrained head-in, stronger practice chorus, and settled head-out arc
+  unresolved: []

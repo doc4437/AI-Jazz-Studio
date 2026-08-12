@@ -1,0 +1,56 @@
+AI Jazz Studio Bass MIDI Audit
+=============================
+Title: A Nightingale Sang in Berkeley Square — Practice Session
+File: midi/a-nightingale-sang-in-berkeley-square-supportive-bass-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Supportive Bass — Root Two-Feel)
+PPQ: 480
+Tempo: 72 BPM (working_default)
+Meter: 4/4
+Key signature: Eb major
+Total bars: 116
+Count-in bars: 2
+Bass onsets: 228
+Authoritative onsets: 225
+Generated beat-3 fifths: 0
+Generated beat-3 roots: 3
+Generated phrase approaches: 0
+Slash-bass onsets: 0
+Range: MIDI 33-46
+First bass onset: bar 3, beat 1
+Last bass onset: bar 115, beat 1
+Final bass target: Eb6add9 -> MIDI 39
+
+Segment onset counts
+--------------------
+head-in: 76
+practice-chorus-1: 76
+head-out: 76
+
+Phrase approaches by source measure
+-----------------------------------
+
+
+Bass targets (first authoritative occurrence)
+---------------------------------------------
+Ebmaj7: MIDI 39
+Cm7: MIDI 36
+Gm7: MIDI 43
+Eb7: MIDI 39
+Abmaj7: MIDI 44
+G7: MIDI 43
+Db9sus4: MIDI 37
+Abm7: MIDI 44
+Db9: MIDI 37
+G7#5: MIDI 43
+B9: MIDI 35
+Bb7: MIDI 34
+Eb6add9: MIDI 39
+Fm7: MIDI 41
+Am7b5: MIDI 45
+D7: MIDI 38
+Gmaj7: MIDI 43
+Em7: MIDI 40
+Am7: MIDI 45
+Bm7: MIDI 35
+Bbdim7: MIDI 34

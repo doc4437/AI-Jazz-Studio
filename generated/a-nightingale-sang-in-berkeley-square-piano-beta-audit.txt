@@ -1,0 +1,59 @@
+AI Jazz Studio MIDI Audit
+=========================
+Title: A Nightingale Sang in Berkeley Square — Practice Session
+File: midi/a-nightingale-sang-in-berkeley-square-piano-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Piano Comping)
+PPQ: 480
+Tempo: 72 BPM (working_default)
+Meter: 4/4
+Key signature: Eb major
+Total bars: 116
+Count-in bars: 2
+Musical bars: 114
+Chord onsets: 225
+Note-on events: 909
+Release gap: 30 ticks (1/64 note)
+First piano onset: bar 3, beat 1
+Last piano onset: bar 115, beat 1
+Final chord: Eb6add9
+
+Markers
+-------
+bar 1: COUNT IN
+bar 2: PICKUP ON BEAT 4.5
+bar 3: HEAD IN
+bar 41: PRACTICE CHORUS
+bar 79: HEAD OUT
+bar 115: FINAL CHORD
+bar 116: HOLD
+
+Segment onset counts
+--------------------
+head-in: 75
+practice-chorus-1: 75
+head-out: 75
+
+Selected voicings (first occurrence)
+------------------------------------
+Ebmaj7: 63, 67, 70, 74
+Cm7: 60, 63, 67, 70
+Gm7: 55, 62, 65, 70
+Eb7: 63, 67, 70, 73
+Abmaj7: 56, 63, 67, 72
+G7: 55, 62, 65, 71
+Db9sus4: 61, 63, 66, 71
+Abm7: 56, 63, 66, 71
+Db9: 61, 63, 65, 71
+G7#5: 55, 63, 65, 71
+B9: 59, 61, 63, 69
+Bb7: 58, 62, 65, 68
+Eb6add9: 63, 65, 67, 70, 72
+Fm7: 53, 60, 63, 68
+Am7b5: 57, 63, 67, 72
+D7: 62, 66, 69, 72
+Gmaj7: 55, 62, 66, 71
+Em7: 52, 62, 67, 71
+Am7: 57, 64, 67, 72
+Bm7: 59, 62, 66, 69
+Bbdim7: 58, 61, 64, 67

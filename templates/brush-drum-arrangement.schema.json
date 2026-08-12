@@ -110,7 +110,7 @@
     },
     "finalAccent": {
       "type": "object", "additionalProperties": false, "required": ["voice", "placement"],
-      "properties": {"voice": {"type": "string", "minLength": 1}, "placement": {"const": "final_bar_beat_1"}}
+      "properties": {"voice": {"type": "string", "minLength": 1}, "placement": {"enum": ["final_bar_beat_1", "final_harmonic_onset"]}}
     },
     "preRoll": {
       "type": "object",

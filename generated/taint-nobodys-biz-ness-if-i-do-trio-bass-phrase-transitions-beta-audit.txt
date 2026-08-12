@@ -1,0 +1,63 @@
+AI Jazz Studio Bass MIDI Audit
+=============================
+Title: Tain't Nobody's Biz-ness If I Do — Trio Edition
+File: midi/taint-nobodys-biz-ness-if-i-do-trio-bass-phrase-transitions-beta.mid
+Format: Standard MIDI File type 1
+Tracks: 2 (tempo/markers, Bass Phrase Transitions — Trio Edition)
+PPQ: 480
+Tempo: 80 BPM (user_selected)
+Meter: 4/4
+Key signature: G major
+Total bars: 66
+Count-in bars: 2
+Bass onsets: 149
+Authoritative onsets: 106
+Generated beat-3 fifths: 21
+Generated phrase approaches: 22
+Slash-bass onsets: 12
+Range: MIDI 33-45
+First bass onset: bar 3, beat 1
+Last bass onset: bar 66, beat 1
+Final bass target: G -> MIDI 43
+
+Segment onset counts
+--------------------
+intro: 37
+head-in: 38
+practice-chorus-1: 38
+head-out: 36
+
+Phrase approaches by source measure
+-----------------------------------
+intro-04: 1
+intro-08: 1
+intro-12: 1
+intro-14: 1
+intro-16: 1
+head-04: 3
+head-08: 3
+head-12: 3
+head-14: 3
+head-15: 3
+head-16: 2
+
+Bass targets (first authoritative occurrence)
+---------------------------------------------
+G: MIDI 43
+B7: MIDI 35
+Em: MIDI 40
+E7: MIDI 40
+Bm7: MIDI 35
+Am: MIDI 45
+A: MIDI 45
+A7: MIDI 45
+Eb7: MIDI 39
+D7: MIDI 38
+F#m7b5: MIDI 42
+Em7: MIDI 40
+G7/D: MIDI 38
+C7: MIDI 36
+C#dim7: MIDI 37
+G/D: MIDI 38
+Am7: MIDI 45
+Cm6: MIDI 36

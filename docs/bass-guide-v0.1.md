@@ -137,6 +137,59 @@ a MIDI 33-45 range. Bass begins at bar 3 after the drum pre-roll and ends on F2
 (MIDI 41) at bar 134. The complete trio played successfully in Logic, and the
 transition density, register, and final resolution were accepted by ear.
 
+## Georgia Trio Edition validation
+
+Georgia applies the accepted v0.3 model while protecting its printed slash-bass
+motion. No generated approach is inserted into the D-C-sharp-C descent or after
+a printed beat-4 chord. Eight source-measure windows create thirty chromatic
+approaches elsewhere at structural arrivals.
+
+The audit reports 229 monophonic onsets, 190 authoritative targets, nine
+generated fifths, thirty approaches, 24 slash-bass onsets, and a MIDI 33-45
+range. Bass begins at bar 3 and ends on F2 at Fine. The complete trio played
+successfully in Logic, and its approach density, slash-bass motion, register,
+and ending were accepted by ear.
+
+## Tain't Trio Edition provisional application
+
+Tain't applies the accepted v0.3 two-feel to its written intro and three head
+passes. Eleven declared source-measure windows generate approaches into selected
+four-bar arrivals while authoritative slash basses remain primary. The final
+continuing window produces an approach only when a following head actually
+exists, leaving the final G unembellished.
+
+The structural audit reports 149 monophonic onsets, 106 authoritative targets,
+21 generated fifths, 22 phrase approaches, twelve slash-bass onsets, and a MIDI
+33-45 range. Bass is silent through bars 1-2, begins at bar 3, and ends on G2
+at bar 66. Musical acceptance remains pending a complete Logic playthrough.
+
+## Supportive root two-feel v0.4
+
+Teacher feedback identified two linked improvements: reduce bass level and make
+the note choices function more consistently as foundation. Bass v0.4 therefore
+adds an arrangement-selectable `two_feel_root_root` mode without changing the
+accepted v0.1-v0.3 outputs.
+
+Its baseline behavior is:
+
+- quieter segment velocities than the earlier phrase-transition model;
+- every printed harmonic onset receives its authoritative root or slash bass;
+- an eligible one-chord measure repeats the root on beat 3 rather than adding
+  the fifth;
+- automatic fifths, chromatic approaches, and walking are disabled;
+- an explicitly continued chord is not attacked again;
+- if a following bar continues the same chord, the preceding beat-3 root pulse
+  is suppressed so a long final cadence can sustain naturally.
+
+`A Nightingale Sang in Berkeley Square` is the accepted first fixture. Its
+56/62/56 velocity arc produces 228 monophonic events across 116 project bars:
+225 authoritative root events, three generated beat-3 roots, no fifths, and no
+approaches. The final E-flat sounds at bar 115 beat 1 and sustains through bar
+116. Its quieter balance, root-predominant simplicity, register, and final
+sustain were accepted in a complete Logic trio playthrough. This model remains
+an alternative to the more expressive v0.3 phrase-transition style rather than
+a replacement for it.
+
 ## Validation contract
 
 `templates/bass-arrangement.schema.json` validates arrangement shape, supported
@@ -155,3 +208,8 @@ The renderer also performs semantic validation before generating MIDI:
 
 Render-time checks additionally enforce monophony, count-in silence, note range,
 contiguous session structure, summary arithmetic, and deterministic output.
+
+The renderer expands both `performance.performed_order` and whole named-section
+references such as `sections.intro`. Regression renders of the accepted Street,
+New Orleans, and Moonlight bass fixtures remained byte-identical after this
+traversal support was generalized.

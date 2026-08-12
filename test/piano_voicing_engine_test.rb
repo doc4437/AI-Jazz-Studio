@@ -16,7 +16,9 @@ class PianoVoicingEngineTest < Minitest::Test
     "Gdim" => [0, 3, 6],
     "Eb13" => [0, 4, 10, 21],
     "D7sus4" => [0, 5, 7, 10],
-    "C7b9#5" => [0, 4, 8, 10, 13]
+    "C7b9#5" => [0, 4, 8, 10, 13],
+    "Eb6add9" => [0, 4, 7, 9, 14],
+    "Db9sus4" => [0, 5, 10, 14]
   }.freeze
 
   def test_new_chord_families_retain_their_defined_pitch_classes
@@ -41,5 +43,12 @@ class PianoVoicingEngineTest < Minitest::Test
 
     assert_equal PianoVoicingEngine::PITCH_CLASSES.fetch("Eb"), voicing.first % 12
     assert_equal [0, 3, 7, 9], voicing.map { |note| note % 12 }.uniq.sort
+  end
+
+  def test_six_nine_quality_is_not_parsed_as_a_slash_bass
+    parsed = PianoVoicingEngine.parse("Eb6add9")
+
+    assert_nil parsed.bass_pc
+    assert_equal PianoVoicingEngine::PITCH_CLASSES.fetch("Eb"), parsed.root_pc
   end
 end
